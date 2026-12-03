@@ -1,0 +1,76 @@
+<!--
+{
+ "id": "fx-17",
+ "name": "文字隧道",
+ "group": "fx",
+ "family": "DEPTH",
+ "layout": "full",
+ "when": "開場、或要「一頭栽進」某個主題時：主題字從遠方的小點迎面衝過來穿過鏡頭，一份接一份，四周有放射的光線，像穿越隧道（例：線上課程）",
+ "avoid": "只要一次衝到眼前停住的轉場改用 fx-04；要沉浸、四面環繞的感覺改用 fx-18；要觀眾看清楚一句話改用 t-15-quote-full；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["主題字 ≤ 6 字", "整段 3–4 秒（每 4 秒循環一輪，可以更長）", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "今天我們直接進入正題：線上課程", "t": 0.3}
+ ],
+ "duration": 4.0,
+ "slots": {"主題字": "線上課程"},
+ "slot_limits": {"主題字": 6},
+ "source": "fx/effects/fx-17-text-tunnel",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="fx-17">
+<style>
+.mk-item[data-item="fx-17"] .f17-field{position:absolute;left:0;top:0;width:1920px;height:1080px;perspective:1000px;perspective-origin:960px 540px;overflow:hidden}
+.mk-item[data-item="fx-17"] .f17-streak{position:absolute;left:960px;top:539px;height:3px;width:200px;transform-origin:0 50%;background:var(--g)}
+.mk-item[data-item="fx-17"] .f17-copy{position:absolute;left:0;top:0;width:1920px;height:1080px;display:flex;align-items:center;justify-content:center}
+.mk-item[data-item="fx-17"] .f17-w{font-weight:900;font-size:280px;line-height:1;white-space:nowrap;letter-spacing:.03em;color:var(--ink)}
+.mk-item[data-item="fx-17"] .f17-copy.f17-b .f17-w{color:var(--g)}
+</style>
+  <div class="f17-field" data-mk-flow>
+    <div class="f17-copy"><span class="f17-w" data-slot="主題字">線上課程</span></div>
+    <div class="f17-copy f17-b"><span class="f17-w" data-slot="主題字">線上課程</span></div>
+    <div class="f17-copy"><span class="f17-w" data-slot="主題字">線上課程</span></div>
+    <div class="f17-copy f17-b"><span class="f17-w" data-slot="主題字">線上課程</span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 四份主題字（白藍交錯）在深度上錯開四分之一圈，各自從遠方（z 很深、看起來只剩小點）沿著鏡頭方向衝過來，
+  // 放大到鏡頭前時淡掉、再從最遠處出發；用 3D 透視的 translateZ 算位置，順便慢慢轉一點。
+  // 背景 28 條放射光線由中心往外拉長，加強穿越感。每 4 秒一輪，示範重播時頭尾一樣。
+  var field = root.querySelector('.f17-field');
+  var copies = [].slice.call(root.querySelectorAll('.f17-copy'));
+  var ws = [].slice.call(root.querySelectorAll('.f17-w'));
+  var fs = 280; if (ws[0].offsetWidth > 1680) fs = Math.floor(280 * 1680 / ws[0].offsetWidth);
+  ws.forEach(function (w) { w.style.fontSize = fs + 'px'; });
+  var P = 4, PER = 1000, SMIN = 0.02, SMAX = 7, N = copies.length;
+  var seed = 11;
+  function rnd() { seed = (seed + 0x6D2B79F5) >>> 0; var x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }
+  var SN = 28, streaks = [];
+  for (var j = 0; j < SN; j++) {
+    var el = document.createElement('div'); el.className = 'f17-streak';
+    field.insertBefore(el, copies[0]);
+    streaks.push({ el: el, ang: (j / SN) * 360 + rnd() * 10, off: rnd() });
+  }
+  MK.frame(function (t) {
+    var ph = (t - T.T0) / P;
+    streaks.forEach(function (s) {
+      var p = (((ph * 2 + s.off) % 1) + 1) % 1, q = p * p;
+      s.el.style.opacity = (0.5 * Math.sin(Math.PI * p)).toFixed(3);
+      s.el.style.width = (30 + 420 * q).toFixed(1) + 'px';
+      s.el.style.transform = 'rotate(' + s.ang.toFixed(2) + 'deg) translateX(' + (60 + 1100 * q).toFixed(1) + 'px)';
+    });
+    copies.forEach(function (c, k) {
+      var p = (((ph + k / N) % 1) + 1) % 1;
+      var s = SMIN * Math.pow(SMAX / SMIN, p);
+      var z = PER * (1 - 1 / s);                       // 透視下看起來剛好是 s 倍
+      // 還小（不到 0.5 倍）時完全看不見，放大到 0.5–0.9 倍之間才淡入：畫面正中間不會有一份小字跟大字疊在一起
+      var op = MK.ease.smooth((s - 0.5) / 0.4) * Math.pow(Math.min((1 - p) / 0.32, 1), 1.5);
+      var roll = (k % 2 ? 1 : -1) * p * 8;
+      c.style.transform = 'translateZ(' + z.toFixed(2) + 'px) rotate(' + roll.toFixed(2) + 'deg)';
+      c.style.opacity = Math.max(0, op).toFixed(3);
+      c.style.zIndex = 10 + Math.round(p * 100);
+    });
+  });
+});
+</script>
+</div>

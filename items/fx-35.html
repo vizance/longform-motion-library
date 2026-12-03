@@ -1,0 +1,39 @@
+<!--
+{
+ "id": "fx-35",
+ "name": "圖紋遮罩",
+ "group": "fx",
+ "family": "STYLE",
+ "layout": "full",
+ "when": "輕快、有活力的主題字：大字像一扇鏤空的窗，裡面是藍色斜紋一直往右流動，講到時字從左往右擦出來（例：每天寫一點、開始行動）",
+ "avoid": "嚴肅、沉重的結論改用 fx-24；要讓人一眼讀完一整句改用 fx-38；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["文字 ≤ 6 字", "建議 2.5–4 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "重點就是每天寫一點", "t": 0.4}
+ ],
+ "duration": 3.4,
+ "slots": {"文字": "每天寫一點"},
+ "slot_limits": {"文字": 6},
+ "source": "fx/effects/fx-35-text-mask-pattern",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "字擦出來時一聲輕的 swish"
+}
+-->
+<div class="mk-item" data-item="fx-35">
+<style>
+.mk-item[data-item="fx-35"] .f35-a{left:960px;top:540px}
+.mk-item[data-item="fx-35"] .f35-w{display:inline-block;white-space:nowrap;font-size:300px;font-weight:900;line-height:1.1;color:transparent;-webkit-background-clip:text;background-clip:text;background-size:160px 160px;background-image:repeating-linear-gradient(45deg,#8BB6FC 0px,#8BB6FC 56.5685px,#1B64D9 56.5685px,#1B64D9 113.137px)}
+</style>
+  <div class="mk-anchor f35-a"><div class="f35-w" style="transform:translate(-50%,-50%)" data-slot="文字">每天寫一點</div></div>
+<script>
+MK.scene(function (T, root) {
+  // 字本身是透明的窗，透出淺藍／藍 45 度斜紋；斜紋每秒往右流一格（160px，首尾接得上）。講到時字由左往右擦出來（0.5 秒）
+  var w = root.querySelector('.f35-w');
+  if (w.offsetWidth > 1600) w.style.fontSize = Math.floor(300 * 1600 / w.offsetWidth) + 'px';
+  MK.wipe(w, T.T1 - 0.1, { dir: 'right', dur: 0.5 });
+  MK.frame(function (t) {
+    w.style.backgroundPosition = ((t - T.T0) * 160).toFixed(2) + 'px 0px';
+  });
+});
+</script>
+</div>

@@ -1,0 +1,85 @@
+<!--
+{
+ "id": "x-magazine",
+ "name": "雜誌封面",
+ "group": "scene",
+ "family": "講者",
+ "layout": "th",
+ "when": "朱騏露臉，講到一個可以當成雜誌刊名的概念詞，後面接著要講幾個重點（例：很多人都聽過一個詞叫第二大腦，那它到底是什麼、要怎麼開始建）：畫面變成一本以朱騏當封面人物的雜誌",
+ "avoid": "沒有露臉、或朱騏不在畫面正中間改用 t-15-quote；想不到合適的英文刊名改用 x-wall；一集超過 1 次就沒效果；只是一個重點詞要強調改用 x-tags",
+ "limits": ["一集最多 1 次", "刊名用英文大寫 ≤ 7 個字母", "封面標題 1–3 條，數字 ≤ 3 字、文字 ≤ 8 字", "引子到刊名相隔 ≥ 2 秒", "刊名到後面重點相隔 ≥ 2.2 秒", "最後一拍後 ≥ 3 秒"],
+ "binds": [
+  {"key": "OPEN", "say": "很多人都聽過一個詞", "t": 0.8},
+  {"key": "HIT", "say": "叫做第二大腦", "t": 3.0},
+  {"key": "MORE", "say": "那它到底是什麼、要怎麼開始建", "t": 5.4}
+ ],
+ "duration": 9.0,
+ "slots": {
+  "刊名": "BRAIN",
+  "期別": "VOL.01",
+  "專題": "知識管理特刊",
+  "日期": "2026 DEC",
+  "數字1": "3", "標題1": "個步驟開始建",
+  "數字2": "15", "標題2": "分鐘每日整理",
+  "數字3": "1", "標題3": "個常見的誤會"
+ },
+ "slot_limits": {"刊名": 7, "期別": 6, "專題": 8, "日期": 8, "數字1": 3, "標題1": 8, "數字2": 3, "標題2": 8, "數字3": 3, "標題3": 8},
+ "needs": "刊名要在朱騏頭的後面，需要一張朱騏的去背圖。預覽用的是一張靜態去背照；正式影片裡朱騏是會動的影片，目前剪輯流程沒有逐格去背，所以套用時只有兩種做法：一、朱騏在這段幾乎不動，用同一格畫面截圖去背疊上去（刊名出現後整段大約 5–6 秒都是這張靜態圖，動作大的話會穿幫）；二、朱騏會動，請 AI 把去背那一層拿掉，刊名改成只放在頭頂上方、不跟頭重疊。只要 1 或 2 條封面標題時，請 AI 刪掉多的",
+ "source": "custom/x-magazine",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "刊名打出來那一下一聲 impact"
+}
+-->
+<div class="mk-item" data-item="x-magazine">
+<style>
+.mk-item[data-item="x-magazine"] .mg-cover{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.mk-item[data-item="x-magazine"] .mg-frame{position:absolute;left:40px;top:92px;width:1840px;height:948px;border:6px solid var(--mark)}
+.mk-item[data-item="x-magazine"] .mg-mast{position:absolute;left:0;top:226px;width:1920px;text-align:center;white-space:nowrap;font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;font-size:420px;line-height:.82;letter-spacing:18px;color:var(--gt)}
+.mk-item[data-item="x-magazine"] .mg-mw{display:inline-block}
+.mk-item[data-item="x-magazine"] .mg-cut{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+.mk-item[data-item="x-magazine"] .mg-top{position:absolute;top:112px;height:48px;display:flex;align-items:center;padding:0 18px;background:rgba(22,25,31,.95);color:var(--ink);font-size:28px;font-weight:700;letter-spacing:3px;white-space:nowrap}
+.mk-item[data-item="x-magazine"] .mg-din{font-family:"DIN Condensed",sans-serif;font-size:32px;padding-top:4px;letter-spacing:4px}
+.mk-item[data-item="x-magazine"] .mg-t1{left:84px}
+.mk-item[data-item="x-magazine"] .mg-t2{left:960px;transform:translateX(-50%)}
+.mk-item[data-item="x-magazine"] .mg-t3{right:84px}
+.mk-item[data-item="x-magazine"] .mg-line{position:absolute;left:84px;height:96px;display:flex;align-items:center;gap:20px;padding:0 30px 0 0;background:rgba(22,25,31,.95);box-shadow:0 12px 32px rgba(0,0,0,.35),inset 6px 0 0 var(--mark);white-space:nowrap}
+.mk-item[data-item="x-magazine"] .mg-n{min-width:96px;padding:6px 0 0 30px;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:80px;line-height:1;color:var(--g)}
+.mk-item[data-item="x-magazine"] .mg-tx{font-size:44px;font-weight:900;color:var(--ink)}
+.mk-item[data-item="x-magazine"] .mg-l1{top:520px}
+.mk-item[data-item="x-magazine"] .mg-l2{top:630px}
+.mk-item[data-item="x-magazine"] .mg-l3{top:740px}
+.mk-item[data-item="x-magazine"] .mg-code{position:absolute;left:84px;top:860px;width:240px;height:72px;background:#F4F5F7}
+.mk-item[data-item="x-magazine"] .mg-code svg{display:block;fill:#1A1D24}
+</style>
+  <div class="mg-cover" data-mk-cutout>
+    <div class="mg-frame"></div>
+    <div class="mg-mast"><span class="mg-mw" data-slot="刊名">BRAIN</span></div>
+  </div>
+  <img class="mg-cut" data-mk-cutout src="assets/mk/speaker_cut.png" alt="">
+  <span class="mg-top mg-t1 mg-din" data-bind="OPEN" data-off="0.3" data-anim="fade" data-d="0.3" data-slot="期別">VOL.01</span>
+  <span class="mg-top mg-t2" data-bind="OPEN" data-off="0.42" data-anim="fade" data-d="0.3" data-slot="專題">知識管理特刊</span>
+  <span class="mg-top mg-t3 mg-din" data-bind="OPEN" data-off="0.54" data-anim="fade" data-d="0.3" data-slot="日期">2026 DEC</span>
+  <div class="mg-line mg-l1" data-bind="MORE" data-off="0" data-anim="left" data-d="0.45"><span class="mg-n" data-slot="數字1">3</span><span class="mg-tx" data-slot="標題1">個步驟開始建</span></div>
+  <div class="mg-line mg-l2" data-bind="MORE" data-off="0.15" data-anim="left" data-d="0.45"><span class="mg-n" data-slot="數字2">15</span><span class="mg-tx" data-slot="標題2">分鐘每日整理</span></div>
+  <div class="mg-line mg-l3" data-bind="MORE" data-off="0.3" data-anim="left" data-d="0.45"><span class="mg-n" data-slot="數字3">1</span><span class="mg-tx" data-slot="標題3">個常見的誤會</span></div>
+  <div class="mg-code"><svg width="240" height="72" viewBox="0 0 240 72"><rect x="14" y="10" width="6" height="52"/><rect x="26" y="10" width="3" height="52"/><rect x="35" y="10" width="9" height="52"/><rect x="50" y="10" width="3" height="52"/><rect x="59" y="10" width="6" height="52"/><rect x="71" y="10" width="12" height="52"/><rect x="89" y="10" width="3" height="52"/><rect x="98" y="10" width="6" height="52"/><rect x="110" y="10" width="3" height="52"/><rect x="119" y="10" width="9" height="52"/><rect x="134" y="10" width="6" height="52"/><rect x="146" y="10" width="3" height="52"/><rect x="155" y="10" width="12" height="52"/><rect x="173" y="10" width="3" height="52"/><rect x="182" y="10" width="6" height="52"/><rect x="194" y="10" width="9" height="52"/><rect x="209" y="10" width="3" height="52"/><rect x="218" y="10" width="8" height="52"/></svg></div>
+<script>
+MK.scene(function (T, root) {
+  var mast = root.querySelector('.mg-mast'), cut = root.querySelector('.mg-cut');
+  // 刊名照字母數放大到約 1560 寬（上限 460px）：載入時量一次
+  mast.style.fontSize = '100px';
+  var w100 = root.querySelector('.mg-mw').offsetWidth || 1;
+  mast.style.fontSize = Math.max(240, Math.min(460, Math.floor(1560 / w100 * 100))) + 'px';
+  // 拍 1 講到引子：封面細框由左往右擦開，＋0.3 起上緣三個小字依序浮出（外層 data-bind，相隔 0.12 秒）
+  MK.wipe('.mg-frame', T.OPEN, { dir: 'right', dur: 0.6 });
+  // 拍 2 講到那個詞：刊名的字母一個一個彈出，落在朱騏頭的後面（去背的朱騏這一刻才疊上去）
+  MK.frame(function (t) { cut.style.visibility = t >= T.HIT ? 'visible' : 'hidden'; });
+  MK.chars(root.querySelector('.mg-mw'), T.HIT, { mode: 'pop', stagger: 0.08, dur: 0.4 });
+  // 拍 3 講到後面的重點：封面標題一條一條滑進來（外層），數字跟著數上去 → ＋0.9 條碼擦開
+  [].slice.call(root.querySelectorAll('.mg-n')).forEach(function (n, i) {
+    if (/^\d+$/.test(n.textContent.trim())) MK.count(n, T.MORE + 0.15 * i + 0.1, { from: 0, dur: 0.6 });
+  });
+  MK.wipe('.mg-code', T.MORE + 0.9, { dir: 'right', dur: 0.4 });
+});
+</script>
+</div>

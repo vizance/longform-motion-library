@@ -1,0 +1,111 @@
+<!--
+{
+ "id": "x-news",
+ "name": "新聞快訊",
+ "group": "scene",
+ "family": "數字",
+ "layout": "board",
+ "when": "轉述一則新聞、公告或官方數據，裡面有一個大數字和一段變化：快訊標題出現，講到數字時大數字卡翻起來數上去，講到變化時走勢線畫出來，最後補上出處",
+ "avoid": "講自己的經驗或頻道數字改用 x-numbers 或 x-trend；數字超過一個改用 x-versus；只是一句重點沒有數字改用 x-point",
+ "limits": ["1 個數字＋1 條走勢", "標題 ≤ 14 字", "來源 ≤ 24 字", "數字說明 ≤ 8 字、單位 ≤ 2 字", "開場到講數字 ≥ 2.2 秒", "數字到變化 ≥ 2.4 秒", "變化到出處 ≥ 3.1 秒", "出處後 ≥ 2.8 秒"],
+ "binds": [
+  {"key": "T1", "say": "新的閱讀調查說，電子書的閱讀時間變成兩倍", "t": 2.4},
+  {"key": "T2", "say": "而且是最近半年一路往上爬", "t": 5.0},
+  {"key": "T3", "say": "出處我放在下面，大家可以自己去看", "t": 8.2}
+ ],
+ "duration": 11.2,
+ "slots": {
+  "標籤": "快訊",
+  "標題": "範例：電子書閱讀時間翻倍",
+  "數字說明": "電子書閱讀時間",
+  "數字": "2",
+  "單位": "倍",
+  "數字下方": "比去年同期",
+  "走勢標題": "近 6 個月",
+  "漲幅": "+120%",
+  "來源": "資料來源：範例，套用時請換成真實出處"
+ },
+ "slot_limits": {"標籤": 2, "標題": 14, "數字說明": 8, "數字": 5, "單位": 2, "數字下方": 6, "走勢標題": 6, "漲幅": 6, "來源": 24},
+ "needs": "一定要換成真實數字與出處，不可用示範數字。畫面上的數字、漲幅、標題都是編的範例；走勢線的 6 個點高低請 AI 照實際資料調整",
+ "source": "custom/x-news",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "大數字翻起來時一顆 impact"
+}
+-->
+<div class="mk-item" data-item="x-news">
+<style>
+.mk-item[data-item="x-news"] .xn-lab{left:80px;top:108px}
+.mk-item[data-item="x-news"] .xn-bar{left:80px;top:222px;width:1260px;height:104px;display:flex;align-items:center;overflow:hidden}
+.mk-item[data-item="x-news"] .xn-tag{width:150px;height:104px;background:var(--mark);color:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;flex:none;transform-origin:50% 100%}
+.mk-item[data-item="x-news"] .xn-hd{padding-left:36px;font-size:50px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-news"] .xn-big{left:80px;top:366px;width:560px;height:400px;transform-origin:50% 100%}
+.mk-item[data-item="x-news"] .xn-trend{left:680px;top:366px;width:660px;height:400px;transform-origin:50% 100%}
+.mk-item[data-item="x-news"] .xn-k{position:absolute;left:44px;top:40px;display:flex;align-items:center;gap:14px;font-size:34px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.mk-item[data-item="x-news"] .xn-k .i{font-size:38px;color:var(--g)}
+.mk-item[data-item="x-news"] .xn-num{position:absolute;left:44px;top:100px;display:flex;align-items:baseline;gap:14px;white-space:nowrap}
+.mk-item[data-item="x-news"] .xn-n{font-size:230px}
+.mk-item[data-item="x-news"] .xn-u{font-size:64px;font-weight:900}
+.mk-item[data-item="x-news"] .xn-sub{position:absolute;left:44px;bottom:40px;font-size:32px;color:var(--mute);font-weight:700;white-space:nowrap}
+.mk-item[data-item="x-news"] .xn-chart{position:absolute;left:44px;top:110px;width:572px;height:250px;overflow:visible}
+.mk-item[data-item="x-news"] .xn-line{fill:none;stroke:var(--g);stroke-width:6;stroke-linejoin:round}
+.mk-item[data-item="x-news"] .xn-area{fill:var(--gt);stroke:none}
+.mk-item[data-item="x-news"] .xn-base{stroke:var(--rule);stroke-width:2}
+.mk-item[data-item="x-news"] .xn-dot{fill:var(--g)}
+.mk-item[data-item="x-news"] .xn-up{right:44px;top:30px;font-size:40px;padding:8px 22px}
+.mk-item[data-item="x-news"] .xn-src{left:80px;top:806px;width:1260px;height:76px;display:flex;align-items:center;gap:16px;padding:0 32px;font-size:30px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.mk-item[data-item="x-news"] .xn-src .i{font-size:32px;color:var(--g)}
+</style>
+  <div class="label xn-lab" data-off="0.15" data-anim="left"><span class="k">NEWS</span><span>這則新聞說</span></div>
+  <div class="card xn-bar"><div class="xn-tag"><span data-slot="標籤">快訊</span></div><div class="xn-hd" data-slot="標題">範例：電子書閱讀時間翻倍</div></div>
+  <div class="card xn-big">
+    <div class="xn-k"><span data-slot="數字說明">電子書閱讀時間</span></div>
+    <div class="xn-num"><span class="mk-bignum xn-n" data-slot="數字">2</span><span class="xn-u" data-slot="單位">倍</span></div>
+    <div class="xn-sub" data-slot="數字下方">比去年同期</div>
+  </div>
+  <div class="card xn-trend">
+    <div class="xn-k"><svg class="i"><use href="#mk-trend"/></svg><span data-slot="走勢標題">近 6 個月</span></div>
+    <span class="pill g xn-up" data-bind="T2" data-off="1.4" data-anim="pop" data-slot="漲幅">+120%</span>
+    <svg class="xn-chart" viewBox="0 0 572 250" data-pts="196,170,176,120,96,24"><line class="xn-base" x1="0" y1="240" x2="572" y2="240"/><path class="xn-area"/><polyline class="xn-line"/><circle class="xn-dot" r="14"/></svg>
+  </div>
+  <div class="card xn-src"><svg class="i"><use href="#mk-link"/></svg><span data-slot="來源">資料來源：範例，套用時請換成真實出處</span></div>
+<script>
+MK.scene(function (T, root) {
+  // 走勢線：6 個點平均排開（y 越小越高）
+  var svg = root.querySelector('.xn-chart');
+  var ys = svg.getAttribute('data-pts').split(',').map(Number), n = ys.length;
+  var pts = ys.map(function (y, i) { return [16 + i * (540 / (n - 1)), Math.max(16, Math.min(232, y))]; });
+  var poly = pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1]; }).join(' ');
+  svg.querySelector('.xn-line').setAttribute('points', poly);
+  svg.querySelector('.xn-area').setAttribute('d', 'M' + pts[0][0] + ' 240L' + poly.replace(/ /g, 'L') + 'L' + pts[n - 1][0] + ' 240Z');
+  var dot = svg.querySelector('.xn-dot'), area = svg.querySelector('.xn-area');
+  dot.setAttribute('cx', pts[n - 1][0]); dot.setAttribute('cy', pts[n - 1][1]);
+  var tag = root.querySelector('.xn-tag'), big = root.querySelector('.xn-big'), tr = root.querySelector('.xn-trend');
+  // 從平躺翻起來（以底邊為軸）
+  function flipUp(el, t0, d) {
+    MK.frame(function (t) {
+      var p = MK.prog(t, t0, d), k = MK.ease.out3(p);
+      el.style.opacity = (t < t0 ? 0 : Math.min(1, p * 3)).toFixed(3);
+      el.style.transform = 'perspective(1400px) rotateX(' + (80 * (1 - k)).toFixed(2) + 'deg)';
+    });
+  }
+  // 開場：快訊標籤翻起來、標題條由左擦開、標題逐字
+  flipUp(tag, T.T0 + 0.5, 0.5);
+  MK.wipe('.xn-bar', T.T0 + 0.35, { dir: 'right', dur: 0.5 });
+  MK.chars('.xn-hd', T.T0 + 0.9, { mode: 'rise', stagger: 0.03 });
+  // 講到數字：大數字卡翻起來，數字數上去
+  flipUp(big, T.T1, 0.6);
+  MK.count('.xn-n', T.T1 + 0.2, { dur: 0.8 });
+  // 講到變化：走勢卡翻起來，折線畫上去、畫完後面淡入，終點圓與漲幅彈出
+  flipUp(tr, T.T2, 0.6);
+  MK.draw('.xn-line', T.T2 + 0.4, { dur: 1.0 });
+  MK.frame(function (t) {
+    area.style.opacity = (0.9 * MK.prog(t, T.T2 + 1.1, 0.5)).toFixed(3);
+    var q = MK.prog(t, T.T2 + 1.4, 0.35);
+    dot.style.opacity = q > 0 ? '1' : '0';
+    dot.setAttribute('r', (14 * MK.ease.back(q)).toFixed(2));
+  });
+  // 講到出處：來源列由左擦開
+  MK.wipe('.xn-src', T.T3, { dir: 'right', dur: 0.5 });
+});
+</script>
+</div>

@@ -1,0 +1,62 @@
+<!--
+{
+ "id": "t-11-summary",
+ "name": "總結字卡",
+ "group": "template",
+ "family": "下方字卡",
+ "layout": "th",
+ "when": "朱騏對鏡頭講完一段或一章，用一兩行總結句讓觀眾帶走：卡片在人頭畫面下方置中，左邊圓圈描出來打勾",
+ "avoid": "中途出現的新資訊改用 t-06-concept 或 t-07-key-point；要讓人截圖帶走的金句改用 t-15-quote；這段沒有朱騏的畫面（只有聲音）改用 t-11-summary-full",
+ "limits": ["1–2 行，每行 ≤ 15 字", "標籤 2–4 字（直排在卡片左邊）", "建議 6 秒，最短 4 秒", "一段講解收尾用一次"],
+ "binds": [
+  {"key": "T1", "say": "所以重點就是，每天寫一張卡片，一年後你就有 365 篇素材", "t": 0.35}
+ ],
+ "duration": 6.0,
+ "slots": {
+  "標籤": "總結",
+  "第一行": "每天寫一張卡片",
+  "第二行": "一年後就有 365 篇素材"
+ },
+ "slot_limits": {"標籤": 4, "第一行": 15, "第二行": 15},
+ "needs": "只要一行時，請 AI 刪掉第二行",
+ "source": "scenes/11-summary",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "卡片出現時一聲 ding"
+}
+-->
+<div class="mk-item" data-item="t-11-summary">
+<style>
+.mk-item[data-item="t-11-summary"] .m11-pos{position:absolute;left:0;width:1920px;bottom:160px;display:flex;justify-content:center}
+.mk-item[data-item="t-11-summary"] .m11-wrap{position:relative;display:flex;align-items:stretch}
+.mk-item[data-item="t-11-summary"] .m11-tag{position:relative;width:52px;background:var(--mark);color:#fff;font-size:28px;font-weight:900;letter-spacing:4px;line-height:1;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;white-space:nowrap}
+.mk-item[data-item="t-11-summary"] .m11-card{position:relative;display:flex;align-items:center;gap:26px;padding:22px 40px 22px 30px;background:rgba(22,25,31,.95);box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08)}
+.mk-item[data-item="t-11-summary"] .m11-ring{width:84px;height:84px;flex:none;color:var(--g);font-size:84px;display:flex}
+.mk-item[data-item="t-11-summary"] .m11-ring svg{stroke-width:1.9}
+.mk-item[data-item="t-11-summary"] .m11-txt{display:flex;flex-direction:column}
+.mk-item[data-item="t-11-summary"] .m11-ln{font-size:44px;font-weight:900;line-height:1.34;color:var(--ink);white-space:nowrap}
+</style>
+  <div class="m11-pos">
+    <div class="m11-wrap">
+      <div class="m11-tag" data-off="0.12" data-anim="fade" data-d="0.3"><span data-slot="標籤">總結</span></div>
+      <div class="m11-card" data-off="0" data-anim="left" data-d="0.55">
+        <div class="m11-ring"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7.4 12.4 3.2 3.2 6-6.4"/></svg></div>
+        <div class="m11-txt">
+          <span class="m11-ln" data-slot="第一行">每天寫一張卡片</span>
+          <span class="m11-ln" data-slot="第二行">一年後就有 365 篇素材</span>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var lines = [].slice.call(root.querySelectorAll('.m11-ln'));
+  // 外殼：卡片由左往右擦開 → 0.12 左邊直排標籤淡入（置中的卡片，標籤改放左邊才不會碰到臉） → 0.3 圓圈描出來 → 0.85 打勾
+  MK.wipe('.m11-card', T.T0, { dir: 'right', dur: 0.55 });
+  MK.draw('.m11-ring svg', T.T0 + 0.3, { dur: 0.55, stagger: 0.55 });
+  // 講到總結：第一行逐字上浮，第二行晚 0.35 秒
+  lines.forEach(function (l, i) { MK.chars(l, T.T1 + i * 0.35, { mode: 'rise', stagger: 0.03 }); });
+  // 段尾：整張卡向左擦掉
+  MK.wipe('.m11-wrap', T.T0 - 1, { dir: 'right', dur: 0.01, out: T.END - 0.65, outDur: 0.3 });
+});
+</script>
+</div>

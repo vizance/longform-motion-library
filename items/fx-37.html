@@ -1,0 +1,62 @@
+<!--
+{
+ "id": "fx-37",
+ "name": "液體填充",
+ "group": "fx",
+ "family": "STYLE",
+ "layout": "full",
+ "when": "累積、慢慢補滿的感覺：一行空心大字，講到時裡面的藍色液體帶著波浪從底部漲上來，漲滿後停住（例：知識複利、每天 15 分鐘）",
+ "avoid": "要顯示具體的百分比或進度數字改用 x-ring；要數字從 0 長上來改用 fx-29；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["文字 ≤ 6 字", "建議 3–5 秒（漲滿約 1.4 秒）", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "這就是知識複利", "t": 0.4}
+ ],
+ "duration": 4.0,
+ "slots": {"文字": "知識複利"},
+ "slot_limits": {"文字": 6},
+ "source": "fx/effects/fx-37-liquid-fill",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "液體漲上來時一聲輕的上升音"
+}
+-->
+<div class="mk-item" data-item="fx-37">
+<style>
+.mk-item[data-item="fx-37"] .f37-a{left:960px;top:540px}
+.mk-item[data-item="fx-37"] .f37-box{position:relative;display:inline-block;white-space:nowrap;font-size:280px;font-weight:900;line-height:1}
+.mk-item[data-item="fx-37"] .f37-ghost{visibility:hidden}
+.mk-item[data-item="fx-37"] .f37-ly{position:absolute;left:0;top:0;white-space:nowrap}
+.mk-item[data-item="fx-37"] .f37-line{color:#0E1015;-webkit-text-stroke:8px var(--g);paint-order:stroke fill;opacity:.88}
+.mk-item[data-item="fx-37"] .f37-back{color:var(--mark);opacity:.7}
+.mk-item[data-item="fx-37"] .f37-front{color:var(--g)}
+</style>
+  <div class="mk-anchor f37-a"><div class="f37-box" style="transform:translate(-50%,-50%)" data-overlap="ok"><span class="f37-ghost" data-slot="文字">知識複利</span></div></div>
+<script>
+MK.scene(function (T, root) {
+  // 空心藍框字裡有兩層液體（後面一層深藍、前面一層淺藍，波浪方向相反）；
+  // 講到時液面 1.4 秒從字底漲到字頂（先慢後快再慢），波浪一直晃，漲滿後停在滿的狀態
+  var box = root.querySelector('.f37-box'), ghost = root.querySelector('.f37-ghost');
+  if (ghost.offsetWidth > 1600) box.style.fontSize = Math.floor(280 * 1600 / ghost.offsetWidth) + 'px';
+  var SIZE = parseFloat(getComputedStyle(box).fontSize), txt = ghost.textContent;
+  function layer(c) { var l = document.createElement('span'); l.className = 'f37-ly ' + c; l.textContent = txt; box.appendChild(l); return l; }
+  layer('f37-line');
+  var back = layer('f37-back'), front = layer('f37-front');
+  var AMP = 16, CYC = 3.2, MOVE = 1.4;
+  function poly(phase, lv) {
+    var H = SIZE, y0 = (H + AMP + 6) - lv * (H + 2 * AMP + 12), pts = [];
+    for (var i = 0; i <= 48; i++) {
+      var u = -0.02 + 1.04 * i / 48;
+      pts.push((u * 100).toFixed(2) + '% ' + (y0 + AMP * Math.sin(u * CYC * Math.PI * 2 + phase)).toFixed(1) + 'px');
+    }
+    pts.push('102% ' + (H + 40) + 'px', '-2% ' + (H + 40) + 'px');
+    return 'polygon(' + pts.join(',') + ')';
+  }
+  MK.frame(function (t) {
+    var lv = MK.ease.smooth(MK.prog(t, T.T1, MOVE));
+    var ph = (t - T.T0) * Math.PI * 2 / 1.5;
+    front.style.clipPath = poly(ph, lv);
+    back.style.clipPath = poly(-ph + 1.7, Math.min(1, lv * 1.04));
+    front.style.visibility = back.style.visibility = lv > 0.001 ? 'visible' : 'hidden';
+  });
+});
+</script>
+</div>

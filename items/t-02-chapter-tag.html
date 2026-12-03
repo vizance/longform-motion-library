@@ -1,0 +1,43 @@
+<!--
+{
+ "id": "t-02-chapter-tag",
+ "name": "章節角標",
+ "group": "template",
+ "family": "版面",
+ "layout": "th",
+ "when": "章節轉場之後回到朱騏講話的畫面，在右上角放一個小角標，提醒觀眾現在在第幾章；也可以疊在其他講者畫面上的字卡一起用",
+ "avoid": "章節開頭本身改用 t-01-chapter；畫面兩側已經有卡片時（t-05-two-sides、t-03-side-panel）不要再疊角標；換到解說板時不用角標，解說板左上角已經有標題",
+ "limits": ["章名 ≤ 10 字", "章號 2 位數", "建議停 3.5–8 秒", "同一章只在剛開始講時放一次"],
+ "binds": [
+  {"key": "T1", "say": "先來看，為什麼我們讀完一本書很快就忘了", "t": 0.2}
+ ],
+ "duration": 6.0,
+ "slots": {"章號": "01", "章名": "為什麼讀完就忘"},
+ "slot_limits": {"章號": 2, "章名": 10},
+ "source": "scenes/02-chapter-tag",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="t-02-chapter-tag">
+<style>
+.mk-item[data-item="t-02-chapter-tag"] .ct-card{right:80px;top:140px;height:104px;display:flex;align-items:center;gap:22px;padding:0 32px 0 0;overflow:hidden}
+.mk-item[data-item="t-02-chapter-tag"] .ct-no{width:104px;height:104px;flex:none;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:60px;padding-top:6px}
+.mk-item[data-item="t-02-chapter-tag"] .ct-col{display:flex;flex-direction:column;gap:6px;white-space:nowrap}
+.mk-item[data-item="t-02-chapter-tag"] .ct-k{font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:26px;letter-spacing:5px;line-height:1;color:var(--m)}
+.mk-item[data-item="t-02-chapter-tag"] .ct-t{font-size:36px;font-weight:900;line-height:1.2;color:var(--ink)}
+</style>
+  <div class="card fl ct-card" data-bind="T1" data-off="0" data-anim="right" data-d="0.5">
+    <div class="ct-no"><span class="ct-num" data-slot="章號">01</span></div>
+    <div class="ct-col">
+      <div class="ct-k" data-bind="T1" data-off="0.2" data-anim="fade" data-d="0.4">CHAPTER</div>
+      <div class="ct-t"><span class="ct-name" data-slot="章名">為什麼讀完就忘</span></div>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 角標滑進來 → 號碼重拍一下 → 章名逐字浮上來
+  MK.chars('.ct-num', T.T1 + 0.15, { mode: 'rise', stagger: 0.05 });
+  MK.chars('.ct-name', T.T1 + 0.3, { mode: 'rise', stagger: 0.035 });
+});
+</script>
+</div>

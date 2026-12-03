@@ -1,0 +1,108 @@
+<!--
+{
+ "id": "x-ring-facets",
+ "name": "環形圖註解",
+ "group": "scene",
+ "family": "清單",
+ "layout": "board",
+ "when": "一件事由 3–4 個面向組成、缺一不可（一篇好文章要顧到觀點、結構、例子和節奏）",
+ "avoid": "一個比例、百分比改用 x-ring；面向有先後、會循環改用 x-process-loop；只是並列的重點、沒有「組成一件事」的關係改用 t-12-keywords；超過 4 個面向改用 t-04a-list",
+ "limits": ["3–4 個面向", "標題 ≤ 10 字", "中間主題 ≤ 4 字", "面向名稱 ≤ 4 字", "說明 ≤ 6 字（名稱 4 字時說明 ≤ 5 字）", "第一個面向離開頭 ≥ 2.2 秒", "每個面向相隔 ≥ 2.5 秒", "總結句在最後一個面向後 ≥ 2.5 秒", "總結後 ≥ 2.6 秒"],
+ "binds": [
+  {"key": "T1", "say": "第一個是觀點，要有自己的話", "t": 2.2},
+  {"key": "T2", "say": "第二是結構，讓人一眼看懂", "t": 4.7},
+  {"key": "T3", "say": "第三是例子，最好是真實經驗", "t": 7.2},
+  {"key": "T4", "say": "最後是節奏，讀起來要順", "t": 9.7},
+  {"key": "ALL", "say": "這四個少一個，文章就撐不起來", "t": 12.2}
+ ],
+ "duration": 14.8,
+ "slots": {
+  "標題": "好文章的四個面向",
+  "主題": "好文章",
+  "面向1": "觀點", "說明1": "有自己的話",
+  "面向2": "結構", "說明2": "一眼看懂",
+  "面向3": "例子", "說明3": "有真實經驗",
+  "面向4": "節奏", "說明4": "讀起來順"
+ },
+ "slot_limits": {"標題": 10, "主題": 4, "面向1": 4, "說明1": 6, "面向2": 4, "說明2": 6, "面向3": 4, "說明3": 6, "面向4": 4, "說明4": 6},
+ "needs": "圓環會照面向數自動切成 3 或 4 段（從 12 點鐘順時針）；只要 3 個面向時請 AI 刪掉第 4 列；沒有總結句時請 AI 把總結那一拍綁在最後一個面向後 2 秒",
+ "source": "custom/x-ring-facets",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="x-ring-facets">
+<style>
+.mk-item[data-item="x-ring-facets"] .xrf-lab{left:80px;top:108px}
+.mk-item[data-item="x-ring-facets"] .xrf-box{left:150px;top:300px;width:540px;height:540px}
+.mk-item[data-item="x-ring-facets"] .xrf-svg{position:absolute;left:0;top:0;width:540px;height:540px;overflow:visible}
+.mk-item[data-item="x-ring-facets"] .xrf-svg path{fill:none;stroke-width:22}
+.mk-item[data-item="x-ring-facets"] .xrf-trk{stroke:var(--row)}
+.mk-item[data-item="x-ring-facets"] .xrf-seg{stroke:var(--g)}
+.mk-item[data-item="x-ring-facets"] .xrf-topic{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:60px;font-weight:900;line-height:1.2;white-space:nowrap}
+.mk-item[data-item="x-ring-facets"] .xrf-trip{position:absolute;left:140px;top:140px;width:260px;height:260px;border-radius:50%;box-shadow:0 0 0 3px var(--g);opacity:0}
+.mk-item[data-item="x-ring-facets"] .xrf-bd{position:absolute;width:0;height:0}
+.mk-item[data-item="x-ring-facets"] .xrf-bd .mk-no{left:-34px;top:-34px;width:68px;height:68px;font-size:40px;box-shadow:0 0 0 6px #0E1015}
+.mk-item[data-item="x-ring-facets"] .xrf-row{position:absolute;left:780px;width:540px;height:124px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);display:flex;align-items:center;gap:24px;padding:0 28px}
+.mk-item[data-item="x-ring-facets"] .xrf-glow{position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--g);opacity:0}
+.mk-item[data-item="x-ring-facets"] .xrf-row .mk-no{position:relative;width:60px;height:60px;font-size:36px}
+.mk-item[data-item="x-ring-facets"] .xrf-n{font-size:50px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-ring-facets"] .xrf-d{font-size:36px;font-weight:700;white-space:nowrap;color:var(--ink2)}
+</style>
+  <div class="label xrf-lab" data-off="0" data-anim="up" data-d="0.5"><span class="k">FACETS</span><span class="xrf-title" data-slot="標題">好文章的四個面向</span></div>
+  <div class="mk-abs xrf-box">
+    <svg class="xrf-svg" viewBox="0 0 540 540"><g class="xrf-trks"></g><g class="xrf-segs"></g></svg>
+    <div class="xrf-trip"></div>
+    <div class="xrf-topic"><span class="xrf-tt" data-slot="主題">好文章</span></div>
+  </div>
+  <div class="xrf-row"><div class="xrf-glow"></div><span class="mk-no">1</span><span class="xrf-n" data-slot="面向1">觀點</span><span class="xrf-d" data-slot="說明1">有自己的話</span></div>
+  <div class="xrf-row"><div class="xrf-glow"></div><span class="mk-no">2</span><span class="xrf-n" data-slot="面向2">結構</span><span class="xrf-d" data-slot="說明2">一眼看懂</span></div>
+  <div class="xrf-row"><div class="xrf-glow"></div><span class="mk-no">3</span><span class="xrf-n" data-slot="面向3">例子</span><span class="xrf-d" data-slot="說明3">有真實經驗</span></div>
+  <div class="xrf-row"><div class="xrf-glow"></div><span class="mk-no">4</span><span class="xrf-n" data-slot="面向4">節奏</span><span class="xrf-d" data-slot="說明4">讀起來順</span></div>
+<script>
+MK.scene(function (T, root) {
+  var rows = [].slice.call(root.querySelectorAll('.xrf-row')), n = rows.length;
+  var keys = ['T1', 'T2', 'T3', 'T4'], at = rows.map(function (r, i) { return T[keys[i]]; });
+  var ALL = T.ALL !== undefined ? T.ALL : at[n - 1] + 2.0;
+  var C = 270, R = 215, GAPD = 5, NS = 'http://www.w3.org/2000/svg', box = root.querySelector('.xrf-box');
+  function pt(a) { a = a * Math.PI / 180; return (C + R * Math.cos(a)).toFixed(1) + ' ' + (C + R * Math.sin(a)).toFixed(1); }
+  function arc(a0, a1) { return 'M' + pt(a0) + ' A' + R + ' ' + R + ' 0 ' + (a1 - a0 > 180 ? 1 : 0) + ' 1 ' + pt(a1); }
+  // 圓環照面向數切段（12 點鐘起順時針），每段的編號圓放在段的中點
+  var segs = [], trks = [], bds = [];
+  rows.forEach(function (r, i) {
+    var a0 = -90 + 360 * i / n + GAPD, a1 = -90 + 360 * (i + 1) / n - GAPD, mid = (a0 + a1) / 2 * Math.PI / 180;
+    var tk = document.createElementNS(NS, 'path'); tk.setAttribute('class', 'xrf-trk'); tk.setAttribute('d', arc(a0, a1)); root.querySelector('.xrf-trks').appendChild(tk); trks.push(tk);
+    var sg = document.createElementNS(NS, 'path'); sg.setAttribute('class', 'xrf-seg'); sg.setAttribute('d', arc(a0, a1)); root.querySelector('.xrf-segs').appendChild(sg); segs.push(sg);
+    var bd = document.createElement('div'); bd.className = 'xrf-bd'; bd.style.left = (C + R * Math.cos(mid)).toFixed(1) + 'px'; bd.style.top = (C + R * Math.sin(mid)).toFixed(1) + 'px';
+    bd.innerHTML = '<span class="mk-no">' + (i + 1) + '</span>'; box.appendChild(bd); bds.push(bd.firstChild);
+    // 清單列：4 列時從 y 270 起，3 列時置中
+    r.style.top = (n === 4 ? 270 + i * 150 : 345 + i * 150) + 'px';
+  });
+  MK.chars('.xrf-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  trks.forEach(function (p, i) { MK.draw(p, T.T0 + 1.0 + i * 0.12, { dur: 0.5 }); });   // 灰環錯拍描出
+  MK.chars('.xrf-tt', T.T0 + 1.5, { mode: 'rise', stagger: 0.06 });
+  rows.forEach(function (r, i) {
+    var t = at[i];
+    MK.draw(segs[i], t, { dur: 0.6 });                                  // 那一段描成主色
+    MK.wipe(r, t, { dir: 'right', dur: 0.4 });                          // 那一列寫出來
+    MK.chars([r.querySelector('.xrf-n'), r.querySelector('.xrf-d')], t + 0.12, { mode: 'rise', stagger: 0.04 });
+    MK.beat(r.querySelector('.mk-no'), t + 0.3, { scale: 1.25 });
+    if (i < n - 1) MK.dim(r, at[i + 1] + 0.5, { to: 0.45, back: ALL });   // 下一列聚焦時這一列退焦
+  });
+  var trip = root.querySelector('.xrf-trip');
+  MK.frame(function (t) {
+    bds.forEach(function (b, i) {                                         // 編號圓在描完前彈出
+      var p = MK.prog(t, at[i] + 0.3, 0.35);
+      b.style.opacity = t < at[i] + 0.3 ? '0' : Math.min(1, p * 2).toFixed(3);
+      b.style.transform = 'scale(' + (0.4 + 0.6 * MK.ease.back(p)).toFixed(4) + ')';
+    });
+    rows.forEach(function (r, i) {
+      var end = i + 1 < n ? at[i + 1] + 0.5 : ALL;
+      r.querySelector('.xrf-glow').style.opacity = (MK.ease.out3(MK.prog(t, at[i] + 0.5, 0.3)) * (1 - MK.ease.inOut2(MK.prog(t, end, 0.3)))).toFixed(3);
+    });
+    var q = MK.prog(t, ALL, 0.7);                                          // 總結：全部亮回、主題漣漪
+    trip.style.opacity = (t >= ALL && q < 1 ? 0.8 * (1 - q) : 0).toFixed(3);
+    trip.style.transform = 'scale(' + (1 + 0.3 * MK.ease.out3(q)).toFixed(4) + ')';
+  });
+});
+</script>
+</div>

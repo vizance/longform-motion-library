@@ -1,0 +1,80 @@
+<!--
+{
+ "id": "fx-14",
+ "name": "跑馬看板",
+ "group": "fx",
+ "family": "FLOW",
+ "layout": "full",
+ "when": "公告、開課、限時優惠這類要熱鬧一下的時刻：五行跑馬燈疊滿畫面，每行字體、大小、速度、方向都不一樣，藍底行與深底行交錯（例：寫作課開跑、限時早鳥）",
+ "avoid": "要讓觀眾看清楚優惠細節（價格、日期）改用 t-07-key-point 或 x-numbers；只有一個主題詞改用 fx-09；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["五行，每行 ≤ 8 字（英文 ≤ 12 個字母）", "整段 3–4 秒（每 4 秒循環一輪，可以更長）", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "好消息，寫作課正式開跑，早鳥只到這週日", "t": 0.3}
+ ],
+ "duration": 4.0,
+ "slots": {"第一行": "寫作課開跑", "第二行": "限時早鳥", "第三行": "NOW OPEN", "第四行": "名額有限", "第五行": "知識複利"},
+ "slot_limits": {"第一行": 8, "第二行": 8, "第三行": 12, "第四行": 8, "第五行": 8},
+ "source": "fx/effects/fx-14-marquee-board",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "needs": "原版用網路字型，這裡改用電腦裡已經有的字型（黑體、明體、窄體英文、等寬字），不需要網路"
+}
+-->
+<div class="mk-item" data-item="fx-14">
+<style>
+.mk-item[data-item="fx-14"] .f14-src{display:none}
+.mk-item[data-item="fx-14"] .f14-band{position:absolute;left:0;width:1920px;overflow:hidden}
+.mk-item[data-item="fx-14"] .f14-fill{background:var(--mark);color:#fff}
+.mk-item[data-item="fx-14"] .f14-plain{color:var(--g)}
+.mk-item[data-item="fx-14"] .f14-plain.f14-w{color:var(--ink)}
+.mk-item[data-item="fx-14"] .f14-row{position:absolute;left:0;top:0;display:flex;align-items:center;white-space:nowrap}
+.mk-item[data-item="fx-14"] .f14-u{flex:0 0 auto;display:block;white-space:nowrap;line-height:1}
+</style>
+  <span class="f14-src" data-slot="第一行">寫作課開跑</span>
+  <span class="f14-src" data-slot="第二行">限時早鳥</span>
+  <span class="f14-src" data-slot="第三行">NOW OPEN</span>
+  <span class="f14-src" data-slot="第四行">名額有限</span>
+  <span class="f14-src" data-slot="第五行">知識複利</span>
+  <div class="f14-flow" data-mk-flow></div>
+<script>
+MK.scene(function (T, root) {
+  // 五行橫帶由上到下排滿：藍底白字行與深底藍／白字行交錯；每行字體、字級、速度、方向都不同。
+  // 每 4 秒每行剛好走整數個「詞・」，示範重播時頭尾一樣。
+  var words = [].slice.call(root.querySelectorAll('.f14-src')).map(function (s) { return s.textContent.trim(); });
+  var flow = root.querySelector('.f14-flow');
+  var P = 4, W = 1920;
+  var ST = [
+    { ff: '"Noto Sans TC","PingFang TC",sans-serif', fw: 900, v: 330, dir: -1, h: 1.15, cls: 'f14-fill' },
+    { ff: '"Noto Serif CJK TC","Songti TC",serif', fw: 700, v: 240, dir: 1, h: 0.85, cls: 'f14-plain f14-w' },
+    { ff: '"DIN Condensed","Avenir Next Condensed","Noto Sans TC",sans-serif', fw: 700, v: 420, dir: -1, h: 1.25, cls: 'f14-fill' },
+    { ff: 'Menlo,"Courier New","Noto Sans TC",monospace', fw: 700, v: 280, dir: 1, h: 0.85, cls: 'f14-plain' },
+    { ff: '"Noto Sans TC","PingFang TC",sans-serif', fw: 900, v: 380, dir: -1, h: 0.9, cls: 'f14-fill' }
+  ];
+  var total = 1000, hs = ST.reduce(function (a, s) { return a + s.h; }, 0), y = 40;
+  var rows = words.map(function (word, i) {
+    var st = ST[i], bh = Math.round(total * st.h / hs);
+    var band = document.createElement('div'); band.className = 'f14-band ' + st.cls;
+    band.style.cssText = 'top:' + y + 'px;height:' + bh + 'px;font-family:' + st.ff + ';font-weight:' + st.fw;
+    var row = document.createElement('div'); row.className = 'f14-row'; row.style.height = bh + 'px';
+    band.appendChild(row); flow.appendChild(band);
+    var fs = Math.round(bh * (st.ff.indexOf('DIN') === 1 ? 0.86 : 0.68));
+    if (st.ff.indexOf('DIN') === 1) row.style.paddingTop = Math.round(fs * 0.12) + 'px';
+    row.style.fontSize = fs + 'px';
+    var tok = word + (st.ff.indexOf('DIN') === 1 || st.ff.indexOf('Menlo') === 0 ? ' / ' : '・');
+    var probe = document.createElement('span'); probe.className = 'f14-u'; probe.textContent = tok; row.appendChild(probe);
+    var U = Math.ceil(probe.offsetWidth + fs * 0.25); row.removeChild(probe);
+    var per = Math.max(1, Math.round(st.v * P / U)) * U;
+    var n = Math.ceil((W + per) / U) + 1;
+    for (var j = 0; j < n; j++) { var u = document.createElement('span'); u.className = 'f14-u'; u.style.width = U + 'px'; u.textContent = tok; row.appendChild(u); }
+    y += bh;
+    return { el: row, per: per, dir: st.dir, ph: -((i * 0.43) % 1) * U };
+  });
+  MK.frame(function (t) {
+    var u = (t - T.T0) / P, f = u - Math.floor(u);
+    rows.forEach(function (r) {
+      var x = r.dir < 0 ? r.ph - f * r.per : r.ph - r.per + f * r.per;
+      r.el.style.transform = 'translateX(' + x.toFixed(2) + 'px)';
+    });
+  });
+});
+</script>
+</div>

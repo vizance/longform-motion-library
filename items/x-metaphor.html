@@ -1,0 +1,111 @@
+<!--
+{
+ "id": "x-metaphor",
+ "name": "比喻圖解",
+ "group": "scene",
+ "family": "其他",
+ "layout": "board",
+ "when": "用生活物件比喻一個概念，再說一句結論和一句代價（卡片盒就像存錢罐，想法存久了會長利息，但不連結就只是堆著）",
+ "avoid": "只有一句定義改用 t-06-concept；要比較兩個概念的差別改用 t-04b-compare；同一件事前後的變化改用 x-before-after",
+ "limits": ["標題 ≤ 10 字", "兩邊名稱各 ≤ 6 字", "結論三段合計 ≤ 10 字", "代價句：壞的詞 ≤ 6 字、後面 ≤ 8 字（不需要時整條可刪）", "比喻物件離開頭 ≥ 2 秒", "比喻物件到概念 ≥ 2.9 秒", "其後每拍相隔 ≥ 2.5 秒", "最後一拍後 ≥ 5 秒"],
+ "binds": [
+  {"key": "LEFT", "say": "卡片盒就像一個存錢罐", "t": 2.0},
+  {"key": "RIGHT", "say": "每天把想法存進卡片盒", "t": 4.9},
+  {"key": "SUM", "say": "存得夠久，想法會長利息", "t": 7.4},
+  {"key": "WARN", "say": "但如果卡片之間不連結，就只是堆著", "t": 9.9}
+ ],
+ "duration": 15.1,
+ "slots": {
+  "標題": "卡片盒的比喻",
+  "比喻物": "存錢罐",
+  "概念": "卡片盒",
+  "結論前": "想法存久會",
+  "結論重點": "長利息",
+  "結論後": "",
+  "代價詞": "不連結",
+  "代價後": "就只是堆著"
+ },
+ "slot_limits": {"標題": 10, "比喻物": 6, "概念": 6, "結論前": 10, "結論重點": 10, "結論後": 10, "代價詞": 6, "代價後": 8},
+ "needs": "兩邊的圖示是示範用（存錢罐、卡片盒），換比喻時請 AI 換成相符的圖示；結論重點那幾個字會畫螢光筆",
+ "source": "custom/x-metaphor",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "代價那一拍一聲短警示音"
+}
+-->
+<div class="mk-item" data-item="x-metaphor">
+<style>
+.mk-item[data-item="x-metaphor"] .xm-lab{left:80px;top:108px}
+.mk-item[data-item="x-metaphor"] .xm-box{position:absolute;top:250px;width:480px;height:320px}
+.mk-item[data-item="x-metaphor"] .xm-in{position:absolute;inset:0;background:var(--card);box-shadow:inset 0 0 0 2px var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.mk-item[data-item="x-metaphor"] .xm-ring{position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--g);opacity:0}
+.mk-item[data-item="x-metaphor"] .xm-rip{position:absolute;inset:0;box-shadow:0 0 0 3px var(--g);opacity:0}
+.mk-item[data-item="x-metaphor"] .xm-k{position:absolute;left:24px;top:20px;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:26px;letter-spacing:5px;line-height:1;color:var(--ink2)}
+.mk-item[data-item="x-metaphor"] .xm-ic{font-size:124px;color:var(--m)}
+.mk-item[data-item="x-metaphor"] .xm-name{font-size:60px;font-weight:900;line-height:1.15;white-space:nowrap}
+.mk-item[data-item="x-metaphor"] .xm-wire{left:560px;top:370px;width:300px;height:80px}
+.mk-item[data-item="x-metaphor"] .xm-flow{stroke:var(--sk);stroke-width:4;stroke-dasharray:10 10;fill:none}
+.mk-item[data-item="x-metaphor"] .xm-sum{left:100px;top:614px;width:1220px;text-align:center;font-size:64px;font-weight:900;line-height:1.3;white-space:nowrap}
+.mk-item[data-item="x-metaphor"] .xm-kw{color:var(--ink)}
+.mk-item[data-item="x-metaphor"] .xm-warn{left:250px;top:741px;width:920px;height:140px;background:var(--card);box-shadow:inset 8px 0 0 var(--r),inset 0 0 0 1px rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;gap:26px;padding-left:8px}
+.mk-item[data-item="x-metaphor"] .xm-wic{font-size:60px;color:var(--pt)}
+.mk-item[data-item="x-metaphor"] .xm-wt{font-size:48px;font-weight:700;white-space:nowrap}
+.mk-item[data-item="x-metaphor"] .xm-bad{display:inline-block;color:var(--pt);font-weight:900}
+</style>
+  <div class="label xm-lab" data-off="0" data-anim="up" data-d="0.5"><span class="k">METAPHOR</span><span class="xm-title" data-slot="標題">卡片盒的比喻</span></div>
+  <div class="mk-abs xm-top" style="left:0;top:0;width:0;height:0">
+    <div class="xm-box" style="left:90px" data-bind="LEFT" data-off="0" data-anim="pop" data-d="0.45"><div class="xm-in"><div class="xm-ring"></div><div class="xm-rip"></div><span class="xm-k">LIKE</span>
+      <svg class="i xm-ic" viewBox="0 0 24 24"><path d="M6 6.5h12v13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20z"/><path d="M4.5 3.5h15v3h-15zM10 5h4"/><circle cx="12" cy="14" r="3"/></svg>
+      <span class="xm-name" data-slot="比喻物">存錢罐</span></div></div>
+    <svg class="mk-wire xm-wire" viewBox="560 370 300 80">
+      <path class="xm-flow" data-bind="LEFT" data-off="0.3" data-anim="fade" data-d="0.4" d="M600 410 H820"/>
+      <path class="mk-link xm-arrow" d="M600 410 H818"/>
+      <polygon class="mk-head xm-hd" points="842,410 818,398 818,422"/>
+    </svg>
+    <div class="xm-box" style="left:850px" data-bind="RIGHT" data-off="0" data-anim="pop" data-d="0.45"><div class="xm-in"><div class="xm-ring"></div><div class="xm-rip"></div><span class="xm-k">IS</span>
+      <svg class="i xm-ic" viewBox="0 0 24 24"><path d="M3 9h18v12H3z"/><path d="M6 9V5h12v4M8.5 5V2.5h7V5"/><path d="M9 14h6"/></svg>
+      <span class="xm-name" data-slot="概念">卡片盒</span></div></div>
+  </div>
+  <div class="mk-abs xm-sum"><span class="xm-pre" data-slot="結論前">想法存久會</span><span class="xm-kw" data-slot="結論重點">長利息</span><span class="xm-post" data-slot="結論後"></span></div>
+  <div class="mk-abs xm-warn" data-bind="WARN" data-off="0" data-anim="pop" data-d="0.45">
+    <svg class="i xm-wic" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+    <span class="xm-wt"><span class="xm-bad" data-slot="代價詞">不連結</span><span class="xm-rest" data-slot="代價後">就只是堆著</span></span>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var boxes = [].slice.call(root.querySelectorAll('.xm-box'));
+  var bal = Math.min(T.WARN + 2.6, T.END - 1.6);
+  MK.chars('.xm-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  // 左：生活物件彈出、名稱逐字浮出、圖示描線
+  MK.chars(boxes[0].querySelector('.xm-name'), T.LEFT + 0.14, { mode: 'rise', stagger: 0.05 });
+  MK.draw(boxes[0].querySelector('.xm-ic'), T.LEFT + 0.18, { dur: 0.7, stagger: 0.08 });
+  // 右：箭頭提早 0.6 秒帶著光描過來，概念彈出
+  MK.draw('.xm-arrow', T.RIGHT - 0.6, { dur: 0.55 });
+  MK.chars(boxes[1].querySelector('.xm-name'), T.RIGHT + 0.14, { mode: 'rise', stagger: 0.05 });
+  MK.draw(boxes[1].querySelector('.xm-ic'), T.RIGHT + 0.18, { dur: 0.7, stagger: 0.08 });
+  // 結論：逐字浮出、關鍵詞螢光筆，0.6 秒後上面兩框一起退焦
+  MK.chars('.xm-sum', T.SUM, { mode: 'rise', stagger: 0.045 });
+  MK.mark('.xm-kw', T.SUM + 0.5);
+  MK.dim('.xm-top', T.SUM + 0.6, { to: 0.55, back: bal });
+  // 代價：警示條彈出、圖示描線、句子逐字，壞的詞重拍；結論退焦
+  MK.draw('.xm-wic', T.WARN + 0.18, { dur: 0.6 });
+  MK.chars('.xm-wt', T.WARN + 0.14, { mode: 'rise', stagger: 0.045 });
+  MK.beat('.xm-bad', T.WARN + 0.55, { scale: 1.18 });
+  MK.dim('.xm-sum', T.WARN + 0.6, { to: 0.6, back: bal });
+  var hd = root.querySelector('.xm-hd');
+  var foc = [[T.LEFT + 0.6, T.RIGHT + 0.6], [T.RIGHT + 0.6, T.SUM + 0.6]];
+  MK.frame(function (t) {
+    hd.style.opacity = t >= T.RIGHT - 0.1 ? '1' : '0';
+    boxes.forEach(function (b, i) {
+      var inn = b.querySelector('.xm-in');
+      var f = MK.ease.out3(MK.prog(t, foc[i][0], 0.35)) * (1 - MK.ease.inOut2(MK.prog(t, foc[i][1], 0.35)));   // 聚焦：放大、亮框
+      var walked = MK.ease.inOut2(MK.prog(t, foc[i][1], 0.35));
+      inn.style.transform = 'scale(' + (1 + 0.04 * f).toFixed(4) + ')';
+      inn.querySelector('.xm-ring').style.opacity = Math.max(f, 0.5 * walked).toFixed(3);
+    });
+    var r = MK.prog(t, T.RIGHT + 0.05, 0.6), rip = boxes[1].querySelector('.xm-rip');
+    rip.style.opacity = (t >= T.RIGHT + 0.05 && r < 1 ? 0.8 * (1 - r) : 0).toFixed(3);
+    rip.style.transform = 'scale(' + (1 + 0.12 * MK.ease.out3(r)).toFixed(4) + ')';
+  });
+});
+</script>
+</div>

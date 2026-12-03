@@ -1,0 +1,71 @@
+<!--
+{
+ "id": "fx-33",
+ "name": "輪廓填色",
+ "group": "fx",
+ "family": "STYLE",
+ "layout": "full",
+ "when": "MV 感的洗鍊轉場或段落標題：同一個詞斜斜排成四行空心字，講到時從上到下一行一行被藍色填滿，最後一起清空（例：先寫再說、每天寫一點）",
+ "avoid": "觀眾要讀懂一整句話時改用 fx-38（這支是氣氛，字一直重複）；要正式的立體大標題改用 fx-24；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["文字 ≤ 6 字", "建議 2.5–4 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "所以記住：先寫再說", "t": 0.4}
+ ],
+ "duration": 3.4,
+ "slots": {"文字": "先寫再說"},
+ "slot_limits": {"文字": 6},
+ "source": "fx/effects/fx-33-outline-text",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "每填滿一行一聲輕的 swish，或整段一聲 whoosh"
+}
+-->
+<div class="mk-item" data-item="fx-33">
+<style>
+.mk-item[data-item="fx-33"] .f33-src{display:none}
+.mk-item[data-item="fx-33"] .f33-a{left:960px;top:540px}
+.mk-item[data-item="fx-33"] .f33-group{width:1500px}
+.mk-item[data-item="fx-33"] .f33-row{position:relative;height:150px;margin:10px 0}
+.mk-item[data-item="fx-33"] .f33-row span{position:absolute;left:0;top:0;width:100%;height:150px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:132px;font-weight:900;line-height:1}
+.mk-item[data-item="fx-33"] .f33-line{color:#0E1015;-webkit-text-stroke:6px var(--ink2);paint-order:stroke fill;opacity:.88}
+.mk-item[data-item="fx-33"] .f33-fill{color:var(--g)}
+</style>
+  <span class="f33-src" data-slot="文字">先寫再說</span>
+  <div class="mk-anchor f33-a"><div class="f33-group" style="transform:translate(-50%,-50%) rotate(-7deg)" data-overlap="ok"></div></div>
+<script>
+MK.scene(function (T, root) {
+  // 四行斜放的空心字（同一個詞＋「・」重複排滿一行，奇偶行左右錯開）；講到時由上到下每行間隔 0.2 秒、
+  // 由左往右被藍色填滿（0.5 秒），停住；片段結束前 0.5 秒填色一起淡掉，只剩空心字
+  var group = root.querySelector('.f33-group');
+  var unit = root.querySelector('.f33-src').textContent.trim() + '・';
+  var probe = document.createElement('div'); probe.className = 'f33-row';
+  probe.innerHTML = '<span class="f33-line"></span>'; group.appendChild(probe);
+  var sp = probe.firstChild; sp.style.width = 'auto'; sp.style.position = 'static'; sp.style.display = 'inline-block';
+  sp.textContent = unit;
+  var uw = sp.offsetWidth || 600;
+  group.removeChild(probe);
+  var reps = Math.max(1, Math.floor(1460 / uw));
+  var rowText = '';
+  for (var i = 0; i < reps; i++) rowText += unit;
+  var ROWS = 4, fills = [];
+  for (var r = 0; r < ROWS; r++) {
+    var row = document.createElement('div');
+    row.className = 'f33-row';
+    row.style.transform = 'translateX(' + (r % 2 ? -50 : 50) + 'px)';
+    row.innerHTML = '<span class="f33-line"></span><span class="f33-fill"></span>';
+    row.children[0].textContent = rowText;
+    row.children[1].textContent = rowText;
+    group.appendChild(row);
+    fills.push(row.children[1]);
+  }
+  var ST = 0.2, FD = 0.5, S0 = T.T1 - 0.1, OUT = T.END - 0.55;
+  MK.frame(function (t) {
+    fills.forEach(function (f, i) {
+      var k = MK.ease.inOut2(MK.prog(t, S0 + i * ST, FD));
+      f.style.clipPath = 'inset(-10px ' + ((1 - k) * 100).toFixed(3) + '% -10px -10px)';
+      f.style.visibility = k > 0.001 ? 'visible' : 'hidden';
+      f.style.opacity = (1 - MK.ease.inOut2(MK.prog(t, OUT, 0.4))).toFixed(3);
+    });
+  });
+});
+</script>
+</div>

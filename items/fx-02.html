@@ -1,0 +1,67 @@
+<!--
+{
+ "id": "fx-02",
+ "name": "逐字敲擊",
+ "group": "fx",
+ "family": "IMPACT",
+ "layout": "full",
+ "when": "一句口號要一個字一個字唸出來、有節奏地敲進觀眾腦袋時：超大單字從上面砸下來、畫面輕震，依序換字，下方同步亮起整句（例：現在就寫、每天讀書）",
+ "avoid": "超過 6 字的句子改用 fx-01 或 t-15-quote-full；不需要逐字節奏、只要一次強調整個詞時改用 fx-01；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["口號 2–6 字", "每字約 0.45 秒，整段約 3–4 秒", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "所以今天就一句話：現在就寫", "t": 0.3}
+ ],
+ "duration": 3.4,
+ "slots": {"口號": "現在就寫"},
+ "slot_limits": {"口號": 6},
+ "source": "fx/effects/fx-02-letter-sequence",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "每個字落地一聲短促的 impact（可用升降半音輪流）"
+}
+-->
+<div class="mk-item" data-item="fx-02">
+<style>
+.mk-item[data-item="fx-02"] .f2-shake{position:absolute;left:460px;top:150px;width:1000px;height:600px;overflow:hidden}
+.mk-item[data-item="fx-02"] .f2-g{position:absolute;left:0;top:0;width:1000px;height:600px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:480px;line-height:1;color:var(--g);opacity:0}
+.mk-item[data-item="fx-02"] .f2-row{position:absolute;left:160px;top:820px;width:1600px;height:100px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:72px;letter-spacing:.3em;white-space:nowrap;color:var(--mute)}
+.mk-item[data-item="fx-02"] .f2-row .f2-c{display:inline-block}
+.mk-item[data-item="fx-02"] .f2-bar{position:absolute;left:880px;top:790px;width:160px;height:6px;background:var(--mark)}
+</style>
+  <div class="f2-shake" data-overlap="ok"></div>
+  <div class="f2-bar"></div>
+  <div class="f2-row" data-slot="口號">現在就寫</div>
+<script>
+MK.scene(function (T, root) {
+  // 一次一個超大字：從上方加速砸下（0.22 秒）、落地回彈一下、整個畫框輕震；下一個字接著砸下取代它。
+  // 下方小字列是整句，砸到哪個字就把那個字點亮成白色，最後整句亮著停住。
+  var row = root.querySelector('.f2-row'), box = root.querySelector('.f2-shake'), bar = root.querySelector('.f2-bar');
+  var txt = row.textContent.replace(/\s+/g, '');
+  var glyphs = Array.from(txt);
+  row.textContent = '';
+  var cells = glyphs.map(function (c) { var s = document.createElement('span'); s.className = 'f2-c'; s.textContent = c; row.appendChild(s); return s; });
+  var big = glyphs.map(function (c) { var g = document.createElement('div'); g.className = 'f2-g'; g.textContent = c; box.appendChild(g); return g; });
+  var SLOT = 0.45, FD = 0.22, BD = 0.06;
+  var SH = [[9, -7], [-7, 5], [4, -3], [0, 0]];
+  var N = glyphs.length;
+  bar.style.width = '0px';
+  MK.frame(function (t) {
+    var sx = 0, sy = 0;
+    for (var i = 0; i < N; i++) {
+      var t0 = T.T1 + i * SLOT, land = t0 + FD;
+      var y;
+      if (t < land) y = -700 * (1 - MK.ease.in4(MK.prog(t, t0, FD)));
+      else if (t < land + BD) y = -26 * MK.ease.out2(MK.prog(t, land, BD));
+      else y = -26 * (1 - MK.ease.in2(MK.prog(t, land + BD, BD)));
+      var on = t >= t0 && (i === N - 1 || t < t0 + SLOT + FD);   // 上一個字留到下一個字落地才消失
+      big[i].style.opacity = on ? 1 : 0;
+      big[i].style.transform = 'translateY(' + y.toFixed(1) + 'px)';
+      cells[i].style.color = t >= land ? 'var(--ink)' : '';
+      if (t >= land && t < land + 0.14) { var k = Math.min(3, Math.floor((t - land) / 0.035)); sx = SH[k][0]; sy = SH[k][1]; }
+    }
+    box.style.transform = 'translate(' + sx + 'px,' + sy + 'px)';
+    var lit = 0; for (var j = 0; j < N; j++) if (t >= T.T1 + j * SLOT + FD) lit = j + 1;
+    bar.style.width = (lit ? 160 * lit / N : 0).toFixed(1) + 'px';
+  });
+});
+</script>
+</div>

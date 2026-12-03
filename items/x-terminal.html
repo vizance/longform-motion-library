@@ -1,0 +1,80 @@
+<!--
+{
+ "id": "x-terminal",
+ "name": "終端機跑指令",
+ "group": "scene",
+ "family": "介面",
+ "layout": "board",
+ "when": "打一行指令，它就自己跑完：指令打出來、開始處理，講到每個步驟那一行結果印出來，最後出現「完成」（「我只要打一行指令，它就幫我把這週的筆記整理好、加上連結」）",
+ "avoid": "只想秀出一行指令、不演執行過程改用 x-prompt；要講一段程式碼在做什麼改用 x-terminal-code；有螢幕錄影就直接用錄影",
+ "limits": ["2 個步驟", "指令 ≤ 20 個字母（中文算 2 個）", "每個步驟 ≤ 14 字", "完成行 ≤ 16 字", "開始唸指令到第一個步驟 ≥ 4.3 秒", "步驟、完成之間各相隔 ≥ 2.5 秒", "完成後 ≥ 2.8 秒"],
+ "binds": [
+  {"key": "RUN", "say": "我只要在終端機打一行指令", "t": 1.5},
+  {"key": "STEP1", "say": "它會先找出這週新寫的卡片", "t": 5.8},
+  {"key": "STEP2", "say": "再幫每張卡片加上相關的連結", "t": 8.3},
+  {"key": "DONE", "say": "一跑完，這週的索引就整理好了", "t": 10.8}
+ ],
+ "duration": 13.6,
+ "slots": {
+  "視窗標題": "筆記 — zsh",
+  "路徑": "~/筆記",
+  "指令": "tidy-notes",
+  "參數": "--week",
+  "步驟1": "找到 23 張新卡片",
+  "步驟2": "加上 41 個連結",
+  "處理中": "處理中…",
+  "完成": "完成：本週索引.md"
+ },
+ "slot_limits": {"視窗標題": 16, "路徑": 8, "指令": 14, "參數": 8, "步驟1": 14, "步驟2": 14, "處理中": 8, "完成": 16},
+ "needs": "只有一個步驟時，請 AI 刪掉第二個步驟那一行",
+ "source": "custom/x-terminal",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "完成那一行出現時一顆 success"
+}
+-->
+<div class="mk-item" data-item="x-terminal">
+<style>
+.mk-item[data-item="x-terminal"] .xt-lab{left:80px;top:108px}
+.mk-item[data-item="x-terminal"] .xt-term{left:80px;top:250px;width:1260px;height:560px;font-size:42px;padding:104px 56px 30px;font-family:"SF Mono",Menlo,Monaco,Consolas,"Noto Sans Mono CJK TC",monospace}
+.mk-item[data-item="x-terminal"] .xt-title{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:28px;color:var(--ink2);font-family:"Noto Sans TC","PingFang TC",sans-serif;font-weight:700}
+.mk-item[data-item="x-terminal"] .mk-term-line{height:76px;line-height:76px;position:relative}
+.mk-item[data-item="x-terminal"] .xt-ar{color:var(--mute)}
+.mk-item[data-item="x-terminal"] .xt-slot{position:relative;height:76px}
+.mk-item[data-item="x-terminal"] .xt-slot>div{position:absolute;left:0;top:0;white-space:pre}
+.mk-item[data-item="x-terminal"] .xt-done{font-weight:700;transform-origin:left center}
+.mk-item[data-item="x-terminal"] .xt-caret{display:inline-block;width:0.55em;height:1.1em;vertical-align:-0.15em;background:var(--g)}
+</style>
+  <div class="label xt-lab" data-off="0.15" data-anim="left"><span class="k">TERMINAL</span><span>一行指令跑完</span></div>
+  <div class="mk-term xt-term">
+    <div class="xt-title" data-slot="視窗標題">筆記 — zsh</div>
+    <div class="mk-term-line xt-l0" data-off="1.0" data-anim="fade"><span class="mk-term-p"><span data-slot="路徑">~/筆記</span> $ </span><span class="xt-cmd"><span data-slot="指令">tidy-notes</span> <span class="mk-term-dim" data-slot="參數">--week</span></span></div>
+    <div class="mk-term-line xt-out"><span class="xt-ar">→ </span><span data-slot="步驟1">找到 23 張新卡片</span></div>
+    <div class="mk-term-line xt-out"><span class="xt-ar">→ </span><span data-slot="步驟2">加上 41 個連結</span></div>
+    <div class="xt-slot">
+      <div class="mk-term-dim xt-spin"><span class="xt-sp">|</span> <span data-slot="處理中">處理中…</span></div>
+      <div class="mk-term-ok xt-done">✓ <span data-slot="完成">完成：本週索引.md</span></div>
+    </div>
+    <div class="mk-term-line xt-new" data-bind="DONE" data-off="0.5" data-anim="fade"><span class="mk-term-p">$ </span><i class="xt-caret"></i></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  MK.wipe('.xt-term', T.T0 + 0.3, { dir: 'down', dur: 0.5 });
+  MK.chars('.xt-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  // 指令固定 2.4 秒打完，0.3 秒後開始轉圈「處理中」
+  MK.type('.xt-cmd', T.RUN + 0.45, { dur: 2.4 });
+  var spinAt = T.RUN + 0.45 + 2.7;
+  var spin = root.querySelector('.xt-spin'), sp = root.querySelector('.xt-sp');
+  var F = ['|', '/', '-', '\\'];
+  MK.frame(function (t) {
+    spin.style.opacity = (MK.prog(t, spinAt, 0.25) * (1 - MK.prog(t, T.DONE, 0.2))).toFixed(3);
+    sp.textContent = F[Math.max(0, Math.floor((t - spinAt) * 10)) % 4];
+  });
+  // 講到每個步驟，那一行輸出由左往右印出來
+  var outs = [].slice.call(root.querySelectorAll('.xt-out')), keys = ['STEP1', 'STEP2'];
+  outs.forEach(function (o, i) { MK.wipe(o, T[keys[i]], { dir: 'right', dur: 0.4 }); });
+  // 完成：轉圈那一行換成完成行、重拍，0.5 秒後出現新的提示字元
+  MK.wipe('.xt-done', T.DONE, { dir: 'right', dur: 0.4 });
+  MK.beat('.xt-done', T.DONE + 0.35, { scale: 1.06 });
+});
+</script>
+</div>

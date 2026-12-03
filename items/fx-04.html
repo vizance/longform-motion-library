@@ -1,0 +1,63 @@
+<!--
+{
+ "id": "fx-04",
+ "name": "衝刺縮放",
+ "group": "fx",
+ "family": "IMPACT",
+ "layout": "full",
+ "when": "要轉場進入新話題、或一個詞要有衝擊力時：詞從畫面深處衝到眼前，後面拖著三層殘影，講完再往前衝出畫面（例：接下來談時間管理）",
+ "avoid": "正式的章節切換改用 t-01-chapter；要留在畫面上慢慢講的重點改用 t-07-key-point；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["主題詞 ≤ 6 字", "整段約 3 秒（2.5–4 秒都可以）", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "好，接下來我們談時間管理", "t": 0.2}
+ ],
+ "duration": 3.0,
+ "slots": {"主題詞": "時間管理"},
+ "slot_limits": {"主題詞": 6},
+ "source": "fx/effects/fx-04-punch-zoom",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "詞衝到眼前那一下一聲 shine（或 impact）"
+}
+-->
+<div class="mk-item" data-item="fx-04">
+<style>
+.mk-item[data-item="fx-04"] .f4-box{position:absolute;left:120px;top:190px;width:1680px;height:700px}
+.mk-item[data-item="fx-04"] .f4-w{position:absolute;left:0;top:0;width:1680px;height:700px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:300px;line-height:1;white-space:nowrap;letter-spacing:.03em;opacity:0}
+.mk-item[data-item="fx-04"] .f4-main{color:var(--g)}
+.mk-item[data-item="fx-04"] .f4-ghost{color:var(--mark)}
+</style>
+  <div class="f4-box" data-overlap="ok">
+    <div class="f4-w f4-ghost" data-slot="主題詞">時間管理</div>
+    <div class="f4-w f4-ghost" data-slot="主題詞">時間管理</div>
+    <div class="f4-w f4-ghost" data-slot="主題詞">時間管理</div>
+    <div class="f4-w f4-main" data-slot="主題詞">時間管理</div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 從深處（0.05 倍）衝到眼前（1 倍，0.7 秒急停）；三層深藍殘影各晚 0.05 秒跟上、越後面越淡。
+  // 結尾前 0.6 秒整組往前衝出畫面（放大到 7 倍）並淡出。
+  var ws = [].slice.call(root.querySelectorAll('.f4-w'));
+  var probe = ws[3];
+  var span = document.createElement('span'); span.textContent = probe.textContent; probe.textContent = ''; probe.appendChild(span);
+  var fs = 300; if (span.offsetWidth > 1600) fs = Math.floor(300 * 1600 / span.offsetWidth);
+  probe.textContent = span.textContent;
+  ws.forEach(function (w) { w.style.fontSize = fs + 'px'; });
+  var L = [{ op: 0.18, d: 0.15 }, { op: 0.32, d: 0.10 }, { op: 0.5, d: 0.05 }, { op: 1, d: 0 }];
+  var IN = 0.7, OUT = 0.35;
+  var exitAt = Math.max(T.T1 + IN + 1.2, T.END - 0.6);
+  function expo(x) { x = MK.clamp(x); return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+  MK.frame(function (t) {
+    ws.forEach(function (w, i) {
+      var l = L[i], a = T.T1 + l.d;
+      if (t < a) { w.style.opacity = 0; return; }
+      var s = 0.05 + 0.95 * expo(MK.prog(t, a, IN));
+      var e = MK.prog(t, exitAt + l.d, OUT);
+      s *= 1 + 6 * MK.ease.in2(e) * e;
+      var o = l.op * MK.clamp((t - a) / 0.1) * (1 - MK.ease.in2(MK.prog(t, exitAt + l.d + OUT * 0.2, OUT * 0.8)));
+      w.style.opacity = o.toFixed(3);
+      w.style.transform = 'scale(' + s.toFixed(4) + ')';
+    });
+  });
+});
+</script>
+</div>

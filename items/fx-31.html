@@ -1,0 +1,72 @@
+<!--
+{
+ "id": "fx-31",
+ "name": "LED 點陣",
+ "group": "fx",
+ "family": "SWITCH",
+ "layout": "full",
+ "when": "復古科技感的跑馬燈公告：一條橫跨畫面的 LED 看板，發光的點陣字一直從右往左跑，帶一點掃描線（例：課程開放報名、每天 15 分鐘）",
+ "avoid": "觀眾需要一眼讀完整句時改用 fx-24（跑馬燈要等字跑過來才讀得到）；要正式公布結果改用 fx-25；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["文字 ≤ 10 字", "建議 3–5 秒（太短看不完一輪）", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "線上課程開放報名了", "t": 0.3}
+ ],
+ "duration": 4.0,
+ "slots": {"文字": "線上課程開放報名"},
+ "slot_limits": {"文字": 10},
+ "source": "fx/effects/fx-31-led-text",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "不配音效，或墊一層低低的電子嗡聲"
+}
+-->
+<div class="mk-item" data-item="fx-31">
+<style>
+.mk-item[data-item="fx-31"] .f31-src{display:none}
+.mk-item[data-item="fx-31"] .f31-panel{position:absolute;left:40px;top:375px;width:1840px;height:330px;overflow:hidden;background:#0B0D12;border-radius:6px;box-shadow:inset 0 0 0 2px var(--rule),0 18px 40px rgba(0,0,0,.45)}
+.mk-item[data-item="fx-31"] .f31-glow{position:absolute;left:0;top:0;width:1840px;height:330px;filter:drop-shadow(0 0 4px #8BB6FC) drop-shadow(0 0 16px #1B64D9) drop-shadow(0 0 30px #1B64D9)}
+.mk-item[data-item="fx-31"] .f31-dots{position:absolute;left:0;top:0;width:1840px;height:330px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 4.1px,transparent 4.9px);-webkit-mask-size:11px 11px;mask-image:radial-gradient(circle at 50% 50%,#000 4.1px,transparent 4.9px);mask-size:11px 11px}
+.mk-item[data-item="fx-31"] .f31-track{position:absolute;left:0;top:0;width:0;height:330px;display:flex;align-items:center;white-space:nowrap}
+.mk-item[data-item="fx-31"] .f31-c{flex:none;font-size:230px;font-weight:900;line-height:1;color:var(--ink)}
+.mk-item[data-item="fx-31"] .f31-off{position:absolute;left:0;top:0;width:1840px;height:330px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 4.1px,transparent 4.9px);-webkit-mask-size:11px 11px;mask-image:radial-gradient(circle at 50% 50%,#000 4.1px,transparent 4.9px);mask-size:11px 11px;background:#161B27}
+.mk-item[data-item="fx-31"] .f31-scan{position:absolute;left:0;top:0;width:1840px;height:330px;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0px,rgba(0,0,0,0) 3px,rgba(0,0,0,.12) 3px,rgba(0,0,0,.12) 6px)}
+.mk-item[data-item="fx-31"] .f31-fade{position:absolute;left:0;top:0;width:1840px;height:330px;background:linear-gradient(90deg,#0B0D12 0%,rgba(11,13,18,0) 9%,rgba(11,13,18,0) 91%,#0B0D12 100%)}
+</style>
+  <span class="f31-src" data-slot="文字">線上課程開放報名</span>
+  <div class="f31-panel" data-overlap="ok" data-bind="T1" data-off="-0.3" data-anim="fade" data-d="0.4">
+    <div class="f31-off"></div>
+    <div class="f31-glow" data-mk-flow><div class="f31-dots"><div class="f31-track"></div></div></div>
+    <div class="f31-scan"></div>
+    <div class="f31-fade"></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 一條 LED 看板：沒亮的燈是暗點，字是亮白的點並帶藍色光暈（燈點放大、掃描線變淡，整體夠亮）；「文字・」一直從右往左跑（每秒 260px），
+  // 每次移動一顆燈的距離（像真的跑馬燈一格一格跳）；掃描線慢慢往下移；兩端漸暗
+  var track = root.querySelector('.f31-track'), scan = root.querySelector('.f31-scan');
+  var txt = root.querySelector('.f31-src').textContent.trim();
+  var unit = Array.from(txt + '　・　');
+  function add() {
+    return unit.map(function (c) { var s = document.createElement('span'); s.className = 'f31-c'; s.textContent = c; track.appendChild(s); return s; });
+  }
+  var first = add();
+  var W = first[first.length - 1].offsetLeft + first[first.length - 1].offsetWidth - first[0].offsetLeft;
+  var copies = Math.ceil(1840 / W) + 1;
+  var chars = first.slice();
+  for (var i = 1; i < copies; i++) chars = chars.concat(add());
+  var pos = chars.map(function (s) { return { s: s, x: s.offsetLeft, w: s.offsetWidth }; });
+  var PITCH = 11, SPEED = 260;
+  MK.frame(function (t) {
+    var u = Math.max(0, t - T.T0);
+    var shift = (u * SPEED + 1840 * 0.35) % W;
+    var x = -Math.round(shift / PITCH) * PITCH;
+    track.style.transform = 'translateX(' + x + 'px)';
+    // 跑到看板兩端外面的字壓暗（畫面上本來就被看板裁掉）
+    pos.forEach(function (p) {
+      var l = p.x + x, r = l + p.w;
+      p.s.style.opacity = (l < 0 || r > 1840) ? '0.5' : '1';
+    });
+    scan.style.backgroundPosition = '0px ' + (Math.floor(u * 24) % 6) + 'px';
+  });
+});
+</script>
+</div>

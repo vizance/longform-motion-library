@@ -1,0 +1,99 @@
+<!--
+{
+ "id": "fx-18",
+ "name": "文字走廊",
+ "group": "fx",
+ "family": "DEPTH",
+ "layout": "full",
+ "when": "沉浸式的段落開場、想把觀眾「拉進」一個主題時：地板、天花板和左右兩面牆貼滿主題字，一點透視往中心延伸，牆上的字一直朝鏡頭流過來（例：寫作習慣）",
+ "avoid": "要一份一份迎面衝過來的穿越感改用 fx-17；要觀眾一眼看清楚主題字改用 fx-09 或 t-15-quote-full；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["主題字 ≤ 6 字", "整段 3–4 秒（每 4 秒循環一輪，可以更長）", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "這一段我們走進寫作習慣這件事", "t": 0.3}
+ ],
+ "duration": 4.0,
+ "slots": {"主題字": "寫作習慣"},
+ "slot_limits": {"主題字": 6},
+ "source": "fx/effects/fx-18-text-corridor",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="fx-18">
+<style>
+.mk-item[data-item="fx-18"] .f18-src{display:none}
+.mk-item[data-item="fx-18"] .f18-mask{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 60% 66% at 50% 50%,transparent 4%,#000 44%);mask-image:radial-gradient(ellipse 60% 66% at 50% 50%,transparent 4%,#000 44%)}
+.mk-item[data-item="fx-18"] .f18-scene{position:absolute;left:960px;top:540px;width:0;height:0;perspective:900px;perspective-origin:0 0}
+.mk-item[data-item="fx-18"] .f18-wall{position:absolute;overflow:hidden}
+.mk-item[data-item="fx-18"] .f18-inner{position:absolute;left:0;top:0}
+.mk-item[data-item="fx-18"] .f18-row{position:absolute;white-space:nowrap;display:flex}
+.mk-item[data-item="fx-18"] .f18-tok{flex:none;text-align:center;font-weight:900;color:var(--g)}
+.mk-item[data-item="fx-18"] .f18-row.f18-alt .f18-tok{color:var(--ink)}
+.mk-item[data-item="fx-18"] .f18-side .f18-tok{color:var(--ink)}
+.mk-item[data-item="fx-18"] .f18-side .f18-row.f18-alt .f18-tok{color:var(--g)}
+</style>
+  <span class="f18-src" data-slot="主題字">寫作習慣</span>
+  <div class="f18-mask" data-mk-flow><div class="f18-scene"></div></div>
+<script>
+MK.scene(function (T, root) {
+  // 用 3D 透視擺出四面牆（地板、天花板、左牆、右牆），牆上鋪滿「主題字・」（奇偶列錯開半格、藍白交錯），
+  // 牆的內容每一格沿牆面朝鏡頭方向移動；畫面中央用放射狀漸層把消失點淡掉。每 4 秒剛好走整數格，示範重播時頭尾一樣。
+  var tok = root.querySelector('.f18-src').textContent.trim() + '・';
+  var scene = root.querySelector('.f18-scene');
+  var P = 4;
+  var n0 = Array.from(tok).length, fs = Math.min(120, Math.floor(560 / n0));
+  var tokW = Math.ceil(n0 * fs) + 40, rowH = Math.ceil(fs * 1.6);
+  var HX = 800, HY = 450, L = 4200, ZC = -1800, W = HX * 2, H = HY * 2;
+  var DIST = 1200;
+  var flatU = rowH * 2, flatS = Math.max(1, Math.round(DIST / flatU)) * flatU;
+  var sideS = Math.max(1, Math.round(DIST / tokW)) * tokW;
+  function tokens(row, count, offset) {
+    row.style.left = offset + 'px';
+    for (var i = 0; i < count; i++) {
+      var s = document.createElement('span'); s.className = 'f18-tok';
+      s.style.cssText = 'width:' + tokW + 'px;font-size:' + fs + 'px;line-height:' + rowH + 'px';
+      s.textContent = tok; row.appendChild(s);
+    }
+  }
+  function wall(w, h, tf, cls) {
+    var el = document.createElement('div'); el.className = 'f18-wall' + (cls ? ' ' + cls : '');
+    el.style.cssText = 'width:' + w + 'px;height:' + h + 'px;left:' + (-w / 2) + 'px;top:' + (-h / 2) + 'px;transform:' + tf;
+    var inner = document.createElement('div'); inner.className = 'f18-inner'; inner.style.cssText = 'width:' + w + 'px;height:' + h + 'px';
+    el.appendChild(inner); scene.appendChild(el); return inner;
+  }
+  // 地板／天花板：長邊是深度，列沿深度堆疊
+  function flat(cy, rotX, dir) {
+    var inner = wall(W, L, 'translate3d(0,' + cy + 'px,' + ZC + 'px) rotateX(' + rotX + 'deg)', '');
+    var y0 = (dir > 0 ? -flatS : 0) - flatU, rows = Math.ceil((L + flatS) / rowH) + 4;
+    for (var r = 0; r < rows; r++) {
+      var row = document.createElement('div'); row.className = 'f18-row' + (r % 2 ? ' f18-alt' : '');
+      row.style.top = (y0 + r * rowH) + 'px';
+      tokens(row, Math.ceil(W / tokW) + 2, -(r % 2) * tokW / 2 - tokW);
+      inner.appendChild(row);
+    }
+    return { inner: inner, axis: 'y', S: flatS, dir: dir };
+  }
+  // 左右牆：長邊是深度，每列沿深度橫向流動
+  function side(cx, rotY, dir) {
+    var inner = wall(L, H, 'translate3d(' + cx + 'px,0,' + ZC + 'px) rotateY(' + rotY + 'deg)', 'f18-side');
+    var rows = Math.ceil(H / rowH), y0 = (H - rows * rowH) / 2, x0 = (dir > 0 ? -sideS : 0) - tokW;
+    var cnt = Math.ceil((L + sideS) / tokW) + 4;
+    for (var r = 0; r < rows; r++) {
+      var row = document.createElement('div'); row.className = 'f18-row' + (r % 2 ? ' f18-alt' : '');
+      row.style.top = (y0 + r * rowH) + 'px';
+      tokens(row, cnt, x0 - (r % 2) * tokW / 2);
+      inner.appendChild(row);
+    }
+    return { inner: inner, axis: 'x', S: sideS, dir: dir };
+  }
+  // 朝鏡頭流：地板 +y、右牆 +x 朝向鏡頭；天花板、左牆方向相反
+  var walls = [flat(HY, 90, 1), flat(-HY, -90, -1), side(-HX, 90, -1), side(HX, -90, 1)];
+  MK.frame(function (t) {
+    var u = (t - T.T0) / P, f = u - Math.floor(u);
+    walls.forEach(function (w) {
+      var s = (w.dir * f * w.S).toFixed(2);
+      w.inner.style.transform = w.axis === 'x' ? 'translate(' + s + 'px,0px)' : 'translate(0px,' + s + 'px)';
+    });
+  });
+});
+</script>
+</div>

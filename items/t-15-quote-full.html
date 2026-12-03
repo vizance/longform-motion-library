@@ -1,0 +1,98 @@
+<!--
+{
+ "id": "t-15-quote-full",
+ "name": "金句字卡（全幕）",
+ "group": "template",
+ "family": "全幕",
+ "layout": "full",
+ "when": "整集最想讓人記住的一句金句，整個畫面只放這句：藍色大引號彈出，大字一個詞一個詞壓印上去，關鍵詞再畫上螢光筆；這段沒有朱騏的畫面（只有聲音）時特別適合",
+ "avoid": "朱騏正在對鏡頭講、想保留他的臉改用 t-15-quote；普通的說明句改用 t-06-concept-full；段落收尾的總結改用 t-11-summary-full",
+ "limits": ["1–2 行，每行 ≤ 16 字（字越少字越大，最大 128px）", "螢光筆詞要是金句裡的一段，≤ 8 字", "出處 ≤ 10 字", "建議 6 秒，最短 4 秒", "一集用一兩次就好"],
+ "binds": [
+  {"key": "T1", "say": "我一直覺得，筆記不是為了記住，而是為了不必記住", "t": 0.4}
+ ],
+ "duration": 6.0,
+ "slots": {
+  "第一行": "筆記不是為了記住",
+  "第二行": "而是為了不必記住",
+  "螢光筆詞": "不必記住",
+  "出處": "朱騏"
+ },
+ "slot_limits": {"第一行": 16, "第二行": 16, "螢光筆詞": 8, "出處": 10},
+ "needs": "只要一行時，請 AI 刪掉第二行；不要螢光筆時請 AI 把螢光筆詞清空；不寫出處時請 AI 刪掉出處",
+ "source": "scenes/15-quote（全幕版）",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "金句壓印完成時一聲 sparkle（閃粉）"
+}
+-->
+<div class="mk-item" data-item="t-15-quote-full">
+<style>
+.mk-item[data-item="t-15-quote-full"] .qf-kwsrc{display:none}
+.mk-item[data-item="t-15-quote-full"] .qf-area{position:absolute;left:120px;right:120px;top:40px;bottom:60px;display:flex;align-items:center;justify-content:center}
+.mk-item[data-item="t-15-quote-full"] .qf-row{display:flex;align-items:flex-start;gap:48px}
+.mk-item[data-item="t-15-quote-full"] .qf-mk{flex:none;display:block;fill:var(--g);transform-origin:50% 60%}
+.mk-item[data-item="t-15-quote-full"] .qf-col{display:flex;flex-direction:column;align-items:flex-start}
+.mk-item[data-item="t-15-quote-full"] .qf-ln{font-weight:900;line-height:1.19;color:var(--ink);white-space:nowrap}
+.mk-item[data-item="t-15-quote-full"] .qf-w{display:inline-block;transform-origin:50% 70%}
+.mk-item[data-item="t-15-quote-full"] .qf-by{display:flex;align-items:center;gap:24px;margin-top:48px;height:60px}
+.mk-item[data-item="t-15-quote-full"] .qf-rule{display:block;width:64px;height:6px;background:var(--g)}
+.mk-item[data-item="t-15-quote-full"] .qf-who{font-size:44px;font-weight:700;color:var(--ink2);white-space:nowrap}
+</style>
+  <span class="qf-kwsrc" data-slot="螢光筆詞">不必記住</span>
+  <div class="qf-area">
+    <div class="qf-row">
+      <svg class="qf-mk" viewBox="0 0 160 128"><path d="M62 8C30 16 8 42 8 78v42h58V66H34c2-20 14-34 34-40z"/><path d="M148 8c-32 8-54 34-54 70v42h58V66h-32c2-20 14-34 34-40z"/></svg>
+      <div class="qf-col" data-overlap="ok">
+        <div class="qf-ln" data-slot="第一行">筆記不是為了記住</div>
+        <div class="qf-ln" data-slot="第二行">而是為了不必記住</div>
+        <div class="qf-by"><i class="qf-rule"></i><span class="qf-who" data-slot="出處">朱騏</span></div>
+      </div>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var lines = [].slice.call(root.querySelectorAll('.qf-ln'));
+  var kw = (root.querySelector('.qf-kwsrc').textContent || '').trim();
+  // 字級照最長那一行算：min(128, 1440 ÷ 字數)；引號寬 1.25 倍字級
+  var maxLen = Math.max.apply(null, lines.map(function (l) { return l.textContent.length; }).concat([1]));
+  var fs = Math.round(Math.min(128, 1440 / maxLen));
+  lines.forEach(function (l) { l.style.fontSize = fs + 'px'; });
+  var mk = root.querySelector('.qf-mk');
+  mk.setAttribute('width', Math.round(fs * 1.25)); mk.setAttribute('height', fs); mk.style.marginTop = Math.round(fs * 0.12) + 'px';
+  // 斷詞（瀏覽器內建的中文斷詞，結果固定）；螢光筆詞整段當成一個詞
+  function words(s) {
+    try { return Array.from(new Intl.Segmenter('zh-Hant', { granularity: 'word' }).segment(s), function (x) { return x.segment; }); }
+    catch (e) { return s.match(/[\s\S]{1,2}/g) || []; }
+  }
+  var all = [], kwEl = null;
+  lines.forEach(function (l) {
+    var s = l.textContent, k = kw ? s.indexOf(kw) : -1, parts = [];
+    if (k >= 0 && !kwEl) parts = words(s.slice(0, k)).concat([{ kw: kw }]).concat(words(s.slice(k + kw.length)));
+    else parts = words(s);
+    l.textContent = '';
+    parts.forEach(function (p) {
+      var sp = document.createElement('span');
+      if (typeof p === 'object') { sp.className = 'qf-w qf-kw'; sp.textContent = p.kw; kwEl = sp; }
+      else { if (!p.trim()) { l.appendChild(document.createTextNode(p)); return; } sp.className = 'qf-w'; sp.textContent = p; }
+      l.appendChild(sp); all.push(sp);
+    });
+  });
+  // 引號彈出（過衝只用在這一拍）→ 金句一個詞一個詞壓印（每詞相隔 0.14 秒：從 1.35 倍壓到原大小）
+  var t0 = T.T1 + 0.25, step = 0.14, tEnd = t0 + (all.length - 1) * step + 0.22;
+  MK.frame(function (t) {
+    var p = MK.prog(t, T.T1, 0.4), s = MK.lerp(0.3, 1, MK.ease.back(p));
+    mk.style.opacity = MK.clamp(p * 3).toFixed(4);
+    mk.style.transform = 'scale(' + s.toFixed(4) + ')';
+    all.forEach(function (w, j) {
+      var q = MK.prog(t, t0 + j * step, 0.22);
+      w.style.opacity = MK.clamp(q * 2.5).toFixed(4);
+      w.style.transform = 'scale(' + MK.lerp(1.35, 1, MK.ease.out3(q)).toFixed(4) + ')';
+    });
+  });
+  // 壓印完：關鍵詞畫上藍色螢光筆 → 出處的短線擦開、名字浮上來
+  if (kwEl) MK.mark(kwEl, tEnd + 0.15, { dur: 0.45 });
+  MK.wipe('.qf-rule', tEnd + 0.45, { dir: 'right', dur: 0.4 });
+  MK.chars('.qf-who', tEnd + 0.55, { mode: 'rise', stagger: 0.045 });
+});
+</script>
+</div>

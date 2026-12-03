@@ -1,0 +1,44 @@
+<!--
+{
+ "id": "fx-36",
+ "name": "旋轉長影",
+ "group": "fx",
+ "family": "STYLE",
+ "layout": "full",
+ "when": "扁平風的段落標題：白色大字講到時拉出一道很長的藍色影子，影子的方向慢慢繞一整圈（例：一人公司、時間管理）",
+ "avoid": "要有分量的結論、口號改用 fx-24；要同時帶出三四個詞改用 fx-23；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["文字 ≤ 5 字", "建議 3–5 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "接下來聊聊一人公司", "t": 0.3}
+ ],
+ "duration": 4.0,
+ "slots": {"文字": "一人公司"},
+ "slot_limits": {"文字": 5},
+ "source": "fx/effects/fx-36-long-shadow",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "影子拉出來時一聲輕的 whoosh"
+}
+-->
+<div class="mk-item" data-item="fx-36">
+<style>
+.mk-item[data-item="fx-36"] .f36-a{left:960px;top:520px}
+.mk-item[data-item="fx-36"] .f36-w{display:inline-block;white-space:nowrap;font-size:250px;font-weight:900;line-height:1.1;color:var(--ink)}
+</style>
+  <div class="mk-anchor f36-a"><div class="f36-w" style="transform:translate(-50%,-50%)" data-slot="文字">一人公司</div></div>
+<script>
+MK.scene(function (T, root) {
+  // 白字後面用一層一層 1px 的藍色影子疊出長影；講到時影子 0.6 秒從 0 拉長到 170px，
+  // 影子方向從右下開始，整段時間慢慢繞 360 度
+  var w = root.querySelector('.f36-w');
+  if (w.offsetWidth > 1300) w.style.fontSize = Math.floor(250 * 1300 / w.offsetWidth) + 'px';
+  var LEN = 170, BASE = Math.PI / 4, span = Math.max(1, T.END - T.T0);
+  MK.frame(function (t) {
+    var n = Math.round(LEN * MK.ease.out3(MK.prog(t, T.T1, 0.6)));
+    var a = BASE + (t - T.T0) / span * Math.PI * 2;
+    var dx = Math.cos(a), dy = Math.sin(a), parts = [];
+    for (var i = 1; i <= n; i++) parts.push((dx * i).toFixed(2) + 'px ' + (dy * i).toFixed(2) + 'px 0 #1B64D9');
+    w.style.textShadow = parts.length ? parts.join(',') : 'none';
+  });
+});
+</script>
+</div>

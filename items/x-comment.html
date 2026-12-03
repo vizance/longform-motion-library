@@ -1,0 +1,75 @@
+<!--
+{
+ "id": "x-comment",
+ "name": "留言卡",
+ "group": "scene",
+ "family": "介面",
+ "layout": "board",
+ "when": "轉述別人說的話：觀眾留言、私訊、讀者的提問（「有觀眾留言問我：卡片盒筆記一張要寫多長？我的答案是一張只講一個想法」），可以接著秀出你的回答",
+ "avoid": "自問自答、沒有「別人說」改用 t-06-concept；跟 AI 的一問一答改用 x-prompt-chat；名人說的話、整句金句改用 t-15-quote；留言超過兩行請只挑關鍵句",
+ "limits": ["留言 1–2 行，每行 ≤ 15 字", "回答 ≤ 12 字（可省略）", "名稱 ≤ 8 字", "讚數只寫數字 ≤ 4 位", "講留言到講回答 ≥ 2.6 秒", "回答後 ≥ 3 秒（沒有回答時留言後 ≥ 3.6 秒）"],
+ "binds": [
+  {"key": "T1", "say": "有觀眾留言問我：卡片盒筆記一張要寫多長", "t": 1.4},
+  {"key": "T2", "say": "我的答案其實很簡單：一張只講一個想法", "t": 4.6}
+ ],
+ "duration": 8.0,
+ "slots": {
+  "名稱": "觀眾留言",
+  "來源": "3 天前",
+  "留言1": "卡片盒筆記一張要寫多長？",
+  "留言2": "每次都寫成一大篇……",
+  "讚數": "86",
+  "回答標籤": "我的回答",
+  "回答": "一張只講一個想法"
+ },
+ "slot_limits": {"名稱": 8, "來源": 6, "留言1": 15, "留言2": 15, "讚數": 4, "回答標籤": 4, "回答": 12},
+ "needs": "沒有回答時，請 AI 刪掉回覆卡與箭頭；留言只有一行時把第二行留空",
+ "source": "custom/x-comment",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "回覆卡彈出時一顆 ding"
+}
+-->
+<div class="mk-item" data-item="x-comment">
+<style>
+.mk-item[data-item="x-comment"] .xm-lab{left:80px;top:108px}
+.mk-item[data-item="x-comment"] .xm-card{left:200px;top:430px;width:1020px;height:270px}
+.mk-item[data-item="x-comment"] .xm-av{position:absolute;left:40px;top:36px;width:96px;height:96px;border-radius:50%;background:var(--n);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-size:52px}
+.mk-item[data-item="x-comment"] .xm-who{position:absolute;left:166px;top:40px;display:flex;align-items:baseline;gap:20px;white-space:nowrap}
+.mk-item[data-item="x-comment"] .xm-name{font-size:34px;font-weight:900}
+.mk-item[data-item="x-comment"] .xm-meta{font-size:28px;color:var(--mute);font-weight:500}
+.mk-item[data-item="x-comment"] .xm-q{position:absolute;left:166px;top:100px;font-size:46px;font-weight:700;line-height:1.45;white-space:nowrap}
+.mk-item[data-item="x-comment"] .xm-like{position:absolute;right:40px;top:40px;display:flex;align-items:center;gap:10px;font-size:32px;font-weight:700;color:var(--ink2)}
+.mk-item[data-item="x-comment"] .xm-like .i{font-size:34px;color:var(--g)}
+.mk-item[data-item="x-comment"] .xm-arrow{position:absolute;left:240px;top:600px;width:80px;height:90px;overflow:visible}
+.mk-item[data-item="x-comment"] .xm-arrow path{fill:none;stroke:var(--g);stroke-width:5}
+.mk-item[data-item="x-comment"] .xm-rep{left:340px;top:612px;width:880px;height:150px;display:flex;align-items:center;gap:28px;padding:0 36px;box-shadow:inset 6px 0 0 var(--g),inset 0 0 0 1px rgba(255,255,255,.07)}
+.mk-item[data-item="x-comment"] .xm-pic{width:92px;height:92px;border-radius:50%;object-fit:cover;flex:none}
+.mk-item[data-item="x-comment"] .xm-rtag{position:relative;flex:none}
+.mk-item[data-item="x-comment"] .xm-rt{font-size:46px;font-weight:900;white-space:nowrap}
+</style>
+  <div class="label xm-lab" data-off="0.15" data-anim="left"><span class="k">VOICE</span><span>觀眾提問</span></div>
+  <div class="card xm-card">
+    <div class="xm-av" data-off="0.45" data-anim="pop"><svg class="i"><use href="#user"/></svg></div>
+    <div class="xm-who" data-off="0.6" data-anim="fade"><span class="xm-name" data-slot="名稱">觀眾留言</span><span class="xm-meta" data-slot="來源">3 天前</span></div>
+    <div class="xm-q"><div data-slot="留言1">卡片盒筆記一張要寫多長？</div><div data-slot="留言2">每次都寫成一大篇……</div></div>
+    <div class="xm-like" data-bind="T1" data-off="1.3" data-anim="pop"><svg class="i"><use href="#mk-heart"/></svg><span data-slot="讚數">86</span></div>
+  </div>
+  <svg class="xm-arrow" viewBox="0 0 80 90"><path d="M10 0V60H70"/><path d="M56 46 70 60 56 74"/></svg>
+  <div class="card xm-rep" data-bind="T2" data-off="0.2" data-anim="pop" data-d="0.4"><img class="xm-pic" src="assets/mk/avatar.jpg" alt=""><span class="pill gt xm-rtag" data-slot="回答標籤">我的回答</span><span class="xm-rt" data-slot="回答">一張只講一個想法</span></div>
+<script>
+MK.scene(function (T, root) {
+  var card = root.querySelector('.xm-card');
+  // 開場：留言卡由上往下展開
+  MK.wipe(card, T.T0 + 0.3, { dir: 'down', dur: 0.45 });
+  // 講到留言：逐字打出（1.2 秒打完）
+  MK.type('.xm-q', T.T1, { dur: 1.2 });
+  // 講到回答：留言卡往上讓位、退焦；回覆箭頭描出、回覆卡彈出
+  MK.frame(function (t) {
+    card.style.transform = 'translateY(' + (-128 * MK.ease.inOut3(MK.prog(t, T.T2, 0.6))).toFixed(1) + 'px)';
+  });
+  MK.dim(card, T.T2, { to: 0.6 });
+  MK.draw('.xm-arrow', T.T2 + 0.35, { dur: 0.35, stagger: 0.25 });
+  MK.chars('.xm-rt', T.T2 + 0.35, { mode: 'rise', stagger: 0.035 });
+});
+</script>
+</div>

@@ -1,0 +1,93 @@
+<!--
+{
+ "id": "x-ui-mock-tidy",
+ "name": "一鍵歸位",
+ "group": "scene",
+ "family": "對比",
+ "layout": "board",
+ "when": "講「本來要開好幾個軟體、通知一直跳，換成一個工具之後全部在同一個地方」：四個小視窗歪七扭八疊著、通知一則則跳出來，講到那個工具時，小視窗全部飛進一個大視窗排整齊",
+ "avoid": "示範一個按鈕怎麼按改用 x-ui-mock；兩種做法並排比較改用 x-before-after；有螢幕錄影就直接用錄影",
+ "limits": ["固定 4 個小視窗、1–3 則通知", "視窗名 ≤ 4 字", "通知 ≤ 5 字", "大視窗標題 ≤ 12 字", "完成標籤 ≤ 4 字", "開場到講「很亂」≥ 3 秒", "講很亂到講工具 ≥ 2.9 秒", "講工具到講結果 ≥ 2.5 秒", "結果後 ≥ 3 秒"],
+ "binds": [
+  {"key": "MESS", "say": "以前筆記、行事曆、待辦、信箱分開開，通知一直跳", "t": 3.0},
+  {"key": "TIDY", "say": "後來我把它們全部收進一個工作台", "t": 6.0},
+  {"key": "DONE", "say": "每天打開同一個地方就好", "t": 8.6}
+ ],
+ "duration": 11.8,
+ "slots": {
+  "大視窗標題": "我的第二大腦",
+  "視窗1": "筆記", "視窗2": "行事曆", "視窗3": "待辦", "視窗4": "信箱",
+  "通知1": "5 封新信", "通知2": "會議提醒", "通知3": "待辦逾期",
+  "完成": "全部歸位"
+ },
+ "slot_limits": {"大視窗標題": 12, "視窗1": 4, "視窗2": 4, "視窗3": 4, "視窗4": 4, "通知1": 5, "通知2": 5, "通知3": 5, "完成": 4},
+ "needs": "通知少於 3 則時，請 AI 刪掉多的那幾則",
+ "source": "custom/x-ui-mock-tidy",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "通知跳出來一顆 alert；歸位時一顆 shine；完成標籤一顆 success"
+}
+-->
+<div class="mk-item" data-item="x-ui-mock-tidy">
+<style>
+.mk-item[data-item="x-ui-mock-tidy"] .xy-lab{left:80px;top:108px}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-big{left:160px;top:230px;width:1100px;height:640px}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-bt{margin-left:14px;font-weight:700;color:var(--ink)}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-shine{position:absolute;left:0;top:0;width:260px;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.16) 50%,rgba(255,255,255,0) 100%);opacity:0}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-w{position:absolute;width:508px;height:250px}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-in{position:absolute;inset:0}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-in .mk-win{left:0;top:0;width:100%;height:100%}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-in .mk-win-bar{font-size:30px;color:var(--ink)}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-in .mk-win-bar .i{font-size:32px;color:var(--g);margin-left:10px}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-in .mk-win-bar b{margin-left:6px}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-sk{position:absolute;left:32px;height:14px;background:var(--sk)}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-n{width:330px;height:84px;display:flex;align-items:center;gap:18px;padding:0 26px;font-size:34px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-n .i{font-size:38px;color:var(--pt)}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-n1{left:990px;top:300px}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-n2{left:990px;top:404px}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-n3{left:990px;top:508px}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-done{left:1000px;top:234px;height:48px;font-size:28px;padding:0 22px}
+.mk-item[data-item="x-ui-mock-tidy"] .xy-done .i{font-size:30px}
+</style>
+  <div class="label xy-lab" data-off="0.15" data-anim="left"><span class="k">ALL IN ONE</span><span>收進同一個地方</span></div>
+  <div class="mk-win xy-big">
+    <div class="mk-win-bar"><i></i><i></i><i></i><b class="xy-bt" data-slot="大視窗標題">我的第二大腦</b></div>
+    <i class="xy-shine"></i>
+  </div>
+  <div class="xy-w" data-off="0.5" data-anim="pop" data-overlap="ok"><div class="xy-in"><div class="mk-win"><div class="mk-win-bar"><svg class="i"><use href="#note"/></svg><b data-slot="視窗1">筆記</b></div><i class="xy-sk" style="top:96px;width:380px"></i><i class="xy-sk" style="top:136px;width:300px"></i><i class="xy-sk" style="top:176px;width:340px"></i></div></div></div>
+  <div class="xy-w" data-off="0.7" data-anim="pop" data-overlap="ok"><div class="xy-in"><div class="mk-win"><div class="mk-win-bar"><svg class="i"><use href="#cal"/></svg><b data-slot="視窗2">行事曆</b></div><i class="xy-sk" style="top:96px;width:200px"></i><i class="xy-sk" style="top:136px;width:360px"></i><i class="xy-sk" style="top:176px;width:260px"></i></div></div></div>
+  <div class="xy-w" data-off="0.9" data-anim="pop" data-overlap="ok"><div class="xy-in"><div class="mk-win"><div class="mk-win-bar"><svg class="i"><use href="#check"/></svg><b data-slot="視窗3">待辦</b></div><i class="xy-sk" style="top:96px;width:320px"></i><i class="xy-sk" style="top:136px;width:240px"></i><i class="xy-sk" style="top:176px;width:380px"></i></div></div></div>
+  <div class="xy-w" data-off="1.1" data-anim="pop" data-overlap="ok"><div class="xy-in"><div class="mk-win"><div class="mk-win-bar"><svg class="i"><use href="#mail"/></svg><b data-slot="視窗4">信箱</b></div><i class="xy-sk" style="top:96px;width:360px"></i><i class="xy-sk" style="top:136px;width:280px"></i><i class="xy-sk" style="top:176px;width:220px"></i></div></div></div>
+  <div class="card fl xy-n xy-n1" data-bind="MESS" data-off="0" data-anim="pop" data-bind-out="TIDY" data-off-out="0" data-overlap="ok"><svg class="i"><use href="#bell"/></svg><span data-slot="通知1">5 封新信</span></div>
+  <div class="card fl xy-n xy-n2" data-bind="MESS" data-off="0.35" data-anim="pop" data-bind-out="TIDY" data-off-out="0" data-overlap="ok"><svg class="i"><use href="#bell"/></svg><span data-slot="通知2">會議提醒</span></div>
+  <div class="card fl xy-n xy-n3" data-bind="MESS" data-off="0.7" data-anim="pop" data-bind-out="TIDY" data-off-out="0" data-overlap="ok"><svg class="i"><use href="#bell"/></svg><span data-slot="通知3">待辦逾期</span></div>
+  <div class="mk-cap mk-g xy-done" data-bind="DONE" data-off="0" data-anim="pop" data-d="0.4" data-overlap="ok"><svg class="i"><use href="#check"/></svg><span data-slot="完成">全部歸位</span></div>
+<script>
+MK.scene(function (T, root) {
+  // 歸位後的 2×2 格子（大視窗裡）與一開始亂放的位置、歪斜角度
+  var BX = 160, BY = 230;
+  var cells = [[30, 86], [562, 86], [30, 360], [562, 360]];
+  var mess = [[110, 250, -6], [700, 236, 5], [250, 560, 4], [790, 600, -5]];
+  var ws = [].slice.call(root.querySelectorAll('.xy-w'));
+  ws.forEach(function (w, i) {
+    var c = cells[i], m = mess[i], inn = w.querySelector('.xy-in');
+    w.style.left = (BX + c[0]) + 'px'; w.style.top = (BY + c[1]) + 'px';
+    var dx = m[0] - BX - c[0], dy = m[1] - BY - c[1], r = m[2];
+    var t0 = T.TIDY + 0.15 + i * 0.08;
+    MK.frame(function (t) {
+      var k = MK.ease.inOut3(MK.prog(t, t0, 0.9));
+      inn.style.transform = 'translate(' + (dx * (1 - k)).toFixed(1) + 'px,' + (dy * (1 - k)).toFixed(1) + 'px) rotate(' + (r * (1 - k)).toFixed(2) + 'deg)';
+    });
+  });
+  // 講到工具：大視窗由下往上擦開、標題逐字
+  MK.wipe('.xy-big', T.TIDY, { dir: 'up', dur: 0.5 });
+  MK.chars('.xy-bt', T.TIDY + 0.2, { mode: 'rise', stagger: 0.03 });
+  // 完成：大視窗掃一道光
+  var sh = root.querySelector('.xy-shine');
+  MK.frame(function (t) {
+    var p = MK.prog(t, T.DONE + 0.3, 0.8);
+    sh.style.opacity = p > 0 && p < 1 ? '1' : '0';
+    sh.style.transform = 'translateX(' + (MK.lerp(-260, 1100, MK.ease.inOut2(p))).toFixed(1) + 'px) skewX(-12deg)';
+  });
+});
+</script>
+</div>

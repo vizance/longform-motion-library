@@ -1,0 +1,119 @@
+<!--
+{
+ "id": "x-scene",
+ "name": "示意動畫骨架",
+ "group": "scene",
+ "family": "流程",
+ "layout": "board",
+ "when": "講解在描述具體的動作、物件或過程（例：讀到好句子先用手機拍下來，晚上打開電腦整理成卡片）：畫面主角是線條插圖，講到哪個東西就把它畫出來，最後打勾",
+ "avoid": "只有名詞、沒有動作改用 t-12-keywords 或 x-callout；抽象的步驟、畫不出具體東西改用 x-process；資料在裝置之間怎麼走改用 x-architecture；東西超過 4 個或狀態要換超過 3 次請拆成兩段",
+ "limits": ["2–4 個東西＋最後一個結果", "標題 ≤ 10 字", "標籤 ≤ 5 字", "每一拍相隔 ≥ 2.5 秒", "第一拍離開頭 ≥ 2 秒", "最後一拍後 ≥ 4.6 秒"],
+ "binds": [
+  {"key": "T1", "say": "讀到一段好句子的時候", "t": 2.0},
+  {"key": "T2", "say": "我會先用手機拍下來", "t": 4.5},
+  {"key": "T3", "say": "晚上打開電腦", "t": 7.0},
+  {"key": "T4", "say": "把它整理成一張卡片", "t": 9.5},
+  {"key": "T5", "say": "這樣就存進卡片盒了", "t": 12.0}
+ ],
+ "duration": 16.6,
+ "slots": {"標題": "讀到好句子怎麼存", "標籤1": "紙本書", "標籤2": "拍下來", "標籤3": "打開電腦", "結果": "存好了"},
+ "slot_limits": {"標題": 10, "標籤1": 5, "標籤2": 5, "標籤3": 5, "結果": 5},
+ "needs": "這是骨架：插圖庫有書、筆記卡片、筆電、手機、咖啡杯、時鐘、行事曆（畫法照抄 x-scene-example-rec、x-scene-example-outline 裡的線條）。要換東西、換拍子時，請 AI 照分鏡把插圖換掉、改每一拍要畫哪一個；不用準備圖片",
+ "source": "custom/x-scene",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "每拍都不配；結果打勾那一拍可以配 success"
+}
+-->
+<div class="mk-item" data-item="x-scene">
+<style>
+.mk-item[data-item="x-scene"] .xs-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="x-scene"] .xs-bar{position:absolute;left:0;right:0;top:0;height:104px;background:var(--grad);color:#fff;display:flex;align-items:center;gap:18px;padding:0 44px;font-size:48px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-scene"] .xs-bar .i{font-size:44px}
+.mk-item[data-item="x-scene"] .xs-it{position:absolute;width:260px;display:flex;flex-direction:column;align-items:center;gap:40px}
+.mk-item[data-item="x-scene"] .xs-il{width:260px;height:260px;overflow:visible}
+.mk-item[data-item="x-scene"] .xs-il *{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:square;stroke-linejoin:miter}
+.mk-item[data-item="x-scene"] .xs-il .ac{stroke:var(--g)}
+.mk-item[data-item="x-scene"] .xs-il .fl{fill:var(--mark);stroke:none}
+.mk-item[data-item="x-scene"] .xs-lbl{font-size:34px;font-weight:700;color:var(--ink);white-space:nowrap;line-height:1.2}
+.mk-item[data-item="x-scene"] .xs-1{left:170px;top:358px}
+.mk-item[data-item="x-scene"] .xs-2{left:580px;top:358px}
+.mk-item[data-item="x-scene"] .xs-3{left:990px;top:358px}
+.mk-item[data-item="x-scene"] .xs-wire{position:absolute;left:80px;top:200px;width:1260px;height:700px;overflow:visible}
+.mk-item[data-item="x-scene"] .xs-wire path{fill:none;stroke:var(--g);stroke-width:5;stroke-linecap:square}
+.mk-item[data-item="x-scene"] .xs-wire .xs-floor{stroke:var(--sk);stroke-width:4}
+.mk-item[data-item="x-scene"] .xs-wire polygon{fill:var(--g)}
+.mk-item[data-item="x-scene"] .xs-ok{position:absolute;left:710px;top:752px;transform:translateX(-50%);display:flex;align-items:center;gap:22px}
+.mk-item[data-item="x-scene"] .xs-ok svg{width:96px;height:96px;overflow:visible}
+.mk-item[data-item="x-scene"] .xs-ok circle{fill:var(--mark)}
+.mk-item[data-item="x-scene"] .xs-ok path{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:square}
+.mk-item[data-item="x-scene"] .xs-okt{font-size:48px;font-weight:900;color:var(--ink);white-space:nowrap}
+</style>
+  <div class="card xs-card" data-off="0" data-anim="up" data-d="0.5">
+    <div class="xs-bar"><svg class="i"><use href="#bulb"/></svg><span class="xs-title" data-slot="標題">讀到好句子怎麼存</span></div>
+  </div>
+  <svg class="xs-wire" viewBox="80 200 1260 700">
+    <path class="xs-floor" d="M150 638 H1270"/>
+    <g class="xs-l12"><path d="M450 488 H556"/><polygon points="568,488 552,479 552,497"/></g>
+    <g class="xs-l23"><path d="M860 488 H966"/><polygon points="978,488 962,479 962,497"/></g>
+  </svg>
+  <!-- 插圖 1：書（打開的書） -->
+  <div class="xs-it xs-1">
+    <svg class="xs-il" viewBox="0 0 200 200"><path class="dr" d="M100 60 C80 48 50 46 24 52 V160 C50 154 80 156 100 168"/><path class="dr" d="M100 60 C120 48 150 46 176 52 V160 C150 154 120 156 100 168"/><path class="dr" d="M100 60 V168"/><path class="dr ac" d="M42 82 H82 M42 102 H82 M42 122 H72 M118 82 H158 M118 102 H158 M118 122 H148"/></svg>
+    <span class="xs-lbl" data-slot="標籤1">紙本書</span>
+  </div>
+  <!-- 插圖 2：手機（螢幕上拍到一頁） -->
+  <div class="xs-it xs-2">
+    <svg class="xs-il" viewBox="0 0 200 200"><rect class="dr" x="58" y="18" width="84" height="164" rx="12"/><path class="dr" d="M88 34 H112"/><rect class="dr ac" x="74" y="56" width="52" height="66"/><path class="dr ac" d="M84 76 H116 M84 92 H116 M84 108 H104"/><circle class="dr" cx="100" cy="154" r="10"/></svg>
+    <span class="xs-lbl" data-slot="標籤2">拍下來</span>
+  </div>
+  <!-- 插圖 3：筆電（螢幕狀態：空白 → 一張卡片） -->
+  <div class="xs-it xs-3">
+    <svg class="xs-il" viewBox="0 0 200 200"><rect class="dr" x="34" y="44" width="132" height="92"/><path class="dr" d="M34 136 L16 160 H184 L166 136"/>
+      <g class="st-b"><rect class="ac" x="62" y="62" width="76" height="56"/><path class="ac" d="M74 78 H112 M74 92 H126 M74 104 H104"/></g></svg>
+    <span class="xs-lbl" data-slot="標籤3">打開電腦</span>
+  </div>
+  <div class="xs-ok"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="48"/><path d="M27 49 L42 63 L70 33"/></svg><span class="xs-okt" data-slot="結果">存好了</span></div>
+<script>
+MK.scene(function (T, root) {
+  var q = function (s) { return root.querySelector(s); };
+  // 畫一個插圖：線條一條一條描出來（約 0.7 秒），＋0.3 標籤逐字上浮
+  function drawIt(it, t) {
+    [].slice.call(it.querySelectorAll('.dr')).forEach(function (s, i) { MK.draw(s, t + i * 0.08, { dur: 0.35 }); });
+    MK.chars(it.querySelector('.xs-lbl'), t + 0.3, { mode: 'rise', stagger: 0.035 });
+  }
+  // 連接線：描線 0.35 秒 → 箭頭彈出
+  function link(g, t) { MK.draw(g.querySelector('path'), t, { dur: 0.35 }); MK.wipe(g.querySelector('polygon'), t + 0.3, { dir: 'right', dur: 0.1 }); }
+  // 一拍一個焦點：beats＝[[秒數, 第幾個]]，其他已經出現的退焦到 0.42；back 那一秒全部亮回來
+  function focus(els, beats, back) {
+    els.forEach(function (el, i) {
+      MK.frame(function (t) {
+        var j = -1; for (var b = 0; b < beats.length; b++) if (t >= beats[b][0]) j = b;
+        var tg = function (b) { return b < 0 || beats[b][1] === i ? 1 : 0.42; };
+        var v = j < 0 ? 1 : MK.lerp(tg(j - 1), tg(j), MK.ease.inOut2(MK.prog(t, beats[j][0], 0.35)));
+        v = MK.lerp(v, 1, MK.ease.inOut2(MK.prog(t, back, 0.5)));
+        el.style.filter = v >= 0.999 ? '' : 'opacity(' + v.toFixed(4) + ')';
+      });
+    });
+  }
+  var it1 = q('.xs-1'), it2 = q('.xs-2'), it3 = q('.xs-3'), ok = q('.xs-ok');
+  // 開場：主卡上浮（外層）→ ＋0.5 標題逐字上浮 → ＋1.2 地面線畫出來
+  MK.chars('.xs-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  MK.draw('.xs-floor', T.T0 + 1.2, { dur: 0.8 });
+  // T1 畫出書；T2 畫出手機＋書到手機的線；T3 畫出筆電＋手機到筆電的線
+  drawIt(it1, T.T1);
+  drawIt(it2, T.T2); link(q('.xs-l12'), T.T2 + 0.7);
+  drawIt(it3, T.T3); link(q('.xs-l23'), T.T3 + 0.7);
+  // T4 筆電螢幕換狀態：空白 → 一張卡片（淡入＋重拍）
+  var stb = q('.xs-3 .st-b');
+  MK.frame(function (t) { stb.style.opacity = MK.ease.out3(MK.prog(t, T.T4 + 0.15, 0.4)).toFixed(4); });
+  MK.beat(q('.xs-3 .xs-il'), T.T4 + 0.15, { scale: 1.06 });
+  // T5 結果：打勾徽章彈出 → ＋0.3 描勾 → 字逐字上浮
+  MK.press(ok.querySelector('svg'), T.T5, { from: 1.8, dur: 0.22, rot: 0 });
+  MK.draw(ok.querySelector('path'), T.T5 + 0.3, { dur: 0.35 });
+  MK.chars(ok.querySelector('.xs-okt'), T.T5 + 0.2, { mode: 'rise', stagger: 0.04 });
+  // 焦點：T1 書、T2 手機、T3–T4 筆電、T5 結果；最後一拍講完 2 秒（不晚於結尾前 1.6 秒）全部亮回來
+  var back = Math.min(T.T5 + 2.0, T.END - 1.6);
+  focus([it1, it2, it3, ok], [[T.T1, 0], [T.T2, 1], [T.T3, 2], [T.T5, 3]], back);
+});
+</script>
+</div>

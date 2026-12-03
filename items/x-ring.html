@@ -1,0 +1,98 @@
+<!--
+{
+ "id": "x-ring",
+ "name": "進度環",
+ "group": "scene",
+ "family": "數字",
+ "layout": "board",
+ "when": "一個比例或一段時間，前後各有一句起點與結論（收件匣有 120 則待整理，我清掉了 75%，最後只留 30 則）；計時、倒數也用這支",
+ "avoid": "只有一個數字、沒有起點與結論改用 t-07-key-point；兩個數字在比改用 x-numbers 或 x-versus；一件事分成幾個面向改用 x-ring-facets；中間數字超過 4 個字元改用 t-07-key-point",
+ "limits": ["標題 ≤ 10 字", "起點與結論各 ≤ 8 字", "中間數字 ≤ 4 個字元（含 %）", "數字下方的說明 ≤ 3 字", "起點離開頭 ≥ 1.5 秒", "起點到數字 ≥ 3.4 秒", "數字到結論 ≥ 2.5 秒", "結論後 ≥ 4.6 秒"],
+ "binds": [
+  {"key": "R1", "say": "收件匣累積了 120 則待整理", "t": 1.5},
+  {"key": "ARC", "say": "我花一個下午清掉了 75%", "t": 4.9},
+  {"key": "R2", "say": "最後只留下 30 則真正有用的", "t": 7.4}
+ ],
+ "duration": 12.0,
+ "slots": {
+  "標題": "收件匣清了多少",
+  "起點": "120 則待整理",
+  "數字": "75",
+  "滿值": "100",
+  "符號": "%",
+  "說明": "清掉",
+  "結論": "只留 30 則"
+ },
+ "slot_limits": {"標題": 10, "起點": 8, "數字": 3, "滿值": 4, "符號": 1, "說明": 3, "結論": 8},
+ "needs": "圓環會走到「數字 ÷ 滿值」的比例；計時、倒數時把符號留空、滿值寫總時間；兩列的小圖示是示範用（收件匣、星號）",
+ "source": "custom/x-ring",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "數字落定、結論各一聲 impact"
+}
+-->
+<div class="mk-item" data-item="x-ring">
+<style>
+.mk-item[data-item="x-ring"] .xr2-lab{left:80px;top:108px}
+.mk-item[data-item="x-ring"] .xr2-ringbox{left:150px;top:290px;width:540px;height:540px}
+.mk-item[data-item="x-ring"] .xr2-ring{left:0;top:0;width:540px;height:540px}
+.mk-item[data-item="x-ring"] .xr2-ring circle{stroke-width:20}
+.mk-item[data-item="x-ring"] .xr2-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.mk-item[data-item="x-ring"] .xr2-val{display:flex;align-items:baseline;white-space:nowrap}
+.mk-item[data-item="x-ring"] .xr2-num{display:inline-block;font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;font-size:170px;line-height:.9;padding-top:16px;transform-origin:50% 70%}
+.mk-item[data-item="x-ring"] .xr2-suf{font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:80px;color:var(--ink2)}
+.mk-item[data-item="x-ring"] .xr2-unit{display:inline-block;font-size:44px;font-weight:700;color:var(--ink2)}
+.mk-item[data-item="x-ring"] .xr2-rip{position:absolute;left:120px;top:120px;width:300px;height:300px;border-radius:50%;box-shadow:0 0 0 3px var(--g);opacity:0}
+.mk-item[data-item="x-ring"] .xr2-row{position:absolute;left:800px;width:520px;height:130px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);display:flex;align-items:center;gap:24px;padding:0 30px}
+.mk-item[data-item="x-ring"] .xr2-glow{position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--g);opacity:0}
+.mk-item[data-item="x-ring"] .xr2-ib{width:76px;height:76px;display:flex;align-items:center;justify-content:center;background:var(--n);color:var(--m);font-size:44px;flex:none}
+.mk-item[data-item="x-ring"] .xr2-end .xr2-ib{background:var(--grad);color:#fff}
+.mk-item[data-item="x-ring"] .xr2-t{font-size:46px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-ring"] .xr2-wire{left:1020px;top:465px;width:80px;height:190px}
+</style>
+  <div class="label xr2-lab" data-off="0" data-anim="up" data-d="0.5"><span class="k">RATIO</span><span class="xr2-title" data-slot="標題">收件匣清了多少</span></div>
+  <div class="mk-abs xr2-ringbox" data-bind="R1" data-off="0.25" data-anim="pop" data-d="0.45">
+    <svg class="mk-ring xr2-ring" viewBox="0 0 200 200"><circle class="mk-ring-track" cx="100" cy="100" r="86"/><circle class="mk-ring-arc" cx="100" cy="100" r="86"/></svg>
+    <div class="xr2-rip"></div>
+    <div class="xr2-mid"><div class="xr2-val"><span class="xr2-num" data-slot="數字">75</span><span class="xr2-suf" data-slot="符號">%</span></div><span class="xr2-unit" data-slot="說明">清掉</span></div>
+    <span class="xr2-full" data-slot="滿值" hidden>100</span>
+  </div>
+  <div class="xr2-row xr2-start" style="top:330px"><span class="xr2-ib"><svg class="i xr2-ic" viewBox="0 0 24 24"><path d="M3 13.5 5.5 4h13l2.5 9.5V20H3z"/><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"/></svg></span><span class="xr2-t" data-slot="起點">120 則待整理</span></div>
+  <svg class="mk-wire xr2-wire" viewBox="1020 465 80 190">
+    <path class="mk-link xr2-arrow" d="M1060 475 V622"/>
+    <polygon class="mk-head xr2-hd" points="1060,646 1048,622 1072,622"/>
+  </svg>
+  <div class="xr2-row xr2-end" style="top:660px"><div class="xr2-glow"></div><span class="xr2-ib"><svg class="i xr2-ic" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg></span><span class="xr2-t" data-slot="結論">只留 30 則</span></div>
+<script>
+MK.scene(function (T, root) {
+  var box = root.querySelector('.xr2-ringbox'), num = root.querySelector('.xr2-num');
+  var v = parseFloat(num.textContent) || 0, full = parseFloat(root.querySelector('.xr2-full').textContent) || 100;
+  var ratio = Math.max(0, Math.min(1, v / full)), bal = Math.min(T.R2 + 2.0, T.END - 1.6);
+  var S = root.querySelector('.xr2-start'), E = root.querySelector('.xr2-end');
+  MK.chars('.xr2-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  // 起點：右上那列由左擦開、圖示描線；0.25 秒後圓環彈出、說明落下
+  MK.wipe(S, T.R1, { dir: 'right', dur: 0.45 });
+  MK.chars(S.querySelector('.xr2-t'), T.R1 + 0.1, { mode: 'rise', stagger: 0.04 });
+  MK.draw(S.querySelector('.xr2-ic'), T.R1 + 0.15, { dur: 0.6 });
+  MK.chars('.xr2-unit', T.R1 + 0.3, { mode: 'drop' });
+  // 數字：弧和數字提早 1.2 秒開始走，講到時剛好停在比例上；重拍、漣漪、螢光筆
+  MK.draw('.xr2-ring .mk-ring-arc', T.ARC - 1.2, { to: ratio, dur: 1.2, ease: 'out3' });
+  MK.count(num, T.ARC - 1.2, { from: 0, to: v, dur: 1.2 });
+  MK.beat(num, T.ARC, { scale: 1.12 });
+  MK.mark('.xr2-unit', T.ARC + 0.1);
+  // 結論：右下那列擦開、箭頭描下來、圓環退焦
+  MK.wipe(E, T.R2, { dir: 'right', dur: 0.45 });
+  MK.chars(E.querySelector('.xr2-t'), T.R2 + 0.1, { mode: 'rise', stagger: 0.04 });
+  MK.draw('.xr2-arrow', T.R2 + 0.15, { dur: 0.45 });
+  MK.draw(E.querySelector('.xr2-ic'), T.R2 + 0.15, { dur: 0.6 });
+  MK.dim(box, T.R2, { to: 0.6, back: bal });
+  var rip = root.querySelector('.xr2-rip'), hd = root.querySelector('.xr2-hd'), glow = E.querySelector('.xr2-glow');
+  MK.frame(function (t) {
+    var r = MK.prog(t, T.ARC, 0.7);
+    rip.style.opacity = (t >= T.ARC && r < 1 ? 0.8 * (1 - r) : 0).toFixed(3);
+    rip.style.transform = 'scale(' + (1 + 0.35 * MK.ease.out3(r)).toFixed(4) + ')';
+    hd.style.opacity = t >= T.R2 + 0.55 ? '1' : '0';
+    glow.style.opacity = (MK.ease.out3(MK.prog(t, T.R2 + 0.6, 0.35)) * (1 - MK.ease.inOut2(MK.prog(t, bal, 0.35)))).toFixed(3);
+  });
+});
+</script>
+</div>

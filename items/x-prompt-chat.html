@@ -1,0 +1,91 @@
+<!--
+{
+ "id": "x-prompt-chat",
+ "name": "問 AI 一句",
+ "group": "scene",
+ "family": "介面",
+ "layout": "board",
+ "when": "演一次「問 AI 一句、AI 回一句」：問題在輸入框打出來、送出變成對話泡泡，AI 想一下再回答（「我問它能不能幫我整理成三個重點，它馬上就列出來了」）",
+ "avoid": "只想秀出提示詞本身改用 x-prompt；要演終端機指令改用 x-terminal；AI 回的是一整份大綱、結構改用 x-prompt-tree；超過一問一答的多輪對話請拆成兩段，或直接用螢幕錄影",
+ "limits": ["一問一答", "問題 ≤ 16 字", "回答 1–2 行，每行 ≤ 18 字", "開始唸問題到「送出」≥（問題字數 ÷ 8.5 ＋ 1.7）秒", "送出到回答 ≥ 3 秒", "回答後 ≥（回答字數 ÷ 8.5 ＋ 2.5）秒"],
+ "binds": [
+  {"key": "TYPE", "say": "我把讀完的筆記貼給 AI，問它", "t": 1.6},
+  {"key": "SEND", "say": "按下送出之後", "t": 5.2},
+  {"key": "REPLY", "say": "它馬上回我：沒問題，三個重點是慢讀、做卡片、隔天回顧", "t": 8.2}
+ ],
+ "duration": 13.8,
+ "slots": {
+  "標題": "問 AI 一句",
+  "問題": "幫我把這篇筆記整理成三個重點",
+  "回答1": "沒問題，這篇的三個重點是：",
+  "回答2": "慢讀、做卡片、隔天回顧。"
+ },
+ "slot_limits": {"標題": 10, "問題": 16, "回答1": 18, "回答2": 18},
+ "needs": "回答只有一行時，請 AI 把第二行留空",
+ "source": "custom/x-prompt-chat",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "AI 回答泡泡彈出時一顆 ding"
+}
+-->
+<div class="mk-item" data-item="x-prompt-chat">
+<style>
+.mk-item[data-item="x-prompt-chat"] .xc-lab{left:80px;top:108px}
+.mk-item[data-item="x-prompt-chat"] .xc-win{left:80px;top:220px;width:1260px;height:690px}
+.mk-item[data-item="x-prompt-chat"] .xc-win .i{color:var(--g)}
+.mk-item[data-item="x-prompt-chat"] .xc-me{right:48px;top:100px;max-width:900px;font-size:40px;white-space:nowrap}
+.mk-item[data-item="x-prompt-chat"] .xc-av{position:absolute;left:48px;top:262px;width:88px;height:88px;border-radius:50%;background:var(--gt);display:flex;align-items:center;justify-content:center;font-size:46px}
+.mk-item[data-item="x-prompt-chat"] .xc-dots{left:160px;top:262px;height:88px;width:170px;display:flex;align-items:center;justify-content:center;gap:16px}
+.mk-item[data-item="x-prompt-chat"] .xc-dots i{width:16px;height:16px;border-radius:50%;background:var(--ink2);display:block}
+.mk-item[data-item="x-prompt-chat"] .xc-ai{left:160px;top:262px;max-width:1000px;font-size:40px;line-height:1.5;white-space:nowrap}
+.mk-item[data-item="x-prompt-chat"] .xc-in{position:absolute;left:48px;right:48px;bottom:44px;height:104px;border-radius:52px;background:var(--row);box-shadow:inset 0 0 0 2px var(--rule)}
+.mk-item[data-item="x-prompt-chat"] .xc-ask{position:absolute;left:48px;top:0;line-height:104px;font-size:40px;font-weight:700;white-space:nowrap;color:var(--ink)}
+.mk-item[data-item="x-prompt-chat"] .xc-btn{position:absolute;right:14px;top:14px;width:76px;height:76px;border-radius:50%;background:var(--mark);color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px}
+.mk-item[data-item="x-prompt-chat"] .xc-btn .i{color:#fff}
+.mk-item[data-item="x-prompt-chat"] .xc-ring{position:absolute;right:14px;top:14px;width:76px;height:76px;border-radius:50%;box-shadow:inset 0 0 0 4px var(--g);opacity:0}
+.mk-item[data-item="x-prompt-chat"] .xc-plane{position:absolute;right:76px;bottom:72px;font-size:48px;opacity:0}
+</style>
+  <div class="label xc-lab" data-off="0.15" data-anim="left"><span class="k">ASK AI</span><span data-slot="標題">問 AI 一句</span></div>
+  <div class="mk-win xc-win">
+    <div class="mk-win-bar"><i></i><i></i><i></i><span class="xc-bt">AI 助理</span></div>
+    <div class="mk-say mk-me xc-me" data-bind="SEND" data-off="0.6" data-anim="pop" data-d="0.4"><span data-slot="問題">幫我把這篇筆記整理成三個重點</span></div>
+    <div class="xc-av" data-off="0.8" data-anim="pop" data-d="0.4"><svg class="i"><use href="#spark"/></svg></div>
+    <div class="mk-say xc-dots" data-bind="SEND" data-off="1.2" data-anim="pop" data-bind-out="REPLY" data-off-out="0" data-od="0.2"><i></i><i></i><i></i></div>
+    <div class="mk-say xc-ai" data-bind="REPLY" data-off="0" data-anim="pop" data-d="0.4"><div class="xc-rp"><div data-slot="回答1">沒問題，這篇的三個重點是：</div><div data-slot="回答2">慢讀、做卡片、隔天回顧。</div></div></div>
+    <div class="xc-in">
+      <div class="xc-ask" data-slot="問題">幫我把這篇筆記整理成三個重點</div>
+      <i class="xc-ring"></i>
+      <div class="xc-btn"><svg class="i"><use href="#mk-send"/></svg></div>
+    </div>
+    <svg class="i xc-plane"><use href="#mk-send"/></svg>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 開場：視窗由下浮出、輸入框由左擦開
+  MK.wipe('.xc-win', T.T0 + 0.3, { dir: 'down', dur: 0.5 });
+  MK.wipe('.xc-in', T.T0 + 0.6, { dir: 'right', dur: 0.5 });
+  // 問題逐字打進輸入框（每秒 8.5 字）
+  MK.type('.xc-ask', T.TYPE + 0.45, { cps: 8.5 });
+  var ask = root.querySelector('.xc-ask'), ring = root.querySelector('.xc-ring'), plane = root.querySelector('.xc-plane');
+  var dots = [].slice.call(root.querySelectorAll('.xc-dots i'));
+  MK.beat('.xc-btn', T.SEND, { scale: 1.15 });
+  MK.frame(function (t) {
+    // 送出：輸入框裡的問題淡掉、按鈕一圈漣漪
+    ask.style.opacity = (1 - MK.prog(t, T.SEND, 0.25)).toFixed(3);
+    var r = MK.prog(t, T.SEND, 0.5);
+    ring.style.opacity = (r > 0 && r < 1 ? 1 - r : 0).toFixed(3);
+    ring.style.transform = 'scale(' + (1 + 0.8 * MK.ease.out3(r)).toFixed(3) + ')';
+    // 紙飛機從送出鈕飛到上面的泡泡（0.6 秒），到了就淡掉
+    var p = MK.prog(t, T.SEND + 0.05, 0.6), q = MK.ease.inOut2(p);
+    plane.style.opacity = (t < T.SEND + 0.05 ? 0 : Math.min(1, p * 6) * (1 - MK.prog(t, T.SEND + 0.55, 0.2))).toFixed(3);
+    plane.style.transform = 'translate(' + (-60 * q).toFixed(1) + 'px,' + (-440 * q).toFixed(1) + 'px)';
+    // AI 想一下：三個點輪流跳（等待中的狀態才有的微動）
+    dots.forEach(function (d, i) {
+      var ph = (t - T.SEND - 1.2) * 2.4 - i * 0.22;
+      d.style.transform = 'translateY(' + (ph > 0 ? -8 * Math.max(0, Math.sin(ph * Math.PI * 2)) : 0).toFixed(2) + 'px)';
+    });
+  });
+  // 回答：泡泡彈出、回答逐字打出
+  MK.type('.xc-rp', T.REPLY + 0.2, { cps: 8.5 });
+});
+</script>
+</div>

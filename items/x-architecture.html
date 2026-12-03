@@ -1,0 +1,109 @@
+<!--
+{
+ "id": "x-architecture",
+ "name": "資料怎麼走",
+ "group": "scene",
+ "family": "架構",
+ "layout": "board",
+ "when": "講資料在兩台裝置之間怎麼走、有沒有經過中間那一站（例：手機寫的筆記直接傳到電腦，不經過雲端）",
+ "avoid": "有先後的好幾個步驟改用 x-process；一個東西傳給好幾個人改用 x-architecture-send；三站都是看得見的裝置、要一站一站走改用 x-desk；超過 3 個節點的完整架構圖不適合這支",
+ "limits": ["固定 3 個節點：起點、終點、中間那一站", "標題 ≤ 10 字", "裝置名 ≤ 4 字、中間站 ≤ 3 字", "結論 ≤ 6 字", "第 1 句離開頭 ≥ 2.8 秒", "三句之間各相隔 ≥ 2.6 秒", "最後一句後 ≥ 5 秒"],
+ "binds": [
+  {"key": "PATH", "say": "手機上寫的閃念筆記，可以直接傳到電腦", "t": 3.0},
+  {"key": "FLOW", "say": "今天記的三則筆記，一次就過去了", "t": 5.8},
+  {"key": "CUT", "say": "整個過程完全不經過雲端", "t": 9.0}
+ ],
+ "duration": 14.4,
+ "slots": {"標題": "筆記怎麼到電腦", "起點": "手機", "終點": "電腦", "中繼": "雲端", "結論": "不經過雲端"},
+ "slot_limits": {"標題": 10, "起點": 4, "終點": 4, "中繼": 3, "結論": 6},
+ "needs": "圖示固定是手機、電腦、雲端；換成別的裝置時，請 AI 換掉圖示的線條",
+ "source": "custom/x-architecture",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "結論膠囊彈出時一聲 ding"
+}
+-->
+<div class="mk-item" data-item="x-architecture">
+<style>
+.mk-item[data-item="x-architecture"] .xa-lab{left:80px;top:108px}
+.mk-item[data-item="x-architecture"] .xa-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="x-architecture"] .xa-wire{left:0;top:0;width:1260px;height:700px}
+.mk-item[data-item="x-architecture"] .xa-via{fill:none;stroke:var(--sk);stroke-width:4;stroke-dasharray:12 10}
+.mk-item[data-item="x-architecture"] .xa-direct{fill:none;stroke:var(--g);stroke-width:6}
+.mk-item[data-item="x-architecture"] .xa-cut{fill:none;stroke:var(--pt);stroke-width:8}
+.mk-item[data-item="x-architecture"] .xa-node{position:absolute;width:200px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.mk-item[data-item="x-architecture"] .xa-tile{position:relative;width:200px;height:200px;background:var(--row);display:flex;align-items:center;justify-content:center;color:var(--m);box-shadow:inset 0 0 0 2px var(--rule)}
+.mk-item[data-item="x-architecture"] .xa-tile svg.i{font-size:104px}
+.mk-item[data-item="x-architecture"] .xa-node.xa-on .xa-tile{background:var(--gt);box-shadow:inset 0 0 0 4px var(--g)}
+.mk-item[data-item="x-architecture"] .xa-name{font-size:40px;font-weight:900;white-space:nowrap;line-height:1.2}
+.mk-item[data-item="x-architecture"] .xa-ring{position:absolute;left:0;top:0;width:200px;height:200px;box-shadow:inset 0 0 0 4px var(--g);opacity:0}
+.mk-item[data-item="x-architecture"] .xa-src{left:90px;top:370px}
+.mk-item[data-item="x-architecture"] .xa-dst{left:970px;top:370px}
+.mk-item[data-item="x-architecture"] .xa-rel{left:530px;top:60px}
+.mk-item[data-item="x-architecture"] .xa-file{position:absolute;left:262px;top:442px;width:56px;height:56px;background:var(--mark);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0}
+.mk-item[data-item="x-architecture"] .xa-file svg.i{font-size:34px}
+.mk-item[data-item="x-architecture"] .xa-head{position:absolute;left:278px;top:458px;width:24px;height:24px;border-radius:50%;background:#C4D9FF;box-shadow:0 0 18px 6px rgba(139,182,252,.75);opacity:0}
+.mk-item[data-item="x-architecture"] .xa-capw{position:absolute;left:0;right:0;top:590px;display:flex;justify-content:center}
+.mk-item[data-item="x-architecture"] .xa-cap{position:relative;height:76px;padding:0 34px;border-radius:38px;font-size:38px;gap:14px}
+.mk-item[data-item="x-architecture"] .xa-cap svg.i{font-size:40px}
+</style>
+  <div class="label xa-lab" data-off="0.2" data-anim="up"><span class="k">ARCHITECTURE</span><span class="xa-title" data-slot="標題">筆記怎麼到電腦</span></div>
+  <div class="card xa-card" data-off="0" data-anim="up" data-d="0.5" data-overlap="ok">
+    <svg class="mk-wire xa-wire" viewBox="0 0 1260 700">
+      <path class="xa-via xa-via1" d="M190 370 C190 230 360 160 530 160"/>
+      <path class="xa-via xa-via2" d="M730 160 C900 160 1070 230 1070 370"/>
+      <path class="xa-direct" d="M290 470 L970 470"/>
+      <path class="xa-cut" d="M548 78 L712 242"/>
+    </svg>
+    <div class="xa-node xa-rel" data-off="0.82" data-anim="pop" data-d="0.4"><div class="xa-tile"><svg class="i" viewBox="0 0 24 24"><path d="M7 19h10.5a4.5 4.5 0 0 0 .6-8.96A6.5 6.5 0 0 0 5.6 11.2 4 4 0 0 0 7 19z"/></svg></div><span class="xa-name" data-slot="中繼">雲端</span></div>
+    <div class="xa-node xa-src" data-off="0.7" data-anim="pop" data-d="0.4"><div class="xa-tile"><svg class="i" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg><i class="xa-ring"></i></div><span class="xa-name" data-slot="起點">手機</span></div>
+    <div class="xa-node xa-dst" data-off="0.94" data-anim="pop" data-d="0.4"><div class="xa-tile"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-15z"/><path d="M2 18.5h20"/></svg><i class="xa-ring"></i></div><span class="xa-name" data-slot="終點">電腦</span></div>
+    <i class="xa-head"></i>
+    <div class="xa-file"><svg class="i"><use href="#note"/></svg></div>
+    <div class="xa-file"><svg class="i"><use href="#note"/></svg></div>
+    <div class="xa-file"><svg class="i"><use href="#note"/></svg></div>
+    <div class="xa-capw" data-bind="CUT" data-off="0.35" data-anim="pop" data-d="0.4"><div class="mk-cap mk-g xa-cap"><svg class="i xa-capic" viewBox="0 0 24 24"><path d="M7 19h10.5a4.5 4.5 0 0 0 .6-8.96A6.5 6.5 0 0 0 5.6 11.2 4 4 0 0 0 7 19z"/><path d="M3 3l18 18"/></svg><span class="xa-concl" data-slot="結論">不經過雲端</span></div></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var q = function (s) { return root.querySelector(s); };
+  // 由一串 [秒, 值] 算出某一刻的值（每一段 0.35 秒平滑過去）；只由 t 決定
+  function lvl(t, st) { var v = st[0][1]; for (var i = 1; i < st.length; i++) v += (st[i][1] - v) * MK.ease.inOut2(MK.prog(t, st[i][0], 0.35)); return v; }
+  function ring(el, t0) {   // 漣漪：方框往外擴散、淡掉
+    MK.frame(function (t) { var p = MK.prog(t, t0, 0.7); el.style.opacity = (t < t0 || p >= 1) ? '0' : (0.9 * (1 - p)).toFixed(3); el.style.transform = 'scale(' + (1 + 0.35 * MK.ease.out3(p)).toFixed(4) + ')'; });
+  }
+  var src = q('.xa-src'), dst = q('.xa-dst'), rel = q('.xa-rel');
+  var BAL = T.CUT + 2.6;
+  // 開場：標題逐字上浮；三個節點錯拍彈出後，圖示描線；經過雲端的虛線淡入
+  MK.chars('.xa-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  MK.draw(src.querySelector('svg'), T.T0 + 0.85, { dur: 0.6 });
+  MK.draw(rel.querySelector('svg'), T.T0 + 0.97, { dur: 0.6 });
+  MK.draw(dst.querySelector('svg'), T.T0 + 1.09, { dur: 0.6 });
+  MK.draw('.xa-via', T.T0 + 1.2, { dur: 0.6 });
+  // PATH：手機亮起＋漣漪，0.1 秒後直連線帶著發光頭描到電腦
+  ring(src.querySelector('.xa-ring'), T.PATH);
+  MK.draw('.xa-direct', T.PATH + 0.1, { dur: 0.8 });
+  MK.along('.xa-head', '.xa-direct', T.PATH + 0.1, { dur: 0.8, ease: 'inOut2' });
+  MK.frame(function (t) { var h = q('.xa-head'); h.style.opacity = t < T.PATH + 0.1 ? '0' : (1 - MK.prog(t, T.PATH + 0.9, 0.3)).toFixed(3); });
+  // FLOW：三則筆記每 0.3 秒出發一個、各走 0.8 秒，到站淡掉；第一個到站時電腦亮起
+  [].slice.call(root.querySelectorAll('.xa-file')).forEach(function (f, i) {
+    var a = T.FLOW + i * 0.3;
+    MK.along(f, '.xa-direct', a, { dur: 0.8, ease: 'inOut2' });
+    MK.frame(function (t) { f.style.opacity = t < a ? '0' : Math.min(MK.prog(t, a, 0.12), 1 - MK.prog(t, a + 0.72, 0.15)).toFixed(3); });
+  });
+  ring(dst.querySelector('.xa-ring'), T.FLOW + 0.8);
+  // CUT：雲端提早 0.2 秒亮回來、被劃掉後壓暗；虛線退焦；0.35 秒後兩個裝置退焦、結論膠囊彈出
+  MK.draw('.xa-cut', T.CUT, { dur: 0.35 });
+  MK.chars('.xa-concl', T.CUT + 0.47, { mode: 'drop', stagger: 0.035 });
+  MK.draw('.xa-capic', T.CUT + 0.5, { dur: 0.5 });
+  MK.beat('.xa-cap', T.CUT + 0.95, { scale: 1.06 });
+  MK.frame(function (t) {
+    rel.style.filter = 'opacity(' + lvl(t, [[0, 1], [T.T0 + 1.7, 0.55], [T.CUT - 0.2, 1], [T.CUT + 0.35, 0.4]]).toFixed(3) + ')';
+    q('.xa-via1').style.opacity = q('.xa-via2').style.opacity = lvl(t, [[0, 1], [T.CUT, 0.35]]).toFixed(3);
+    src.style.filter = 'opacity(' + lvl(t, [[0, 1], [T.FLOW + 0.8, 0.8], [T.CUT + 0.35, 0.55], [BAL, 1]]).toFixed(3) + ')';
+    dst.style.filter = 'opacity(' + lvl(t, [[0, 1], [T.CUT + 0.35, 0.55], [BAL, 1]]).toFixed(3) + ')';
+    src.classList.toggle('xa-on', t >= T.PATH && t < T.FLOW + 0.8);
+    dst.classList.toggle('xa-on', t >= T.FLOW + 0.8 && t < T.CUT + 0.35);
+  });
+});
+</script>
+</div>

@@ -1,0 +1,115 @@
+<!--
+{
+ "id": "x-relay",
+ "name": "截圖接力",
+ "group": "scene",
+ "family": "清單",
+ "layout": "board",
+ "when": "一個東西有好幾種用法，每一種都有一張截圖（例：卡片盒筆記可以存靈感、找連結、變文章、看成長）：左邊截圖像膠卷一格一格往上換，右邊主角不動、用法那個詞原地接力換掉",
+ "avoid": "沒有截圖改用 t-04a-list 或 x-checklist；用法之間有先後順序改用 x-process；要看清楚操作過程請直接放螢幕錄影；結尾回顧講過的幾件事改用 x-recap",
+ "limits": ["3–4 項", "主角 ≤ 8 字", "用法 ≤ 5 字", "說明 ≤ 14 字（可不寫）", "第一項離開頭 ≥ 2 秒", "每項相隔 ≥ 2.5 秒", "最後一項後 ≥ 2.8 秒"],
+ "binds": [
+  {"key": "T1", "say": "卡片盒可以幫你存靈感", "t": 2.0},
+  {"key": "T2", "say": "還能幫你找到想法之間的連結", "t": 4.5},
+  {"key": "T3", "say": "卡片夠多就能直接變成文章", "t": 7.0},
+  {"key": "T4", "say": "回頭翻還能看到自己的成長", "t": 9.5}
+ ],
+ "duration": 12.6,
+ "slots": {
+  "主角": "卡片盒筆記",
+  "用法1": "存靈感", "說明1": "看到好句子馬上記下來",
+  "用法2": "找連結", "說明2": "兩張卡片放一起長出新想法",
+  "用法3": "變文章", "說明3": "直接拿卡片組成一篇文",
+  "用法4": "看成長", "說明4": "每週翻一次看自己變了多少"
+ },
+ "slot_limits": {"主角": 8, "用法1": 5, "說明1": 14, "用法2": 5, "說明2": 14, "用法3": 5, "說明3": 14, "用法4": 5, "說明4": 14},
+ "needs": "每一種用法要一張截圖（16:9 橫的）。預覽裡的深色小畫面是示意，套用時請 AI 換成你給的圖片；只有 3 項時，請 AI 刪掉第 4 項的截圖和文字",
+ "source": "custom/x-relay",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "不配音效"
+}
+-->
+<div class="mk-item" data-item="x-relay">
+<style>
+.mk-item[data-item="x-relay"] .ry-win{position:absolute;left:100px;top:210px;width:520px;height:710px;overflow:hidden;background-color:#0B0D12;background-image:linear-gradient(#2C313C 0,#2C313C 18px,rgba(44,49,60,0) 18px),linear-gradient(#2C313C 0,#2C313C 18px,rgba(44,49,60,0) 18px);background-size:22px 36px,22px 36px;background-repeat:repeat-y,repeat-y;background-position:14px 0,484px 0;box-shadow:0 16px 36px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.08);-webkit-mask-image:linear-gradient(transparent 0,#000 120px,#000 590px,transparent 710px);mask-image:linear-gradient(transparent 0,#000 120px,#000 590px,transparent 710px)}
+.mk-item[data-item="x-relay"] .ry-fr{position:absolute;left:48px;top:0;width:424px;height:238px;background:var(--card)}
+.mk-item[data-item="x-relay"] .ry-fr svg{display:block}
+.mk-item[data-item="x-relay"] .ry-ring{position:absolute;left:44px;top:232px;width:432px;height:246px;box-shadow:inset 0 0 0 4px var(--g)}
+.mk-item[data-item="x-relay"] .ry-wire{position:absolute;left:620px;top:552px;width:70px;height:4px;background:var(--g)}
+.mk-item[data-item="x-relay"] .ry-subj{position:absolute;left:700px;top:376px;font-size:56px;font-weight:900;color:var(--ink2);white-space:nowrap}
+.mk-item[data-item="x-relay"] .ry-k{position:absolute;left:700px;top:316px;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:30px;letter-spacing:6px;color:var(--m)}
+.mk-item[data-item="x-relay"] .ry-w{position:absolute;left:700px;top:500px;font-size:104px;font-weight:900;line-height:1.05;color:var(--g);white-space:nowrap}
+.mk-item[data-item="x-relay"] .ry-n{position:absolute;left:704px;top:640px;font-size:34px;font-weight:700;color:var(--ink);white-space:nowrap}
+.mk-item[data-item="x-relay"] .ms-bg{fill:var(--card)}
+.mk-item[data-item="x-relay"] .ms-bar{fill:var(--row)}
+.mk-item[data-item="x-relay"] .ms-sk{fill:var(--sk)}
+.mk-item[data-item="x-relay"] .ms-g{fill:var(--mark)}
+.mk-item[data-item="x-relay"] .ms-lt{fill:var(--g)}
+.mk-item[data-item="x-relay"] .ms-pp{fill:#F4F5F7}
+.mk-item[data-item="x-relay"] .ms-pk{fill:#6E7589}
+.mk-item[data-item="x-relay"] .ms-ln{fill:none;stroke:var(--g);stroke-width:4}
+</style>
+  <div class="ry-win" data-off="0" data-anim="fade" data-d="0.3">
+      <div class="ry-fr ry-f1"><svg width="424" height="238" viewBox="0 0 424 238"><rect class="ms-bg" width="424" height="238"/><rect class="ms-bar" width="424" height="30"/><rect class="ms-bar" x="36" y="56" width="352" height="48"/><rect class="ms-sk" x="54" y="75" width="190" height="10"/><rect class="ms-g" x="324" y="64" width="54" height="32"/><rect class="ms-pp" x="36" y="122" width="352" height="34"/><rect class="ms-pk" x="52" y="134" width="240" height="10"/><rect class="ms-pp" x="36" y="164" width="352" height="34"/><rect class="ms-pk" x="52" y="176" width="200" height="10"/></svg></div>
+      <div class="ry-fr ry-f2"><svg width="424" height="238" viewBox="0 0 424 238"><rect class="ms-bg" width="424" height="238"/><rect class="ms-bar" width="424" height="30"/><rect class="ms-pp" x="40" y="62" width="140" height="100"/><rect class="ms-g" x="40" y="62" width="140" height="20"/><rect class="ms-pk" x="54" y="98" width="110" height="8"/><rect class="ms-pk" x="54" y="116" width="96" height="8"/><rect class="ms-pp" x="244" y="96" width="140" height="100"/><rect class="ms-g" x="244" y="96" width="140" height="20"/><rect class="ms-pk" x="258" y="132" width="110" height="8"/><rect class="ms-pk" x="258" y="150" width="90" height="8"/><path class="ms-ln" d="M180 112 C212 112 212 146 244 146"/></svg></div>
+      <div class="ry-fr ry-f3"><svg width="424" height="238" viewBox="0 0 424 238"><rect class="ms-bg" width="424" height="238"/><rect class="ms-bar" width="424" height="30"/><rect class="ms-lt" x="40" y="50" width="220" height="18"/><rect class="ms-sk" x="40" y="86" width="344" height="9"/><rect class="ms-sk" x="40" y="104" width="330" height="9"/><rect class="ms-sk" x="40" y="122" width="340" height="9"/><rect class="ms-bar" x="40" y="146" width="344" height="40"/><rect class="ms-g" x="40" y="146" width="6" height="40"/><rect class="ms-sk" x="58" y="161" width="220" height="9"/><rect class="ms-sk" x="40" y="200" width="300" height="9"/></svg></div>
+      <div class="ry-fr ry-f4"><svg width="424" height="238" viewBox="0 0 424 238"><rect class="ms-bg" width="424" height="238"/><rect class="ms-bar" width="424" height="30"/><rect class="ms-bar" x="40" y="200" width="344" height="4"/><rect class="ms-sk" x="56" y="170" width="36" height="30"/><rect class="ms-sk" x="110" y="150" width="36" height="50"/><rect class="ms-sk" x="164" y="136" width="36" height="64"/><rect class="ms-sk" x="218" y="112" width="36" height="88"/><rect class="ms-lt" x="272" y="88" width="36" height="112"/><rect class="ms-g" x="326" y="56" width="36" height="144"/></svg></div>
+    <i class="ry-ring"></i>
+  </div>
+  <i class="ry-wire" data-bind="T1" data-off="0" data-anim="draw" data-d="0.3"></i>
+  <span class="ry-k" data-off="0.6" data-anim="fade" data-d="0.3">CAN DO</span>
+  <span class="ry-subj" data-slot="主角">卡片盒筆記</span>
+  <span class="ry-w" data-i="0" data-slot="用法1">存靈感</span>
+  <span class="ry-n" data-i="0" data-slot="說明1">看到好句子馬上記下來</span>
+  <span class="ry-w" data-i="1" data-slot="用法2">找連結</span>
+  <span class="ry-n" data-i="1" data-slot="說明2">兩張卡片放一起長出新想法</span>
+  <span class="ry-w" data-i="2" data-slot="用法3">變文章</span>
+  <span class="ry-n" data-i="2" data-slot="說明3">直接拿卡片組成一篇文</span>
+  <span class="ry-w" data-i="3" data-slot="用法4">看成長</span>
+  <span class="ry-n" data-i="3" data-slot="說明4">每週翻一次看自己變了多少</span>
+<script>
+MK.scene(function (T, root) {
+  var keys = ['T1', 'T2', 'T3', 'T4'].filter(function (k) { return T[k] !== undefined; });
+  var frs = [].slice.call(root.querySelectorAll('.ry-fr'));
+  var n = Math.min(frs.length, keys.length);
+  var words = [].slice.call(root.querySelectorAll('.ry-w')), notes = [].slice.call(root.querySelectorAll('.ry-n'));
+  for (var j = n; j < frs.length; j++) { frs[j].style.display = 'none'; words[j].style.display = 'none'; notes[j].style.display = 'none'; }
+  var win = root.querySelector('.ry-win'), ring = root.querySelector('.ry-ring'), PITCH = 278, CY = 236;   // 中間那一格的上緣在視窗 y 236
+  // 開場：膠卷視窗淡入（外層）→ ＋0.6 主角逐字上浮
+  MK.chars('.ry-subj', T.T0 + 0.6, { mode: 'rise', stagger: 0.04 });
+  // 第 i 項的膠卷位置：第 1 項不捲；第 2 項起提早 0.3 秒往上捲一格（0.6 秒）
+  function stripY(t) {
+    var y = 0;
+    for (var i = 1; i < n; i++) y = MK.lerp(y, i * PITCH, MK.ease.inOut3(MK.prog(t, T[keys[i]] - 0.3, 0.6)));
+    return CY - y;
+  }
+  MK.frame(function (t) {
+    var Y = stripY(t);
+    frs.forEach(function (f, i) { var y = Y + i * PITCH; f.style.transform = 'translateY(' + y.toFixed(2) + 'px)'; f.style.visibility = (y > 710 || y + 238 < 0) ? 'hidden' : 'visible'; });
+    var hy = (Y % 36).toFixed(2) + 'px';
+    win.style.backgroundPosition = '14px ' + hy + ',484px ' + hy;
+    // 聚焦：目前這一格亮，其他退暗；第 1 項之前整條都是預覽態
+    var cur = -1; for (var i = 0; i < n; i++) if (t >= T[keys[i]] - (i ? 0.3 : 0)) cur = i;
+    frs.forEach(function (f, i) {
+      var on = i === cur ? MK.ease.inOut2(MK.prog(t, T[keys[i]] - (i ? 0.3 : 0), 0.35)) : (i === cur - 1 ? 1 - MK.ease.inOut2(MK.prog(t, T[keys[cur]] - 0.3, 0.35)) : 0);
+      var v = MK.lerp(0.35, 1, on);
+      f.style.filter = v >= 0.999 ? '' : 'opacity(' + v.toFixed(4) + ')';
+    });
+    ring.style.opacity = cur < 0 ? '0' : MK.ease.out3(MK.prog(t, T[keys[0]], 0.3)).toFixed(4);
+  });
+  // 用法詞原地接力：講到時逐字上浮（說明晚 0.12 秒）；下一項提早 0.3 秒往上淡出
+  for (var i = 0; i < n; i++) (function (i) {
+    var tin = T[keys[i]], tout = i + 1 < n ? T[keys[i + 1]] - 0.3 : 1e9;
+    MK.chars(words[i], tin, { mode: 'rise', stagger: 0.045 });
+    MK.chars(notes[i], tin + 0.12, { mode: 'rise', stagger: 0.02 });
+    [words[i], notes[i]].forEach(function (el) {
+      MK.frame(function (t) {
+        var k = MK.ease.in2(MK.prog(t, tout, 0.25));
+        el.style.opacity = (1 - k).toFixed(4);
+        el.style.transform = 'translateY(' + (-28 * k).toFixed(2) + 'px)';
+      });
+    });
+  })(i);
+});
+</script>
+</div>

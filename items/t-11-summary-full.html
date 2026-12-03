@@ -1,0 +1,74 @@
+<!--
+{
+ "id": "t-11-summary-full",
+ "name": "總結字卡（全幕）",
+ "group": "template",
+ "family": "全幕",
+ "layout": "full",
+ "when": "一段或一章講完，整個畫面只放總結：一個藍色大圓圈描出來再打勾，下面兩行大字浮上來，關鍵詞畫上螢光筆；這段沒有朱騏的畫面（只有聲音）時特別適合",
+ "avoid": "朱騏正在對鏡頭講、想保留他的臉改用 t-11-summary；中途的新資訊改用 t-06-concept-full；要讓人截圖帶走的金句改用 t-15-quote-full",
+ "limits": ["1–2 行，每行 ≤ 15 字（字越少字越大，最大 104px）", "螢光筆詞要是總結裡的一段，≤ 8 字", "建議 6 秒，最短 4 秒", "一段講解收尾用一次"],
+ "binds": [
+  {"key": "T1", "say": "所以重點就是，每天寫一張卡片，一年後你就有 365 篇素材", "t": 0.9}
+ ],
+ "duration": 6.0,
+ "slots": {
+  "第一行": "每天寫一張卡片",
+  "第二行": "一年後就有 365 篇素材",
+  "螢光筆詞": "365 篇素材"
+ },
+ "slot_limits": {"第一行": 15, "第二行": 15, "螢光筆詞": 8},
+ "needs": "只要一行時，請 AI 刪掉第二行；不要螢光筆時請 AI 把螢光筆詞清空",
+ "source": "scenes/11-summary（全幕版）",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "打勾那一刻一聲 ding"
+}
+-->
+<div class="mk-item" data-item="t-11-summary-full">
+<style>
+.mk-item[data-item="t-11-summary-full"] .sf-kwsrc{display:none}
+.mk-item[data-item="t-11-summary-full"] .sf-area{position:absolute;left:120px;right:120px;top:40px;bottom:60px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mk-item[data-item="t-11-summary-full"] .sf-ring{display:block;width:220px;height:220px;overflow:visible}
+.mk-item[data-item="t-11-summary-full"] .sf-ring circle,.mk-item[data-item="t-11-summary-full"] .sf-ring path{fill:none;stroke:var(--g);stroke-linecap:square;stroke-linejoin:miter}
+.mk-item[data-item="t-11-summary-full"] .sf-ring circle{stroke-width:5}
+.mk-item[data-item="t-11-summary-full"] .sf-ring path{stroke-width:7}
+.mk-item[data-item="t-11-summary-full"] .sf-txt{margin-top:60px;display:flex;flex-direction:column;align-items:center}
+.mk-item[data-item="t-11-summary-full"] .sf-ln{font-weight:900;line-height:1.28;color:var(--ink);white-space:nowrap}
+</style>
+  <span class="sf-kwsrc" data-slot="螢光筆詞">365 篇素材</span>
+  <div class="sf-area">
+    <svg class="sf-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M30 51l14 14 27-28"/></svg>
+    <div class="sf-txt">
+      <div class="sf-ln" data-slot="第一行">每天寫一張卡片</div>
+      <div class="sf-ln" data-slot="第二行">一年後就有 365 篇素材</div>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var lines = [].slice.call(root.querySelectorAll('.sf-ln'));
+  var kw = (root.querySelector('.sf-kwsrc').textContent || '').trim(), kwEl = null;
+  // 字級照最長那一行算：min(104, 1400 ÷ 字數)
+  var maxLen = Math.max.apply(null, lines.map(function (l) { return l.textContent.length; }).concat([1]));
+  var fs = Math.round(Math.min(104, 1400 / maxLen));
+  lines.forEach(function (l) {
+    l.style.fontSize = fs + 'px';
+    var s = l.textContent, k = kw ? s.indexOf(kw) : -1;
+    if (k >= 0 && !kwEl) {   // 螢光筆詞包成一段，等一下畫螢光筆
+      l.textContent = '';
+      l.appendChild(document.createTextNode(s.slice(0, k)));
+      kwEl = document.createElement('span'); kwEl.textContent = kw; l.appendChild(kwEl);
+      l.appendChild(document.createTextNode(s.slice(k + kw.length)));
+    }
+  });
+  // 開場：大圓圈描出來 → 打勾 → 整個圈重拍一下
+  MK.draw('.sf-ring circle', T.T0 + 0.1, { dur: 0.7 });
+  MK.draw('.sf-ring path', T.T0 + 0.75, { dur: 0.35, ease: 'out2' });
+  MK.beat('.sf-ring', T.T0 + 1.1, { scale: 1.06 });
+  // 講到總結：第一行逐字上浮，第二行晚 0.35 秒 → 全部出現後關鍵詞畫上螢光筆
+  var t = T.T1;
+  lines.forEach(function (l, i) { MK.chars(l, t, { mode: 'rise', stagger: 0.03 }); if (i < lines.length - 1) t += 0.35; });
+  var last = lines[lines.length - 1];
+  if (kwEl) MK.mark(kwEl, t + last.textContent.length * 0.03 + 0.45, { dur: 0.45 });
+});
+</script>
+</div>

@@ -1,0 +1,48 @@
+<!--
+{
+ "id": "fx-38",
+ "name": "螢光筆劃線",
+ "group": "fx",
+ "family": "STYLE",
+ "layout": "full",
+ "when": "解說時強調一句話最後的關鍵詞：整句大字先出現，講到關鍵詞時，它後面有一道藍色螢光筆從左往右刷開，結尾前再收掉（例：創造閱讀〔時間〕、先寫〔再說〕）",
+ "avoid": "要一句話從舊說法改成新說法改用 fx-27；整句都很重要、沒有特別的關鍵詞改用 fx-24；要在解說板上標出某一項改用 t-04a-list；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["前段 ≤ 6 字、關鍵詞 ≤ 4 字，合起來 ≤ 8 字", "建議 2.5–4 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "真正的關鍵，是創造閱讀時間", "t": 0.9}
+ ],
+ "duration": 3.6,
+ "slots": {"前段": "創造閱讀", "關鍵詞": "時間"},
+ "slot_limits": {"前段": 6, "關鍵詞": 4},
+ "source": "fx/effects/fx-38-highlight-text",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "螢光筆刷開時一聲短的 swipe"
+}
+-->
+<div class="mk-item" data-item="fx-38">
+<style>
+.mk-item[data-item="fx-38"] .f38-a{left:960px;top:540px}
+.mk-item[data-item="fx-38"] .f38-line{display:inline-block;white-space:nowrap;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:900;font-size:200px;line-height:1.2;color:var(--ink)}
+.mk-item[data-item="fx-38"] .f38-mk{position:relative;display:inline-block;isolation:isolate}
+.mk-item[data-item="fx-38"] .f38-bar{position:absolute;left:-14px;right:-14px;top:26%;bottom:4%;z-index:-1;transform-origin:0 50%}
+.mk-item[data-item="fx-38"] .f38-bar i{position:absolute;left:0;top:0;right:0;bottom:0;background:var(--mark);clip-path:polygon(0 14%,2.5% 0,97% 7%,100% 0,98% 100%,3% 93%)}
+.mk-item[data-item="fx-38"] .f38-k{color:#fff}
+</style>
+  <div class="mk-anchor f38-a"><div class="f38-line" style="transform:translate(-50%,-50%)" data-overlap="ok"><span data-slot="前段">創造閱讀</span><span class="f38-mk"><span class="f38-bar"><i></i></span><span class="f38-k" data-slot="關鍵詞">時間</span></span></div></div>
+<script>
+MK.scene(function (T, root) {
+  // 整句白色襯線大字；講到關鍵詞時，關鍵詞後面的藍色螢光筆（邊緣微斜像手刷）0.5 秒由左往右刷開，
+  // 關鍵詞跟著變白字壓在藍底上；片段結束前 0.55 秒螢光筆由左往右收掉
+  var line = root.querySelector('.f38-line'), bar = root.querySelector('.f38-bar');
+  if (line.offsetWidth > 1650) line.style.fontSize = Math.floor(200 * 1650 / line.offsetWidth) + 'px';
+  var IN = 0.5, OUT = 0.45, tOut = Math.max(T.T1 + IN + 1.2, T.END - OUT - 0.1);
+  MK.frame(function (t) {
+    var k = MK.ease.out3(MK.prog(t, T.T1 - 0.05, IN));
+    var o = MK.ease.in2(MK.prog(t, tOut, OUT));
+    bar.style.transform = 'scaleX(' + k.toFixed(4) + ')';
+    bar.style.clipPath = o > 0 ? 'inset(-5% 0 -5% ' + (o * 100).toFixed(2) + '%)' : '';
+    bar.style.visibility = k > 0.001 && o < 0.999 ? 'visible' : 'hidden';
+  });
+});
+</script>
+</div>

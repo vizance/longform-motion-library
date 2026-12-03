@@ -1,0 +1,70 @@
+<!--
+{
+ "id": "t-04d-table",
+ "name": "全畫面表格",
+ "group": "template",
+ "family": "版面",
+ "layout": "board",
+ "when": "好幾樣東西比好幾個面向（2–5 列、2–4 欄）：欄頭先出來，講到哪一樣就出現哪一列，最後把重點那一列用藍底標出來（解說板，右下有朱騏小窗）",
+ "avoid": "只有兩樣東西在比改用 t-04b-compare；格子裡要寫整句話改用 t-04a-list；比的是數字大小改用 x-rank；不需要小窗改用 t-04d-table-wide",
+ "limits": ["2–5 列、2–4 欄", "標題 ≤ 14 字", "3 欄時每格 ≤ 6 字（第一欄英文名 ≤ 9 個字母）", "4 欄時每格 ≤ 4 字", "每列相隔 ≥ 1.5 秒", "強調那一列講完 ≥ 2 秒"],
+ "binds": [
+  {"key": "T1", "say": "Drafts 拿來隨手記，想到就寫", "t": 1.4},
+  {"key": "T2", "say": "Obsidian 放卡片盒，每天整理", "t": 3.4},
+  {"key": "T3", "say": "Notion 管專案，一週打開幾次", "t": 5.4},
+  {"key": "HL", "say": "其中我每天一定會打開的，是 Obsidian", "t": 7.6}
+ ],
+ "duration": 11.4,
+ "slots": {
+  "標題": "三個筆記工具怎麼分工",
+  "欄頭1": "工具", "欄頭2": "拿來做什麼", "欄頭3": "多久用一次",
+  "列1欄1": "Drafts", "列1欄2": "隨手記想法", "列1欄3": "想到就寫",
+  "列2欄1": "Obsidian", "列2欄2": "卡片盒筆記", "列2欄3": "每天整理",
+  "列3欄1": "Notion", "列3欄2": "專案管理", "列3欄3": "每週幾次"
+ },
+ "slot_limits": {
+  "標題": 14, "欄頭1": 6, "欄頭2": 6, "欄頭3": 6,
+  "列1欄1": 9, "列1欄2": 6, "列1欄3": 6, "列2欄1": 9, "列2欄2": 6, "列2欄3": 6, "列3欄1": 9, "列3欄2": 6, "列3欄3": 6
+ },
+ "needs": "要強調哪一列，請 AI 把藍底標記移到那一列（預設第 2 列）；增減列或欄也請 AI 改，表格會自動置中",
+ "source": "scenes/04d-fs-table",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="t-04d-table">
+<style>
+.mk-item[data-item="t-04d-table"] .tb-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="t-04d-table"] .tb-bar{position:absolute;left:0;right:0;top:0;height:124px;background:var(--grad);color:#fff;display:flex;align-items:center;padding:0 52px;font-size:56px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="t-04d-table"] .tb-tbl{position:absolute;left:52px;right:52px;top:124px;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.mk-item[data-item="t-04d-table"] .tb-r{position:relative;display:grid;grid-template-columns:repeat(var(--cols,3),1fr);align-items:center;height:104px;padding:0 28px;border-bottom:2px solid var(--rule);white-space:nowrap}
+.mk-item[data-item="t-04d-table"] .tb-r>span{position:relative;z-index:1}
+.mk-item[data-item="t-04d-table"] .tb-h{height:72px;border-bottom:2px solid rgba(244,245,247,.55);font-size:30px;font-weight:700;color:var(--ink2)}
+.mk-item[data-item="t-04d-table"] .tb-d{font-size:40px;font-weight:700;color:var(--ink2)}
+.mk-item[data-item="t-04d-table"] .tb-d>span:first-child{font-weight:900;color:var(--ink)}
+.mk-item[data-item="t-04d-table"] .tb-fill{position:absolute;left:0;top:-2px;right:0;bottom:-2px;background:var(--grad);z-index:0}
+.mk-item[data-item="t-04d-table"] .tb-hl.tb-on>span{color:#fff}
+</style>
+  <div class="card tb-card" data-off="0" data-anim="up" data-d="0.5">
+    <div class="tb-bar"><span class="tb-title" data-slot="標題">三個筆記工具怎麼分工</span></div>
+    <div class="tb-tbl">
+      <div class="tb-r tb-h" data-off="0.5" data-anim="up" data-d="0.45"><span data-slot="欄頭1">工具</span><span data-slot="欄頭2">拿來做什麼</span><span data-slot="欄頭3">多久用一次</span></div>
+      <div class="tb-r tb-d" data-bind="T1" data-off="0" data-anim="up" data-d="0.45"><span data-slot="列1欄1">Drafts</span><span data-slot="列1欄2">隨手記想法</span><span data-slot="列1欄3">想到就寫</span></div>
+      <div class="tb-r tb-d tb-hl" data-bind="T2" data-off="0" data-anim="up" data-d="0.45"><span data-slot="列2欄1">Obsidian</span><span data-slot="列2欄2">卡片盒筆記</span><span data-slot="列2欄3">每天整理</span></div>
+      <div class="tb-r tb-d" data-bind="T3" data-off="0" data-anim="up" data-d="0.45"><span data-slot="列3欄1">Notion</span><span data-slot="列3欄2">專案管理</span><span data-slot="列3欄3">每週幾次</span></div>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var tbl = root.querySelector('.tb-tbl'), head = root.querySelector('.tb-h');
+  tbl.style.setProperty('--cols', head.children.length);   // 欄數照欄頭算
+  MK.chars('.tb-title', T.T0 + 0.35, { mode: 'rise', stagger: 0.03 });
+  // 強調那一列：藍底由左畫過去、字變白，其他列退焦
+  var hl = root.querySelector('.tb-hl');
+  if (!hl) return;
+  var f = document.createElement('i'); f.className = 'tb-fill'; hl.insertBefore(f, hl.firstChild);
+  MK.grow(f, T.HL, { dur: 0.5 });
+  MK.frame(function (t) { hl.classList.toggle('tb-on', t >= T.HL + 0.15); });
+  [].slice.call(root.querySelectorAll('.tb-d')).forEach(function (r) { if (r !== hl) MK.dim(r, T.HL, { to: 0.5 }); });
+});
+</script>
+</div>

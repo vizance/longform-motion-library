@@ -1,0 +1,108 @@
+<!--
+{
+ "id": "x-callout-phone",
+ "name": "手機與功能膠囊",
+ "group": "scene",
+ "family": "清單",
+ "layout": "board",
+ "when": "介紹一個 App 或產品的 2–4 個功能，手機在中間，講到一個功能彈出一顆膠囊（例：這個筆記 App 好在哪）",
+ "avoid": "主體不是手機或 App 改用 x-callout；講的是一個東西由哪些部位組成改用 x-callout-parts；超過 4 個功能改用 t-04a-list",
+ "limits": ["2–4 個功能", "標題 ≤ 10 字", "功能 ≤ 5 字", "第 1 個離開頭 ≥ 2.0 秒", "每個相隔 ≥ 2.5 秒", "總結那句後 ≥ 2.6 秒"],
+ "binds": [
+  {"key": "T1", "say": "這個筆記 App 沒有網路也能寫", "t": 2.0},
+  {"key": "T2", "say": "卡片之間可以雙向連結", "t": 4.5},
+  {"key": "T3", "say": "手機跟電腦會自動同步", "t": 7.0},
+  {"key": "T4", "say": "而且基本功能都免費", "t": 9.5},
+  {"key": "ALL", "say": "所以我的筆記全部放在這裡", "t": 12.0}
+ ],
+ "duration": 14.6,
+ "slots": {"標題": "筆記 App 好在哪", "功能1": "離線也能寫", "功能2": "雙向連結", "功能3": "跨裝置同步", "功能4": "免費使用"},
+ "slot_limits": {"標題": 10, "功能1": 5, "功能2": 5, "功能3": 5, "功能4": 5},
+ "needs": "只要 2 或 3 個功能時，請 AI 刪掉多的膠囊；膠囊的小圖示可以請 AI 換",
+ "source": "custom/x-callout-phone",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "總結那句、手機畫面打勾時一聲 success"
+}
+-->
+<div class="mk-item" data-item="x-callout-phone">
+<style>
+.mk-item[data-item="x-callout-phone"] .xh-lab{left:80px;top:108px}
+.mk-item[data-item="x-callout-phone"] .xh-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="x-callout-phone"] .xh-orb{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 2px var(--rule)}
+.mk-item[data-item="x-callout-phone"] .xh-o1{left:390px;top:110px;width:480px;height:480px}
+.mk-item[data-item="x-callout-phone"] .xh-o2{left:320px;top:40px;width:620px;height:620px}
+.mk-item[data-item="x-callout-phone"] .xh-o3{left:280px;top:0px;width:700px;height:700px;box-shadow:inset 0 0 0 2px var(--n)}
+.mk-item[data-item="x-callout-phone"] .xh-phone{position:absolute;left:480px;top:50px;width:300px;height:600px}
+.mk-item[data-item="x-callout-phone"] .xh-ph-in{position:absolute;left:0;top:0;width:240px;height:480px;transform:scale(1.25);transform-origin:0 0}
+.mk-item[data-item="x-callout-phone"] .xh-body{position:absolute;inset:0;background:#0B0D12;border-radius:40px;box-shadow:inset 0 0 0 8px #3A3F4B,0 18px 40px rgba(0,0,0,.4);overflow:hidden}
+.mk-item[data-item="x-callout-phone"] .xh-notch{position:absolute;left:85px;top:18px;width:70px;height:20px;border-radius:10px;background:#3A3F4B}
+.mk-item[data-item="x-callout-phone"] .xh-sk{position:absolute;left:34px;height:14px;background:var(--n)}
+.mk-item[data-item="x-callout-phone"] .xh-ok{position:absolute;left:40px;top:160px;width:160px;height:160px;color:var(--g);opacity:0}
+.mk-item[data-item="x-callout-phone"] .xh-ok svg{width:160px;height:160px;fill:none;stroke:currentColor;stroke-width:1.6}
+.mk-item[data-item="x-callout-phone"] .xh-ring{position:absolute;inset:0;border-radius:40px;box-shadow:inset 0 0 0 4px var(--g);opacity:0}
+.mk-item[data-item="x-callout-phone"] .xh-pw{position:absolute;width:400px;height:100px;display:flex}
+.mk-item[data-item="x-callout-phone"] .xh-pl{justify-content:flex-end}
+.mk-item[data-item="x-callout-phone"] .xh-cap{position:relative;height:100px;padding:0 30px;border-radius:50px;font-size:46px;gap:14px;background:var(--row);color:var(--ink);box-shadow:inset 0 0 0 2px var(--rule)}
+.mk-item[data-item="x-callout-phone"] .xh-cap svg.i{font-size:50px;color:var(--m)}
+.mk-item[data-item="x-callout-phone"] .xh-cap.xh-on{background:var(--mark);color:#fff;box-shadow:none}
+.mk-item[data-item="x-callout-phone"] .xh-cap.xh-on svg.i{color:#fff}
+.mk-item[data-item="x-callout-phone"] .xh-a1{left:30px;top:164px}
+.mk-item[data-item="x-callout-phone"] .xh-a2{left:830px;top:164px}
+.mk-item[data-item="x-callout-phone"] .xh-a3{left:30px;top:436px}
+.mk-item[data-item="x-callout-phone"] .xh-a4{left:830px;top:436px}
+</style>
+  <div class="label xh-lab" data-off="0.2" data-anim="up"><span class="k">FEATURES</span><span class="xh-title" data-slot="標題">筆記 App 好在哪</span></div>
+  <div class="card xh-card" data-off="0" data-anim="up" data-d="0.5" data-overlap="ok">
+    <i class="xh-orb xh-o3" data-off="1.44" data-anim="fade" data-d="0.4"></i>
+    <i class="xh-orb xh-o2" data-off="1.32" data-anim="fade" data-d="0.4"></i>
+    <i class="xh-orb xh-o1" data-off="1.2" data-anim="fade" data-d="0.4"></i>
+    <div class="xh-phone" data-off="1.0" data-anim="pop" data-d="0.4"><div class="xh-ph-in">
+      <div class="xh-body"><i class="xh-notch"></i>
+        <i class="xh-sk xh-s" style="top:80px;width:120px;background:var(--sk)"></i>
+        <i class="xh-sk xh-s" style="top:120px;width:172px"></i>
+        <i class="xh-sk xh-s" style="top:150px;width:150px"></i>
+        <i class="xh-sk xh-s" style="top:180px;width:164px"></i>
+        <i class="xh-sk xh-s" style="top:240px;width:100px;background:var(--sk)"></i>
+        <i class="xh-sk xh-s" style="top:280px;width:172px"></i>
+        <i class="xh-sk xh-s" style="top:310px;width:130px"></i>
+        <i class="xh-sk xh-s" style="top:370px;width:150px"></i>
+        <i class="xh-sk xh-s" style="top:400px;width:110px"></i>
+        <div class="xh-ok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-7"/></svg></div>
+      </div>
+      <i class="xh-ring"></i>
+    </div></div>
+    <div class="xh-pw xh-pl xh-a1" data-bind="T1" data-off="0" data-anim="right" data-d="0.4"><div class="mk-cap xh-cap"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="xh-tx" data-slot="功能1">離線也能寫</span></div></div>
+    <div class="xh-pw xh-a2" data-bind="T2" data-off="0" data-anim="left" data-d="0.4"><div class="mk-cap xh-cap"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L11.8 5.8"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.4-1.4"/></svg><span class="xh-tx" data-slot="功能2">雙向連結</span></div></div>
+    <div class="xh-pw xh-pl xh-a3" data-bind="T3" data-off="0" data-anim="right" data-d="0.4"><div class="mk-cap xh-cap"><svg class="i" viewBox="0 0 24 24"><path d="M20 8a8 8 0 0 0-14.5-2.5M4 16a8 8 0 0 0 14.5 2.5"/><path d="M5 2.5v3.5h3.5M19 21.5V18h-3.5"/></svg><span class="xh-tx" data-slot="功能3">跨裝置同步</span></div></div>
+    <div class="xh-pw xh-a4" data-bind="T4" data-off="0" data-anim="left" data-d="0.4"><div class="mk-cap xh-cap"><svg class="i" viewBox="0 0 24 24"><path d="M20.5 12.5 12 21 3 12V3h9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="xh-tx" data-slot="功能4">免費使用</span></div></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var caps = [].slice.call(root.querySelectorAll('.xh-pw'));
+  var keys = ['T1', 'T2', 'T3', 'T4'].slice(0, caps.length);
+  var ALL = T.ALL !== undefined ? T.ALL : T[keys[keys.length - 1]] + 2.0;
+  var ring = root.querySelector('.xh-ring'), ok = root.querySelector('.xh-ok'), sks = root.querySelectorAll('.xh-s');
+  MK.chars('.xh-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  caps.forEach(function (c, i) {
+    var a = T[keys[i]], nx = i + 1 < keys.length ? T[keys[i + 1]] + 0.6 : ALL;
+    // 講到那個功能：手機送出漣漪、膠囊從手機那一側滑出（36px）、功能名逐字上浮、圖示描線；0.6 秒後聚焦
+    MK.chars(c.querySelector('.xh-tx'), a + 0.12, { mode: 'rise', stagger: 0.035 });
+    MK.draw(c.querySelector('svg'), a + 0.15, { dur: 0.6 });
+    var cap = c.querySelector('.xh-cap');
+    MK.frame(function (t) { cap.classList.toggle('xh-on', t >= a + 0.6 && t < nx); });
+  });
+  MK.frame(function (t) {
+    // 漣漪：每講到一個功能、和總結時各一次
+    var p = 1, on = false;
+    keys.concat(['_ALL']).forEach(function (k) { var a = k === '_ALL' ? ALL + 0.15 : T[k]; if (t >= a) { p = MK.prog(t, a, 0.7); on = true; } });
+    ring.style.opacity = (!on || p >= 1) ? '0' : (0.9 * (1 - p)).toFixed(3);
+    ring.style.transform = 'scale(' + (1 + 0.18 * MK.ease.out3(p)).toFixed(4) + ')';
+    // 總結：手機畫面換成打勾
+    var k = MK.prog(t, ALL + 0.1, 0.35);
+    ok.style.opacity = k.toFixed(3);
+    for (var i = 0; i < sks.length; i++) sks[i].style.opacity = (1 - k).toFixed(3);
+  });
+  MK.draw(ok.querySelector('svg'), ALL + 0.1, { dur: 0.5, stagger: 0.12 });
+});
+</script>
+</div>

@@ -1,0 +1,73 @@
+<!--
+{
+ "id": "t-09-qa-full",
+ "name": "問答字卡（全幕）",
+ "group": "template",
+ "family": "全幕",
+ "layout": "full",
+ "when": "整個畫面放一張大卡寫問題，停一拍、講到答案時卡片翻面變成藍色的答案；這段沒有朱騏的畫面（只有聲音）時特別適合",
+ "avoid": "朱騏正在對鏡頭講、想保留他的臉改用 t-09-qa；問題和答案同一句講完改用 t-07-key-point；要一次列出好幾個問答改用 t-04d-table",
+ "limits": ["問題 ≤ 18 字（最多兩行）", "答案 ≤ 16 字（一行，字越少字越大）", "問題到答案至少隔 1.5 秒", "答案翻出來後至少停 2.5 秒", "建議 7 秒，最短 5 秒"],
+ "binds": [
+  {"key": "Q", "say": "很多人問我，筆記一定要每天寫嗎？", "t": 0.3},
+  {"key": "A", "say": "其實不用，有想法的時候再寫一張就好", "t": 2.6}
+ ],
+ "duration": 7.0,
+ "slots": {
+  "問題小標": "先想一想",
+  "問題": "筆記一定要每天寫嗎？",
+  "答案小標": "我的回答",
+  "答案": "不用，有想法時再寫一張"
+ },
+ "slot_limits": {"問題小標": 6, "問題": 18, "答案小標": 6, "答案": 16},
+ "source": "scenes/09-qa（全幕版）",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "卡片翻成答案時一聲 ding（小聲一點）"
+}
+-->
+<div class="mk-item" data-item="t-09-qa-full">
+<style>
+.mk-item[data-item="t-09-qa-full"] .qa-card{left:280px;top:200px;width:1360px;height:560px}
+.mk-item[data-item="t-09-qa-full"] .qa-card .mk-face{display:block;padding:0;text-align:left;border-radius:2px}
+.mk-item[data-item="t-09-qa-full"] .qa-front{background:var(--card);box-shadow:0 18px 44px rgba(0,0,0,.4),inset 0 0 0 2px var(--rule)}
+.mk-item[data-item="t-09-qa-full"] .qa-card .mk-back{background:var(--grad);color:#fff;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.mk-item[data-item="t-09-qa-full"] .qa-bd{position:absolute;left:72px;top:56px;width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;font-size:68px;padding-top:8px}
+.mk-item[data-item="t-09-qa-full"] .qa-front .qa-bd{color:var(--m);box-shadow:inset 0 0 0 4px var(--g)}
+.mk-item[data-item="t-09-qa-full"] .mk-back .qa-bd{background:#fff;color:#1B64D9}
+.mk-item[data-item="t-09-qa-full"] .qa-lb{position:absolute;left:208px;top:80px;font-size:40px;line-height:56px;font-weight:700;white-space:nowrap}
+.mk-item[data-item="t-09-qa-full"] .qa-front .qa-lb{color:var(--ink2)}
+.mk-item[data-item="t-09-qa-full"] .mk-back .qa-lb{color:#fff}
+.mk-item[data-item="t-09-qa-full"] .qa-q{position:absolute;left:72px;top:200px;width:1216px;height:290px;display:flex;flex-wrap:wrap;align-content:center;font-size:72px;line-height:100px;font-weight:900;color:var(--ink)}
+.mk-item[data-item="t-09-qa-full"] .qa-q .qa-seg{display:inline-block;max-width:100%}
+.mk-item[data-item="t-09-qa-full"] .qa-a{position:absolute;left:72px;right:72px;top:220px;height:240px;display:flex;align-items:center;font-weight:900;line-height:1.2;color:#fff;white-space:nowrap}
+</style>
+  <div class="mk-flip qa-card" data-off="0" data-anim="up" data-d="0.5" data-overlap="ok">
+    <div class="mk-flip-in">
+      <div class="mk-face qa-front">
+        <div class="qa-bd" data-off="0.15" data-anim="pop" data-d="0.3">Q</div>
+        <div class="qa-lb" data-off="0.25" data-anim="fade" data-d="0.3"><span data-slot="問題小標">先想一想</span></div>
+        <div class="qa-q" data-slot="問題">筆記一定要每天寫嗎？</div>
+      </div>
+      <div class="mk-face mk-back">
+        <div class="qa-bd">A</div>
+        <div class="qa-lb"><span data-slot="答案小標">我的回答</span></div>
+        <div class="qa-a" data-slot="答案">不用，有想法時再寫一張</div>
+      </div>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 問題只在標點後面斷行；答案字級照字數算 min(96, 1216 ÷ 字數)，一行放完
+  var q = root.querySelector('.qa-q'), parts = q.textContent.match(/[^，、；：。！？]+[，、；：。！？]?/g) || [q.textContent];
+  q.textContent = '';
+  parts.forEach(function (x) { var s = document.createElement('span'); s.className = 'qa-seg'; s.textContent = x; q.appendChild(s); });
+  var a = root.querySelector('.qa-a');
+  a.style.fontSize = Math.round(Math.min(96, 1216 / Math.max(1, a.textContent.length))) + 'px';
+  // 大卡浮上來 → 0.15 Q 徽章彈入、小標淡入 → 講到問題時問句逐字上浮
+  MK.chars('.qa-q', T.Q, { mode: 'rise', stagger: 0.035 });
+  // 停一拍，講到答案：整張卡翻面成藍色的答案（0.6 秒），翻過來後答案逐字彈出
+  MK.flip('.qa-card .mk-flip-in', T.A, { dur: 0.6, persp: 2800 });
+  MK.chars('.qa-a', T.A + 0.4, { mode: 'pop', stagger: 0.035 });
+});
+</script>
+</div>

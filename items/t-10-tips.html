@@ -1,0 +1,62 @@
+<!--
+{
+ "id": "t-10-tips",
+ "name": "小技巧字卡",
+ "group": "template",
+ "family": "下方字卡",
+ "layout": "th",
+ "when": "朱騏對鏡頭給一個小技巧或補充建議：一句標題加一兩行說明，左邊的方框描出來打勾（字卡在人頭畫面左下）",
+ "avoid": "一句必須記住的重點改用 t-07-key-point；說明超過兩行、或有好幾個技巧要一起看改用 t-04a-list；有先後順序的做法改用 t-08-steps",
+ "limits": ["標題 ≤ 12 字", "說明 1–2 行，每行 ≤ 14 字", "標籤 ≤ 4 字", "建議 6 秒，最短 4 秒"],
+ "binds": [
+  {"key": "T1", "say": "給你一個小技巧：每張卡片，先寫一句結論", "t": 0.25}
+ ],
+ "duration": 6.0,
+ "slots": {
+  "標籤": "小技巧",
+  "標題": "卡片先寫一句結論",
+  "說明1": "看不懂的筆記，等於沒寫",
+  "說明2": "先寫結論，未來的你才讀得懂"
+ },
+ "slot_limits": {"標籤": 4, "標題": 12, "說明1": 14, "說明2": 14},
+ "needs": "只要一行說明時，請 AI 刪掉第二行",
+ "source": "scenes/10-tips",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "卡片出現時一聲 ding"
+}
+-->
+<div class="mk-item" data-item="t-10-tips">
+<style>
+.mk-item[data-item="t-10-tips"] .p10-wrap{position:absolute;left:80px;bottom:180px;width:580px;display:flex;flex-direction:column;align-items:flex-start}
+.mk-item[data-item="t-10-tips"] .p10-tag{position:relative;height:52px;padding:0 22px;background:var(--mark);color:#fff;font-size:28px;font-weight:900;letter-spacing:2px;display:flex;align-items:center;white-space:nowrap}
+.mk-item[data-item="t-10-tips"] .p10-card{position:relative;width:580px;padding:28px 32px 30px;background:rgba(22,25,31,.95);box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08)}
+.mk-item[data-item="t-10-tips"] .p10-head{display:flex;align-items:flex-start;gap:20px}
+.mk-item[data-item="t-10-tips"] .p10-ck{width:56px;height:56px;flex:none;color:var(--g);font-size:56px;display:flex}
+.mk-item[data-item="t-10-tips"] .p10-ck svg{stroke-width:2.2}
+.mk-item[data-item="t-10-tips"] .p10-ti{padding-top:2px;font-size:42px;font-weight:900;line-height:1.3;color:var(--ink)}
+.mk-item[data-item="t-10-tips"] .p10-ds{position:relative;margin-top:16px;padding-left:76px;font-size:30px;font-weight:500;line-height:1.5;color:var(--ink2);white-space:nowrap}
+.mk-item[data-item="t-10-tips"] .p10-ds+.p10-ds{margin-top:2px}
+</style>
+  <div class="p10-wrap">
+    <div class="p10-tag" data-off="0.12" data-anim="up" data-d="0.35"><span data-slot="標籤">小技巧</span></div>
+    <div class="p10-card" data-off="0" data-anim="left" data-d="0.55">
+      <div class="p10-head">
+        <div class="p10-ck"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="m7.5 12.2 3.2 3.2 6-6.4"/></svg></div>
+        <div class="p10-ti" data-slot="標題">卡片先寫一句結論</div>
+      </div>
+      <div class="p10-ds" data-bind="T1" data-off="0.5" data-anim="up" data-d="0.45"><span data-slot="說明1">看不懂的筆記，等於沒寫</span></div>
+      <div class="p10-ds" data-bind="T1" data-off="0.65" data-anim="up" data-d="0.45"><span data-slot="說明2">先寫結論，未來的你才讀得懂</span></div>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 外殼：卡片由左往右擦開 → 0.12 標籤浮上 → 0.3 方框描出來、再打勾
+  MK.wipe('.p10-card', T.T0, { dir: 'right', dur: 0.55 });
+  MK.draw('.p10-ck svg', T.T0 + 0.3, { dur: 0.5, stagger: 0.4 });
+  // 講到技巧：標題逐字上浮 → 說明一行一行浮上來
+  MK.chars('.p10-ti', T.T1, { mode: 'rise', stagger: 0.03 });
+  // 段尾：整張卡向左擦掉
+  MK.wipe('.p10-wrap', T.T0 - 1, { dir: 'right', dur: 0.01, out: T.END - 0.65, outDur: 0.3 });
+});
+</script>
+</div>

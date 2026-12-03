@@ -1,0 +1,81 @@
+<!--
+{
+ "id": "t-07-key-point",
+ "name": "重點字卡",
+ "group": "template",
+ "family": "下方字卡",
+ "layout": "th",
+ "when": "朱騏對鏡頭講一句觀眾一定要記住的重點：先出現前句，講到重點時下方抽出一條色板寫重點（字卡在人頭畫面左下）",
+ "avoid": "一次兩個以上重點請拆成兩段；只是帶出一個名詞改用 t-06-concept；先問再答改用 t-09-qa；補充小建議改用 t-10-tips",
+ "limits": ["前句 ≤ 7 字", "重點 ≤ 12 字（9 字以內一行最好看）", "標籤 ≤ 4 字", "重點出現後至少停 4 秒", "建議 6 秒，最短 4.5 秒"],
+ "binds": [
+  {"key": "KEY", "say": "我的做法只有一個：先寫完，再寫好", "t": 1.2}
+ ],
+ "duration": 6.0,
+ "slots": {
+  "標籤": "重點",
+  "語氣": "重點",
+  "前句": "寫作卡關時",
+  "重點": "先寫完，再寫好"
+ },
+ "slot_limits": {"標籤": 4, "語氣": 2, "前句": 7, "重點": 12},
+ "needs": "有三種語氣，換「語氣」這格就好：重點（預設，藍色星號）；警告（桃紅色，給千萬不要、踩雷，標籤建議改成「注意」）；解法（藍色，圓圈打勾，給問題的解法）",
+ "source": "scenes/07-key-point",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "重點抽出那一刻：重點配 impact、警告配 alert、解法配 success"
+}
+-->
+<div class="mk-item" data-item="t-07-key-point">
+<style>
+.mk-item[data-item="t-07-key-point"] .k7-tone{display:none}
+.mk-item[data-item="t-07-key-point"] .k7-wrap{position:absolute;left:80px;bottom:180px;width:580px;display:flex;flex-direction:column;align-items:flex-start}
+.mk-item[data-item="t-07-key-point"] .k7-tag{position:relative;height:52px;padding:0 22px;background:var(--mark);color:#fff;font-size:28px;font-weight:900;letter-spacing:2px;display:flex;align-items:center;white-space:nowrap}
+.mk-item[data-item="t-07-key-point"] .k7-card{position:relative;width:580px;padding:26px 32px;display:flex;align-items:center;gap:24px;background:rgba(22,25,31,.95);box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08)}
+.mk-item[data-item="t-07-key-point"] .k7-bd{position:relative;width:80px;height:80px;flex:none;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:44px}
+.mk-item[data-item="t-07-key-point"] .k7-lead{font-size:44px;font-weight:700;line-height:1.25;color:var(--ink);white-space:nowrap}
+.mk-item[data-item="t-07-key-point"] .k7-slab{position:relative;width:580px;padding:22px 32px 24px;background:var(--grad);color:#fff;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.mk-item[data-item="t-07-key-point"] .k7-key{position:relative;font-size:54px;font-weight:900;line-height:1.25;letter-spacing:1px}
+.mk-item[data-item="t-07-key-point"] .k7-key .k7-seg{display:inline-block;max-width:100%}
+.mk-item[data-item="t-07-key-point"] .k7-sheen{position:absolute;left:0;top:0;bottom:0;width:140px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.26),rgba(255,255,255,0));transform:translateX(-200px) skewX(-18deg)}
+.mk-item[data-item="t-07-key-point"] .k7-g-warn,.mk-item[data-item="t-07-key-point"] .k7-g-good{display:none}
+.mk-item[data-item="t-07-key-point"] .k7-wrap[data-tone="warn"] .k7-g-key,.mk-item[data-item="t-07-key-point"] .k7-wrap[data-tone="good"] .k7-g-key{display:none}
+.mk-item[data-item="t-07-key-point"] .k7-wrap[data-tone="warn"] .k7-g-warn{display:inline}
+.mk-item[data-item="t-07-key-point"] .k7-wrap[data-tone="good"] .k7-g-good{display:inline}
+.mk-item[data-item="t-07-key-point"] .k7-wrap[data-tone="warn"] .k7-tag,.mk-item[data-item="t-07-key-point"] .k7-wrap[data-tone="warn"] .k7-bd,.mk-item[data-item="t-07-key-point"] .k7-wrap[data-tone="warn"] .k7-slab{background:var(--r)}
+</style>
+  <span class="k7-tone" data-slot="語氣">重點</span>
+  <div class="k7-wrap">
+    <div class="k7-tag" data-off="0.12" data-anim="up" data-d="0.35"><span data-slot="標籤">重點</span></div>
+    <div class="k7-card" data-off="0" data-anim="left" data-d="0.55">
+      <div class="k7-bd" data-off="0.18" data-anim="pop" data-d="0.3"><svg class="i k7-ic" viewBox="0 0 24 24"><g class="k7-g-key"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></g><g class="k7-g-warn"><path d="M12 3 2.5 20.5h19z"/><path d="M12 9.5v5M12 16.5v2"/></g><g class="k7-g-good"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.3 3 3 6-6.3"/></g></svg></div>
+      <span class="k7-lead" data-slot="前句">寫作卡關時</span>
+    </div>
+    <div class="k7-slab"><i class="k7-sheen"></i><div class="k7-key" data-slot="重點">先寫完，再寫好</div></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 語氣：重點（預設）／警告／解法，換「語氣」這格文字就會換顏色與圖示
+  var tone = (root.querySelector('.k7-tone').textContent || '').trim();
+  root.querySelector('.k7-wrap').setAttribute('data-tone', /警|warn|注意|危/.test(tone) ? 'warn' : /解|good|對|成/.test(tone) ? 'good' : 'key');
+  // 重點在標點後面斷行
+  var key = root.querySelector('.k7-key'), parts = key.textContent.match(/[^，、；：。！？]+[，、；：。！？]?/g) || [key.textContent];
+  key.textContent = '';
+  parts.forEach(function (x) { var s = document.createElement('span'); s.className = 'k7-seg'; s.textContent = x; key.appendChild(s); });
+  // 外殼：卡片由左往右擦開 → 0.12 標籤浮上 → 0.18 圖示方塊彈入、0.3 描出圖示 → 0.22 前句逐字上浮
+  MK.wipe('.k7-card', T.T0, { dir: 'right', dur: 0.55 });
+  MK.draw('.k7-ic', T.T0 + 0.3, { dur: 0.7, stagger: 0.15 });
+  MK.chars('.k7-lead', T.T0 + 0.22, { mode: 'rise', stagger: 0.035 });
+  // 講到重點：前句退焦 → 色板從卡片下緣抽出 → 重點逐字彈出 → 光澤掃過一次
+  MK.dim('.k7-lead', T.KEY, { to: 0.62 });
+  MK.wipe('.k7-slab', T.KEY, { dir: 'down', dur: 0.5 });
+  MK.chars('.k7-key', T.KEY + 0.12, { mode: 'pop', stagger: 0.035 });
+  var sheen = root.querySelector('.k7-sheen');
+  MK.frame(function (t) {
+    var k = MK.ease.inOut2(MK.prog(t, T.KEY + 0.6, 0.6));
+    sheen.style.transform = 'translateX(' + MK.lerp(-200, 760, k).toFixed(1) + 'px) skewX(-18deg)';
+  });
+  // 段尾：整張卡向左擦掉
+  MK.wipe('.k7-wrap', T.T0 - 1, { dir: 'right', dur: 0.01, out: T.END - 0.65, outDur: 0.3 });
+});
+</script>
+</div>

@@ -1,0 +1,71 @@
+<!--
+{
+ "id": "fx-30",
+ "name": "標題切換",
+ "group": "fx",
+ "family": "SWITCH",
+ "layout": "full",
+ "when": "像新聞快訊那樣換標題：左邊固定一個藍色小標籤，右邊的標題講到時被新標題從下面推上來換掉（例：讀完就忘？→ 寫成一張卡片）",
+ "avoid": "兩句一樣長、想要逐字翻面的感覺改用 fx-26；只有一句標題不用換改用 fx-38；要做成整則新聞畫面改用 x-news；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["標籤 ≤ 4 字", "標題 ≤ 8 字", "建議 3–5 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "書讀完就忘？那就寫成一張卡片", "t": 1.4}
+ ],
+ "duration": 4.0,
+ "slots": {"標籤": "今日重點", "標題1": "讀完就忘？", "標題2": "寫成一張卡片"},
+ "slot_limits": {"標籤": 4, "標題1": 8, "標題2": 8},
+ "source": "fx/effects/fx-30-headline-swap",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "標題推上來時一聲 swish"
+}
+-->
+<div class="mk-item" data-item="fx-30">
+<style>
+.mk-item[data-item="fx-30"] .f30-row{position:absolute;left:960px;top:540px;display:flex;align-items:center;white-space:nowrap;transform:translate(-50%,-50%)}
+.mk-item[data-item="fx-30"] .f30-tag{flex:none;background:var(--mark);color:#fff;font-weight:900;line-height:1;border-radius:6px}
+.mk-item[data-item="fx-30"] .f30-win{position:relative;flex:none;overflow:hidden}
+.mk-item[data-item="fx-30"] .f30-it{position:absolute;left:0;top:0;width:100%;display:flex;align-items:center;font-weight:900;line-height:1;white-space:nowrap;color:var(--ink)}
+.mk-item[data-item="fx-30"] .f30-b{color:var(--g)}
+</style>
+  <div class="f30-row" data-overlap="ok">
+    <span class="f30-tag" data-slot="標籤">今日重點</span>
+    <div class="f30-win">
+      <span class="f30-it f30-a" data-slot="標題1">讀完就忘？</span>
+      <span class="f30-it f30-b" data-slot="標題2">寫成一張卡片</span>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 左邊標籤固定不動；右邊是一個只露出一行的窗。講到時舊標題往上推出、新標題從下面推進來（0.5 秒，先慢後快再慢）
+  var tag = root.querySelector('.f30-tag'), win = root.querySelector('.f30-win');
+  var iA = root.querySelector('.f30-a'), iB = root.querySelector('.f30-b');
+  var fh = 150;
+  function lay() {
+    var ft = Math.round(fh * 0.5);
+    tag.style.fontSize = ft + 'px';
+    tag.style.padding = Math.round(ft * 0.38) + 'px ' + Math.round(ft * 0.5) + 'px';
+    tag.style.marginRight = Math.round(fh * 0.3) + 'px';
+    iA.style.fontSize = iB.style.fontSize = fh + 'px';
+    iA.style.width = iB.style.width = 'auto';
+    var w = Math.max(iA.offsetWidth, iB.offsetWidth);
+    iA.style.width = iB.style.width = '';
+    var H = Math.round(fh * 1.3);
+    iA.style.height = iB.style.height = H + 'px';
+    win.style.width = Math.ceil(w + 4) + 'px';
+    win.style.height = H + 'px';
+    return H;
+  }
+  var H = lay();
+  var row = root.querySelector('.f30-row');
+  if (row.offsetWidth > 1700) { fh = Math.floor(fh * 1700 / row.offsetWidth); H = lay(); }
+  var PUSH = 0.5, S0 = T.T1 - 0.2;
+  MK.frame(function (t) {
+    var k = MK.ease.inOut3(MK.prog(t, S0, PUSH));
+    iA.style.transform = 'translateY(' + (-k * H).toFixed(2) + 'px)';
+    iB.style.transform = 'translateY(' + ((1 - k) * H).toFixed(2) + 'px)';
+    iA.style.visibility = k < 0.999 ? 'visible' : 'hidden';
+    iB.style.visibility = k > 0.001 ? 'visible' : 'hidden';
+  });
+});
+</script>
+</div>

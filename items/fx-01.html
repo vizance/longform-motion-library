@@ -1,0 +1,67 @@
+<!--
+{
+ "id": "fx-01",
+ "name": "文字爆發",
+ "group": "fx",
+ "family": "IMPACT",
+ "layout": "full",
+ "when": "講到段落高潮、要重重強調一個關鍵詞時：大字彈出來停住，講完後每個字往四面八方飛散（例：輸出倒逼輸入、就是這招）",
+ "avoid": "要「蓋章定案」的結論改用 fx-03；兩個詞要對照時改用 fx-05；整句話超過 6 字改用 t-15-quote-full；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["關鍵詞 ≤ 6 字", "整段約 3 秒（2.5–4 秒都可以）", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "我後來發現一件事：輸出倒逼輸入", "t": 0.3}
+ ],
+ "duration": 3.0,
+ "slots": {"關鍵詞": "輸出倒逼輸入"},
+ "slot_limits": {"關鍵詞": 6},
+ "source": "fx/effects/fx-01-word-burst",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "大字彈到最大那一下一聲 impact"
+}
+-->
+<div class="mk-item" data-item="fx-01">
+<style>
+.mk-item[data-item="fx-01"] .f1-box{position:absolute;left:120px;top:140px;width:1680px;height:800px;display:flex;align-items:center;justify-content:center}
+.mk-item[data-item="fx-01"] .f1-w{font-weight:900;font-size:280px;line-height:1.15;letter-spacing:.02em;white-space:nowrap;color:var(--g);transform-origin:50% 50%}
+.mk-item[data-item="fx-01"] .f1-c{display:inline-block;transform-origin:50% 50%}
+</style>
+  <div class="f1-box"><div class="f1-w" data-slot="關鍵詞">輸出倒逼輸入</div></div>
+<script>
+MK.scene(function (T, root) {
+  // 彈出：0 → 1.15（回彈曲線）→ 1；停住；結尾前每個字沿圓周平均分配的方向飛散、轉一點、縮小淡出
+  var w = root.querySelector('.f1-w');
+  var txt = w.textContent.trim();
+  var fs = 280;
+  if (w.offsetWidth * 1.15 > 1680) fs = Math.floor(280 * 1680 / (w.offsetWidth * 1.15));
+  w.style.fontSize = fs + 'px';
+  w.textContent = '';
+  var cs = Array.prototype.map.call(Array.from(txt), function (c) {
+    var s = document.createElement('span'); s.className = 'f1-c'; s.textContent = c; w.appendChild(s); return s;
+  });
+  var seed = 7; for (var k = 0; k < txt.length; k++) seed = (seed * 31 + txt.charCodeAt(k)) >>> 0;
+  function rnd() { seed = (seed + 0x6D2B79F5) >>> 0; var x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }
+  var n = cs.length;
+  var fly = cs.map(function (c, i) {
+    // 左邊的字往左、右邊的字往右，上下交錯，每個字方向都不同
+    var dx = n > 1 ? (i - (n - 1) / 2) / ((n - 1) / 2) : 0;
+    var dy = (i % 2 ? 1 : -1) * (0.45 + rnd() * 0.6);
+    dx = dx * 1.1 + (rnd() - 0.5) * 0.4;
+    var len = Math.sqrt(dx * dx + dy * dy) || 1, dist = 480 + rnd() * 320;
+    return { x: dx / len * dist, y: dy / len * dist, r: (rnd() - 0.5) * 80 };
+  });
+  var FLY = 0.62, ST = 0.03;
+  var out = Math.max(T.T1 + 1.9, T.END - 0.12 - FLY - ST * (n - 1));
+  MK.frame(function (t) {
+    var p1 = MK.prog(t, T.T1, 0.42), p2 = MK.prog(t, T.T1 + 0.42, 0.22);
+    var s = t < T.T1 ? 0 : (p2 > 0 ? MK.lerp(1.15, 1, MK.ease.out2(p2)) : 1.15 * MK.ease.out3(p1));
+    w.style.transform = 'scale(' + Math.max(0, s).toFixed(4) + ')';
+    w.style.opacity = t < T.T1 ? 0 : 1;
+    for (var i = 0; i < n; i++) {
+      var q = MK.ease.in2(MK.prog(t, out + i * ST, FLY)), f = fly[i];
+      cs[i].style.transform = q > 0 ? 'translate(' + (f.x * q).toFixed(1) + 'px,' + (f.y * q).toFixed(1) + 'px) rotate(' + (f.r * q).toFixed(2) + 'deg) scale(' + (1 - 0.4 * q).toFixed(3) + ')' : '';
+      cs[i].style.opacity = (1 - q).toFixed(3);
+    }
+  });
+});
+</script>
+</div>

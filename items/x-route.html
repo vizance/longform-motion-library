@@ -1,0 +1,93 @@
+<!--
+{
+ "id": "x-route",
+ "name": "路線地圖",
+ "group": "scene",
+ "family": "流程",
+ "layout": "board",
+ "when": "從哪裡到哪裡：2–4 個地點有先後，講到下一個地點，路線描過去、圖釘落下（例：這次巡迴講課從台北出發，經過新竹、台中，最後到高雄）",
+ "avoid": "抽象的步驟、沒有地點改用 x-process 或 t-04c-flow；資料在裝置之間怎麼走改用 x-architecture；只提到一個地點、或超過 4 個地點不適合這支",
+ "limits": ["2–4 站（照走的順序）", "標題 ≤ 12 字", "地名 ≤ 5 字", "備註 ≤ 6 字（選填）", "第 1 站離開頭 ≥ 1.5 秒", "每站相隔 ≥ 2.4 秒", "最後一站後 ≥ 3 秒"],
+ "binds": [
+  {"key": "T1", "say": "這次巡迴講課從台北出發", "t": 1.5},
+  {"key": "T2", "say": "先到新竹上一場企業內訓", "t": 3.9},
+  {"key": "T3", "say": "再到台中帶讀書會", "t": 6.3},
+  {"key": "T4", "say": "最後在高雄辦一場工作坊", "t": 8.7}
+ ],
+ "duration": 11.8,
+ "slots": {"標題": "這次巡迴講課的路線", "地名1": "台北", "備註1": "出發", "地名2": "新竹", "備註2": "企業內訓", "地名3": "台中", "備註3": "讀書會", "地名4": "高雄", "備註4": "工作坊"},
+ "slot_limits": {"標題": 12, "地名1": 5, "備註1": 6, "地名2": 5, "備註2": 6, "地名3": 5, "備註3": 6, "地名4": 5, "備註4": 6},
+ "needs": "地圖是示意圖，不是真的地圖；站的位置固定由右上往左下排。只要 2 或 3 站時，請 AI 刪掉後面的站和那一段路線",
+ "source": "custom/x-route",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "最後一站圖釘落下時一聲 ding"
+}
+-->
+<div class="mk-item" data-item="x-route">
+<style>
+.mk-item[data-item="x-route"] .xr2-lab{left:80px;top:108px}
+.mk-item[data-item="x-route"] .xr2-card{left:80px;top:200px;width:1260px;height:700px;overflow:hidden}
+.mk-item[data-item="x-route"] .xr2-map{position:absolute;left:0;top:0;width:1260px;height:700px}
+.mk-item[data-item="x-route"] .xr2-grid{fill:none;stroke:var(--row);stroke-width:2}
+.mk-item[data-item="x-route"] .xr2-coast{fill:none;stroke:var(--rule);stroke-width:4}
+.mk-item[data-item="x-route"] .xr2-plan{fill:none;stroke:var(--sk);stroke-width:4;stroke-dasharray:12 12}
+.mk-item[data-item="x-route"] .xr2-seg{fill:none;stroke:var(--g);stroke-width:7}
+.mk-item[data-item="x-route"] .xr2-hole{fill:var(--card);stroke:var(--sk);stroke-width:4}
+.mk-item[data-item="x-route"] .xr2-st{position:absolute;width:0;height:0}
+.mk-item[data-item="x-route"] .xr2-pin{position:absolute;left:-36px;top:-70px;width:72px;height:76px;color:var(--g)}
+.mk-item[data-item="x-route"] .xr2-pin svg{width:72px;height:72px;fill:none;stroke:currentColor;stroke-width:1.75}
+.mk-item[data-item="x-route"] .xr2-tag{position:absolute;left:34px;top:4px;display:flex;flex-direction:column;gap:4px}
+.mk-item[data-item="x-route"] .xr2-nm{font-size:52px;font-weight:900;white-space:nowrap;line-height:1.1}
+.mk-item[data-item="x-route"] .xr2-nt{font-size:30px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.mk-item[data-item="x-route"] .xr2-head{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:#C4D9FF;box-shadow:0 0 18px 6px rgba(139,182,252,.75);opacity:0}
+</style>
+  <div class="label xr2-lab" data-off="0.2" data-anim="up"><span class="k">ROUTE</span><span class="xr2-title" data-slot="標題">這次巡迴講課的路線</span></div>
+  <div class="card xr2-card" data-off="0" data-anim="up" data-d="0.5" data-overlap="ok">
+    <svg class="xr2-map" viewBox="0 0 1260 700">
+      <path class="xr2-grid" d="M0 140 H1260 M0 280 H1260 M0 420 H1260 M0 560 H1260 M210 0 V700 M420 0 V700 M630 0 V700 M840 0 V700 M1050 0 V700"/>
+      <path class="xr2-coast" d="M1120 20 C1240 140 1170 300 1060 400 C950 500 810 560 690 640 C630 680 590 700 570 700"/>
+      <path class="xr2-plan" d="M1000 110 C930 180 860 220 770 260 C680 300 620 340 560 420 C500 490 400 530 280 560"/>
+      <path class="xr2-seg" d="M1000 110 C930 180 860 220 770 260"/>
+      <path class="xr2-seg" d="M770 260 C680 300 620 340 560 420"/>
+      <path class="xr2-seg" d="M560 420 C500 490 400 530 280 560"/>
+      <circle class="xr2-hole" cx="1000" cy="110" r="12"/><circle class="xr2-hole" cx="770" cy="260" r="12"/><circle class="xr2-hole" cx="560" cy="420" r="12"/><circle class="xr2-hole" cx="280" cy="560" r="12"/>
+    </svg>
+    <i class="xr2-head" style="left:1000px;top:110px"></i>
+    <div class="xr2-st" style="left:1000px;top:110px"><div class="xr2-pin" data-bind="T1" data-off="0" data-anim="pop" data-d="0.35"><svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5a7 7 0 0 0-14 0C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div class="xr2-tag" data-bind="T1" data-off="0.05" data-anim="left" data-d="0.4"><span class="xr2-nm" data-slot="地名1">台北</span><span class="xr2-nt" data-slot="備註1">出發</span></div></div>
+    <div class="xr2-st" style="left:770px;top:260px"><div class="xr2-pin" data-bind="T2" data-off="0" data-anim="pop" data-d="0.35"><svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5a7 7 0 0 0-14 0C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div class="xr2-tag" data-bind="T2" data-off="0.05" data-anim="left" data-d="0.4"><span class="xr2-nm" data-slot="地名2">新竹</span><span class="xr2-nt" data-slot="備註2">企業內訓</span></div></div>
+    <div class="xr2-st" style="left:560px;top:420px"><div class="xr2-pin" data-bind="T3" data-off="0" data-anim="pop" data-d="0.35"><svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5a7 7 0 0 0-14 0C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div class="xr2-tag" data-bind="T3" data-off="0.05" data-anim="left" data-d="0.4"><span class="xr2-nm" data-slot="地名3">台中</span><span class="xr2-nt" data-slot="備註3">讀書會</span></div></div>
+    <div class="xr2-st" style="left:280px;top:560px"><div class="xr2-pin" data-bind="T4" data-off="0" data-anim="pop" data-d="0.35"><svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.5a7 7 0 0 0-14 0C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div class="xr2-tag" data-bind="T4" data-off="0.05" data-anim="left" data-d="0.4"><span class="xr2-nm" data-slot="地名4">高雄</span><span class="xr2-nt" data-slot="備註4">工作坊</span></div></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var sts = [].slice.call(root.querySelectorAll('.xr2-st'));
+  var segs = root.querySelectorAll('.xr2-seg'), head = root.querySelector('.xr2-head');
+  var keys = ['T1', 'T2', 'T3', 'T4'].slice(0, sts.length);
+  // 每一站在整條預定路線上的位置（比例），發光頭沿整條路線分段走
+  var cum = [0], tot = 0;
+  for (var q = 0; q < segs.length; q++) { tot += segs[q].getTotalLength(); cum.push(tot); }
+  MK.chars('.xr2-title', T.T0 + 0.62, { mode: 'rise', stagger: 0.03 });
+  // 開場：虛線的預定路線和空心站點淡入
+  MK.frame(function (t) { var k = MK.prog(t, T.T0 + 0.5, 0.5).toFixed(3); root.querySelector('.xr2-plan').style.opacity = k; root.querySelectorAll('.xr2-hole').forEach(function (h) { h.style.opacity = k; }); });
+  sts.forEach(function (s, i) {
+    var a = T[keys[i]];
+    // 第 2 站起：路線提早 0.5 秒帶著發光頭描過去，講到地名時剛好到站；圖釘彈出、描線，地名與備註滑入
+    if (i > 0) {
+      MK.draw(segs[i - 1], a - 0.5, { dur: 0.5, ease: 'inOut2' });
+      MK.along(head, '.xr2-plan', a - 0.5, { dur: 0.5, from: cum[i - 1] / tot, to: cum[i] / tot, ease: 'inOut2' });
+    }
+    MK.draw(s.querySelector('.xr2-pin svg'), a + 0.1, { dur: 0.5 });
+    MK.chars(s.querySelector('.xr2-nm'), a + 0.1, { mode: 'rise', stagger: 0.04 });
+    MK.chars(s.querySelector('.xr2-nt'), a + 0.24, { mode: 'rise', stagger: 0.045 });
+    if (i > 0) MK.beat(s.querySelector('.xr2-pin'), a, { scale: 1.12 });
+  });
+  // 多出來的路段（少於 4 站時）不畫
+  for (var j = sts.length - 1; j < segs.length; j++) segs[j].style.display = 'none';
+  MK.frame(function (t) {
+    var o = 0;
+    keys.forEach(function (k, i) { if (i === 0) return; var a = T[k] - 0.5; if (t >= a && t < a + 0.7) o = Math.min(MK.prog(t, a, 0.08), 1 - MK.prog(t, a + 0.45, 0.2)); });
+    head.style.opacity = o.toFixed(3);
+  });
+});
+</script>
+</div>

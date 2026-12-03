@@ -1,0 +1,129 @@
+<!--
+{
+ "id": "x-ui-mock",
+ "name": "示意介面操作",
+ "group": "scene",
+ "family": "介面",
+ "layout": "board",
+ "when": "講一個介面操作，但手邊沒有螢幕錄影：示意的設定畫面出現，鏡頭推近那一頁、游標移過去按下按鈕，跳出完成通知（「在筆記 App 的匯出設定按右上角的匯出，就會跳出完成通知」）",
+ "avoid": "有螢幕錄影就直接用錄影；操作超過 2 步請拆成兩段或用錄影；要講「很多軟體收進一個工具」改用 x-ui-mock-tidy；兩種做法並排比較改用 x-before-after",
+ "limits": ["只演 1 個按鈕", "按鈕 ≤ 4 字", "通知 ≤ 8 字", "側欄 3 項各 ≤ 4 字", "設定 3 列，名稱、值各 ≤ 5 字", "開場到講頁面 ≥ 2.8 秒", "講頁面到講按鈕 ≥ 2.9 秒", "按鈕到結果 ≥ 2.5 秒", "結果後 ≥ 5 秒"],
+ "binds": [
+  {"key": "ZOOM", "say": "打開筆記 App 的匯出設定", "t": 3.0},
+  {"key": "CLICK", "say": "按右上角的匯出檔案", "t": 6.0},
+  {"key": "RESULT", "say": "幾秒鐘就跳出完成通知", "t": 8.6}
+ ],
+ "duration": 13.8,
+ "slots": {
+  "視窗標題": "筆記 App 設定",
+  "側欄1": "外觀", "側欄2": "匯出", "側欄3": "同步",
+  "頁面標題": "匯出設定",
+  "按鈕": "匯出檔案",
+  "名稱1": "檔案格式", "值1": "PDF",
+  "名稱2": "頁面大小", "值2": "A4",
+  "名稱3": "附上圖片", "值3": "是",
+  "通知": "匯出完成，已存檔"
+ },
+ "slot_limits": {"視窗標題": 16, "側欄1": 4, "側欄2": 4, "側欄3": 4, "頁面標題": 6, "按鈕": 4, "名稱1": 5, "值1": 5, "名稱2": 5, "值2": 5, "名稱3": 5, "值3": 5, "通知": 8},
+ "source": "custom/x-ui-mock",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "游標按下時一顆 click；通知跳出時一顆 success"
+}
+-->
+<div class="mk-item" data-item="x-ui-mock">
+<style>
+.mk-item[data-item="x-ui-mock"] .xu-lab{left:80px;top:108px}
+.mk-item[data-item="x-ui-mock"] .xu-wt{margin-left:14px;font-weight:700}
+.mk-item[data-item="x-ui-mock"] .xu-cam{position:absolute;left:150px;top:250px;width:1080px;height:600px;transform-origin:0 0}
+.mk-item[data-item="x-ui-mock"] .xu-win{left:0;top:0;width:1080px;height:600px}
+.mk-item[data-item="x-ui-mock"] .xu-nav{position:absolute;left:0;top:56px;bottom:0;width:250px;background:var(--row);padding-top:30px}
+.mk-item[data-item="x-ui-mock"] .xu-ni{position:relative;height:72px;line-height:72px;padding-left:40px;font-size:32px;font-weight:700;color:var(--ink2)}
+.mk-item[data-item="x-ui-mock"] .xu-ni.xu-on{color:var(--g);box-shadow:inset 6px 0 0 var(--g);background:var(--gt)}
+.mk-item[data-item="x-ui-mock"] .xu-title{position:absolute;left:300px;top:96px;font-size:50px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-ui-mock"] .xu-btn{position:absolute;right:44px;top:92px;height:76px;padding:0 34px;background:var(--mark);color:#fff;font-size:34px;font-weight:900;display:flex;align-items:center;white-space:nowrap}
+.mk-item[data-item="x-ui-mock"] .xu-row{position:absolute;left:300px;right:44px;height:84px;background:var(--row);display:flex;align-items:center;justify-content:space-between;padding:0 32px;font-size:34px;font-weight:700;white-space:nowrap}
+.mk-item[data-item="x-ui-mock"] .xu-row b{color:var(--ink2);font-weight:700}
+.mk-item[data-item="x-ui-mock"] .xu-btn span{display:inline-block}
+.mk-item[data-item="x-ui-mock"] .xu-r1{top:220px}
+.mk-item[data-item="x-ui-mock"] .xu-r2{top:324px}
+.mk-item[data-item="x-ui-mock"] .xu-r3{top:428px}
+.mk-item[data-item="x-ui-mock"] .xu-ring{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;box-shadow:inset 0 0 0 5px var(--g);opacity:0}
+.mk-item[data-item="x-ui-mock"] .xu-cur{position:absolute;left:0;top:0;font-size:60px;color:var(--ink);filter:drop-shadow(0 3px 5px rgba(0,0,0,.6));opacity:0}
+.mk-item[data-item="x-ui-mock"] .xu-toast{left:640px;top:782px;width:560px;height:88px;display:flex;align-items:center;gap:22px;padding:0 34px;font-size:38px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-ui-mock"] .xu-toast .i{font-size:48px;color:var(--g)}
+</style>
+  <div class="label xu-lab" data-off="0.15" data-anim="left"><span class="k">HOW TO</span><span>示意操作</span></div>
+  <div class="xu-cam">
+    <div class="mk-win xu-win">
+      <div class="mk-win-bar"><i></i><i></i><i></i><b class="xu-wt" data-slot="視窗標題">筆記 App 設定</b></div>
+      <div class="xu-nav">
+        <div class="xu-ni xu-c" data-off="1.0" data-anim="pop"><span data-slot="側欄1">外觀</span></div>
+        <div class="xu-ni xu-on xu-c" data-off="1.12" data-anim="pop"><span data-slot="側欄2">匯出</span></div>
+        <div class="xu-ni xu-c" data-off="1.24" data-anim="pop"><span data-slot="側欄3">同步</span></div>
+      </div>
+      <div class="xu-title xu-c xu-ft" data-off="1.36" data-anim="pop"><span data-slot="頁面標題">匯出設定</span></div>
+      <div class="xu-btn xu-c xu-fb" data-off="1.48" data-anim="pop"><span data-slot="按鈕">匯出檔案</span></div>
+      <div class="xu-row xu-r1 xu-c" data-off="1.6" data-anim="pop"><span data-slot="名稱1">檔案格式</span><b data-slot="值1">PDF</b></div>
+      <div class="xu-row xu-r2 xu-c" data-off="1.72" data-anim="pop"><span data-slot="名稱2">頁面大小</span><b data-slot="值2">A4</b></div>
+      <div class="xu-row xu-r3 xu-c" data-off="1.84" data-anim="pop"><span data-slot="名稱3">附上圖片</span><b data-slot="值3">是</b></div>
+    </div>
+    <i class="xu-ring"></i>
+    <svg class="i xu-cur"><use href="#mk-cursor"/></svg>
+  </div>
+  <div class="card fl xu-toast" data-bind="RESULT" data-off="0" data-anim="pop" data-d="0.4" data-overlap="ok"><svg class="i"><use href="#check"/></svg><span class="xu-tt" data-slot="通知">匯出完成，已存檔</span></div>
+<script>
+MK.scene(function (T, root) {
+  var cam = root.querySelector('.xu-cam'), win = root.querySelector('.xu-win');
+  var comps = [].slice.call(root.querySelectorAll('.xu-c'));
+  var ttl = root.querySelector('.xu-ft'), btn = root.querySelector('.xu-fb');
+  var ring = root.querySelector('.xu-ring'), cur = root.querySelector('.xu-cur');
+  function ctr(el) { return { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 }; }
+  var pT = ctr(ttl), pB = ctr(btn), W = 1080, H = 600, L = 150, Tp = 250;
+  ring.style.left = pB.x + 'px'; ring.style.top = pB.y + 'px';
+  // 鏡頭：推近到焦點，但整個視窗不出解說板內容區（x 80–1340、y 200–930）
+  var S = 1.13;
+  function camAt(p, s) {
+    var tx = 710 - L - p.x * s, ty = 565 - Tp - p.y * s;
+    tx = Math.min(Math.max(tx, 80 - L), 1340 - L - W * s);
+    ty = Math.min(Math.max(ty, 200 - Tp), 930 - Tp - H * s);
+    return { x: tx, y: ty, s: s };
+  }
+  var c0 = { x: 0, y: 0, s: 1 }, c1 = camAt(pT, S), c2 = camAt(pB, S);
+  var back = Math.min(T.RESULT + 2.6, T.END - 1.6);
+  MK.wipe(win, T.T0 + 0.3, { dir: 'down', dur: 0.5 });
+  MK.chars('.xu-wt', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  var curFrom = { x: 560, y: 520 };
+  MK.frame(function (t) {
+    // 鏡頭位置：開場 → 頁面標題（ZOOM 前 0.2 秒出發）→ 按鈕（CLICK 前 0.2 秒）→ 回正
+    var a = MK.ease.inOut3(MK.prog(t, T.ZOOM - 0.2, 1.0)), b = MK.ease.inOut3(MK.prog(t, T.CLICK - 0.2, 0.9)), r = MK.ease.inOut3(MK.prog(t, back, 1.0));
+    var c = { x: MK.lerp(c0.x, c1.x, a), y: MK.lerp(c0.y, c1.y, a), s: MK.lerp(c0.s, c1.s, a) };
+    c = { x: MK.lerp(c.x, c2.x, b), y: MK.lerp(c.y, c2.y, b), s: c.s };
+    c = { x: MK.lerp(c.x, 0, r), y: MK.lerp(c.y, 0, r), s: MK.lerp(c.s, 1, r) };
+    cam.style.transform = 'translate(' + c.x.toFixed(2) + 'px,' + c.y.toFixed(2) + 'px) scale(' + c.s.toFixed(4) + ')';
+    // 焦點：ZOOM 時頁面標題亮、其他壓暗；CLICK 時換按鈕亮、標題變「走過」；結果後整個介面退焦；最後回均衡
+    var fz = MK.prog(t, T.ZOOM, 0.35), fc = MK.prog(t, T.CLICK, 0.3), fr = MK.prog(t, T.RESULT + 0.6, 0.35), fb = MK.prog(t, back, 0.35);
+    comps.forEach(function (el) {
+      var o;
+      if (el === ttl) o = MK.lerp(1, 0.75, fc);
+      else if (el === btn) o = MK.lerp(MK.lerp(1, 0.5, fz), 1, fc);
+      else o = MK.lerp(1, 0.5, fz);
+      o = Math.min(o, MK.lerp(1, 0.5, fr));
+      o = MK.lerp(o, 1, fb);
+      el.style.filter = o >= 0.999 ? '' : 'opacity(' + o.toFixed(3) + ')';
+    });
+    // 游標：ZOOM＋0.6 淡入；CLICK 前 0.6 秒出發，剛好在 CLICK 按下（壓一下）
+    var m = MK.ease.inOut3(MK.prog(t, T.CLICK - 0.6, 0.6));
+    var x = MK.lerp(curFrom.x, pB.x - 8, m), y = MK.lerp(curFrom.y, pB.y - 6, m);
+    var press = t > T.CLICK && t < T.CLICK + 0.2 ? 1 - 0.18 * Math.sin((t - T.CLICK) / 0.2 * Math.PI) : 1;
+    cur.style.opacity = (MK.prog(t, T.ZOOM + 0.6, 0.4) * (1 - MK.prog(t, back, 0.3))).toFixed(3);
+    cur.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + press.toFixed(3) + ')';
+    // 按下的漣漪
+    var q = MK.prog(t, T.CLICK, 0.6);
+    ring.style.opacity = (q > 0 && q < 1 ? 1 - q : 0).toFixed(3);
+    ring.style.transform = 'scale(' + (0.5 + 1.0 * MK.ease.out3(q)).toFixed(3) + ')';
+  });
+  MK.beat(btn.querySelector('span'), T.CLICK, { scale: 1.1 });
+  MK.chars('.xu-tt', T.RESULT + 0.14, { mode: 'rise', stagger: 0.035 });
+});
+</script>
+</div>

@@ -1,0 +1,131 @@
+<!--
+{
+ "id": "x-process-loop",
+ "name": "流程：循環",
+ "group": "scene",
+ "family": "流程",
+ "layout": "board",
+ "when": "做完最後一步又回到第一步的循環，3–4 站（讀書、寫卡片、發文章、看回饋，看完再挑下一本書）",
+ "avoid": "做完就結束的步驟改用 x-process；一個中心分出幾個面向、沒有先後改用 x-ring-facets；超過 4 站改用 t-04a-list",
+ "limits": ["3–4 站", "標題 ≤ 10 字", "站名 ≤ 3 字", "中間 ≤ 4 字", "第一站離開頭 ≥ 2.8 秒", "每站相隔 ≥ 2.8 秒", "最後一站後 ≥ 7 秒（要接回第一站再繞一圈）"],
+ "binds": [
+  {"key": "T1", "say": "每週先讀一本書", "t": 2.8},
+  {"key": "T2", "say": "把有感覺的段落寫成卡片", "t": 5.6},
+  {"key": "T3", "say": "週末挑幾張發成文章", "t": 8.4},
+  {"key": "T4", "say": "再看讀者回饋決定下一本", "t": 11.2}
+ ],
+ "duration": 18.4,
+ "slots": {
+  "標題": "每週的寫作循環",
+  "中間": "每週一輪",
+  "站1": "讀書",
+  "站2": "寫卡片",
+  "站3": "發文章",
+  "站4": "看回饋"
+ },
+ "slot_limits": {"標題": 10, "中間": 4, "站1": 3, "站2": 3, "站3": 3, "站4": 3},
+ "needs": "只要 3 站時，請 AI 刪掉第 4 站，三站會自動平均排成一圈",
+ "source": "custom/x-process-loop",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="x-process-loop">
+<style>
+.mk-item[data-item="x-process-loop"] .xl-lab{left:80px;top:108px}
+.mk-item[data-item="x-process-loop"] .xl-wire{left:80px;top:200px;width:1260px;height:730px}
+.mk-item[data-item="x-process-loop"] .xl-wire .mk-link{stroke-width:5}
+.mk-item[data-item="x-process-loop"] .xl-st{position:absolute;width:230px;height:110px;margin:-55px 0 0 -115px}
+.mk-item[data-item="x-process-loop"] .xl-in{position:absolute;inset:0;background:var(--card);box-shadow:inset 0 0 0 2px var(--rule);display:flex;align-items:center;justify-content:center;gap:14px}
+.mk-item[data-item="x-process-loop"] .xl-fill{position:absolute;inset:0;background:var(--grad);opacity:0}
+.mk-item[data-item="x-process-loop"] .xl-walk{position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--g);opacity:0}
+.mk-item[data-item="x-process-loop"] .xl-rip{position:absolute;inset:0;box-shadow:0 0 0 3px var(--g);opacity:0}
+.mk-item[data-item="x-process-loop"] .xl-no{position:relative;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:40px;line-height:1;padding-top:4px;color:var(--m)}
+.mk-item[data-item="x-process-loop"] .xl-name{position:relative;font-size:48px;font-weight:900;line-height:1.15;white-space:nowrap;color:var(--ink)}
+.mk-item[data-item="x-process-loop"] .xl-hub{left:575px;top:430px;width:270px;height:270px}
+.mk-item[data-item="x-process-loop"] .xl-hub-in{position:absolute;inset:0;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 3px var(--g);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.mk-item[data-item="x-process-loop"] .xl-hub-ic{font-size:64px;color:var(--m)}
+.mk-item[data-item="x-process-loop"] .xl-hub-t{font-size:44px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-process-loop"] .xl-hub-rip{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 3px var(--g);opacity:0}
+.mk-item[data-item="x-process-loop"] .xl-comet{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px rgba(139,182,252,.35),0 0 26px 8px var(--g);opacity:0}
+</style>
+  <div class="label xl-lab" data-off="0" data-anim="up" data-d="0.5"><span class="k">LOOP</span><span class="xl-title" data-slot="標題">每週的寫作循環</span></div>
+  <svg class="mk-wire xl-wire" viewBox="80 200 1260 730">
+    <circle class="mk-link mk-dash mk-n xl-pre" cx="710" cy="565" r="300" data-off="2.1" data-anim="fade" data-d="0.5"/>
+    <path class="mk-link xl-arc"/><path class="mk-link xl-arc"/><path class="mk-link xl-arc"/><path class="mk-link xl-arc"/>
+    <polygon class="mk-head xl-hd"/><polygon class="mk-head xl-hd"/><polygon class="mk-head xl-hd"/><polygon class="mk-head xl-hd"/>
+    <path class="xl-full" fill="none" stroke="none"/>
+  </svg>
+  <div class="mk-abs xl-hub" data-off="1.1" data-anim="pop" data-d="0.5"><div class="xl-hub-in"><div class="xl-hub-rip"></div>
+    <svg class="i xl-hub-ic" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6"/><path d="M18 2.5v4.2h-4.2M6 21.5v-4.2h4.2"/></svg>
+    <span class="xl-hub-t" data-slot="中間">每週一輪</span></div></div>
+  <div class="xl-st" data-off="0.7" data-anim="pop" data-d="0.5"><div class="xl-in"><div class="xl-fill"></div><div class="xl-walk"></div><div class="xl-rip"></div><span class="xl-no">01</span><span class="xl-name" data-slot="站1">讀書</span></div></div>
+  <div class="xl-st" data-off="0.82" data-anim="pop" data-d="0.5"><div class="xl-in"><div class="xl-fill"></div><div class="xl-walk"></div><div class="xl-rip"></div><span class="xl-no">02</span><span class="xl-name" data-slot="站2">寫卡片</span></div></div>
+  <div class="xl-st" data-off="0.94" data-anim="pop" data-d="0.5"><div class="xl-in"><div class="xl-fill"></div><div class="xl-walk"></div><div class="xl-rip"></div><span class="xl-no">03</span><span class="xl-name" data-slot="站3">發文章</span></div></div>
+  <div class="xl-st" data-off="1.06" data-anim="pop" data-d="0.5"><div class="xl-in"><div class="xl-fill"></div><div class="xl-walk"></div><div class="xl-rip"></div><span class="xl-no">04</span><span class="xl-name" data-slot="站4">看回饋</span></div></div>
+  <div class="xl-comet"></div><div class="xl-comet"></div><div class="xl-comet"></div><div class="xl-comet"></div><div class="xl-comet"></div>
+<script>
+MK.scene(function (T, root) {
+  var CX = 710, CY = 565, R = 300, D2R = Math.PI / 180;
+  var st = [].slice.call(root.querySelectorAll('.xl-st')), n = st.length;
+  var arcs = [].slice.call(root.querySelectorAll('.xl-arc')), heads = [].slice.call(root.querySelectorAll('.xl-hd'));
+  var comets = [].slice.call(root.querySelectorAll('.xl-comet')), full = root.querySelector('.xl-full');
+  var keys = ['T1', 'T2', 'T3', 'T4'];
+  var at = st.map(function (s, i) { return T[keys[i]]; });
+  var last = at[n - 1], bal = Math.min(last + 2.6, T.END - 4.1);
+  function pt(a) { return [CX + R * Math.cos(a * D2R), CY + R * Math.sin(a * D2R)]; }
+  // 站平均排在圓上（第一站在 12 點鐘），算出圓弧離開站框的角度（載入時算一次）
+  var ang = st.map(function (s, i) { return -90 + 360 * i / n; });
+  st.forEach(function (s, i) { var p = pt(ang[i]); s.style.left = p[0].toFixed(1) + 'px'; s.style.top = p[1].toFixed(1) + 'px'; });
+  function exitOff(a) {
+    var p0 = pt(a);
+    for (var d = 1; d < 80; d++) { var p = pt(a + d); if (Math.abs(p[0] - p0[0]) > 115 + 14 || Math.abs(p[1] - p0[1]) > 55 + 14) return d; }
+    return 40;
+  }
+  var off = ang.map(exitOff);
+  arcs.forEach(function (p, j) {
+    if (j >= n) { p.style.display = 'none'; heads[j].style.display = 'none'; comets[j].style.display = 'none'; return; }
+    var a0 = ang[j] + off[j], a1 = ang[j] + 360 / n - off[(j + 1) % n];
+    var s0 = pt(a0), s1 = pt(a1 - 2.6);
+    p.setAttribute('d', 'M' + s0[0].toFixed(1) + ' ' + s0[1].toFixed(1) + ' A' + R + ' ' + R + ' 0 0 1 ' + s1[0].toFixed(1) + ' ' + s1[1].toFixed(1));
+    // 箭頭：尖端在 a1，沿順時針切線方向
+    var tip = pt(a1), tg = (a1 + 90) * D2R, nx = Math.cos(tg), ny = Math.sin(tg), px = -ny, py = nx;
+    var b = [tip[0] - nx * 18, tip[1] - ny * 18];
+    heads[j].setAttribute('points', [tip, [b[0] + px * 9, b[1] + py * 9], [b[0] - px * 9, b[1] - py * 9]].map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '));
+  });
+  var top = pt(-90), bot = pt(90);
+  full.setAttribute('d', 'M' + top[0] + ' ' + top[1] + ' A' + R + ' ' + R + ' 0 0 1 ' + bot[0] + ' ' + bot[1] + ' A' + R + ' ' + R + ' 0 0 1 ' + top[0] + ' ' + top[1]);
+  // 每段弧在下一站亮起前 0.85 秒帶著發光頭繞過去；最後一段在講完 2.6 秒接回第一站
+  var arcAt = arcs.map(function (p, j) { return j + 1 < n ? at[j + 1] - 0.85 : bal; });
+  MK.chars('.xl-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  MK.draw('.xl-hub-ic', T.T0 + 1.25, { dur: 0.7 });
+  arcs.forEach(function (p, j) {
+    if (j >= n) return;
+    MK.draw(p, arcAt[j], { dur: 0.75 });
+    MK.along(comets[j], p, arcAt[j], { dur: 0.75, ease: 'inOut2' });
+  });
+  MK.along(comets[4], full, bal + 0.9, { dur: 1.2, ease: 'inOut2' });   // 光沿整圈跑一次
+  st.forEach(function (s, i) { MK.dim(s, T.T0 + 1.7, { to: 0.45, back: at[i] - 0.1 }); });
+  function win(t, a, d) { return t >= a && t <= a + d ? Math.min(1, (t - a) / 0.08, (a + d - t) / 0.12) : 0; }
+  MK.frame(function (t) {
+    comets.forEach(function (c, j) { if (j < n) c.style.opacity = win(t, arcAt[j], 0.8).toFixed(3); });
+    comets[4].style.opacity = (t < bal + 0.9 ? 0 : t < bal + 2.1 ? Math.min(1, (t - bal - 0.9) / 0.1) : 1 - MK.prog(t, bal + 2.1, 0.4)).toFixed(3);
+    heads.forEach(function (h, j) { if (j < n) h.style.opacity = t >= arcAt[j] + 0.63 ? '1' : '0'; });
+    st.forEach(function (s, i) {
+      var a = at[i], b = i + 1 < n ? at[i + 1] : bal;
+      var on1 = MK.ease.out3(MK.prog(t, a, 0.3)) * (1 - MK.ease.inOut2(MK.prog(t, b, 0.35)));
+      var inn = s.querySelector('.xl-in');
+      inn.querySelector('.xl-fill').style.opacity = on1.toFixed(3);
+      inn.querySelector('.xl-walk').style.opacity = MK.ease.inOut2(MK.prog(t, b, 0.35)).toFixed(3);
+      inn.querySelector('.xl-no').style.color = on1 > 0.5 ? '#fff' : '';
+      inn.style.transform = 'scale(' + (1 + 0.05 * on1).toFixed(4) + ')';
+      var r = MK.prog(t, a, 0.6), rip = inn.querySelector('.xl-rip');
+      rip.style.opacity = (t >= a && r < 1 ? 0.8 * (1 - r) : 0).toFixed(3);
+      rip.style.transform = 'scale(' + (1 + 0.2 * MK.ease.out3(r)).toFixed(4) + ')';
+    });
+    var hr = MK.prog(t, bal + 0.75, 0.7), hrip = root.querySelector('.xl-hub-rip');   // 接回第一站時中間主題漣漪
+    hrip.style.opacity = (t >= bal + 0.75 && hr < 1 ? 0.8 * (1 - hr) : 0).toFixed(3);
+    hrip.style.transform = 'scale(' + (1 + 0.18 * MK.ease.out3(hr)).toFixed(4) + ')';
+  });
+});
+</script>
+</div>

@@ -1,0 +1,82 @@
+<!--
+{
+ "id": "t-04b-compare",
+ "name": "全畫面對照",
+ "group": "template",
+ "family": "版面",
+ "layout": "board",
+ "when": "以前 vs 現在、A 做法 vs B 做法，左右各 2–3 項：講到左邊，左欄整欄出來；講到右邊，右欄出來、左欄退一點（解說板，右下有朱騏小窗）",
+ "avoid": "不是兩邊對比的清單改用 t-04a-list；一邊超過三項或要比好幾種東西改用 t-04d-table；只有兩個數字在比改用 x-before-after；不需要小窗改用 t-04b-compare-wide",
+ "limits": ["左右各 2–3 項", "標題 ≤ 14 字", "欄頭 ≤ 6 字", "每項 ≤ 12 字", "左右兩欄相隔 ≥ 2.5 秒"],
+ "binds": [
+  {"key": "L", "say": "以前我看到好文章，就是按收藏", "t": 1.2},
+  {"key": "R", "say": "後來我改成，每讀一篇就寫成一張卡片", "t": 4.4}
+ ],
+ "duration": 9.6,
+ "slots": {
+  "標題": "收藏文章 vs 寫成卡片",
+  "左欄頭": "只按收藏",
+  "左1": "存了就忘記放哪",
+  "左2": "要用的時候找不到",
+  "左3": "讀過等於沒讀",
+  "右欄頭": "寫成卡片",
+  "右1": "用自己的話重寫一次",
+  "右2": "隨時接上舊的想法",
+  "右3": "寫文章時有素材"
+ },
+ "slot_limits": {"標題": 14, "左欄頭": 6, "左1": 12, "左2": 12, "左3": 12, "右欄頭": 6, "右1": 12, "右2": 12, "右3": 12},
+ "needs": "每邊只要 2 項時，請 AI 刪掉多的那一項。左邊放舊做法（灰色），右邊放新做法（藍色）",
+ "source": "scenes/04b-fs-compare",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="t-04b-compare">
+<style>
+.mk-item[data-item="t-04b-compare"] .cp-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="t-04b-compare"] .cp-bar{position:absolute;left:0;right:0;top:0;height:124px;background:var(--grad);color:#fff;display:flex;align-items:center;padding:0 52px;font-size:56px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="t-04b-compare"] .cp-col{position:absolute;top:172px;width:548px;bottom:48px;display:flex;flex-direction:column}
+.mk-item[data-item="t-04b-compare"] .cp-l{left:52px}
+.mk-item[data-item="t-04b-compare"] .cp-r{left:660px}
+.mk-item[data-item="t-04b-compare"] .cp-hd{height:88px;flex:none;display:flex;align-items:center;gap:16px;padding:0 28px;font-size:40px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="t-04b-compare"] .cp-hd .i{font-size:40px}
+.mk-item[data-item="t-04b-compare"] .cp-l .cp-hd{background:var(--n);color:var(--ink2)}
+.mk-item[data-item="t-04b-compare"] .cp-r .cp-hd{background:var(--mark);color:#fff}
+.mk-item[data-item="t-04b-compare"] .cp-items{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:0 8px}
+.mk-item[data-item="t-04b-compare"] .cp-it{position:relative;display:flex;align-items:center;gap:20px;font-size:40px;font-weight:700;line-height:1.3;white-space:nowrap;color:var(--ink)}
+.mk-item[data-item="t-04b-compare"] .cp-l .cp-it{color:var(--ink2)}
+.mk-item[data-item="t-04b-compare"] .cp-dash{display:block;width:24px;height:4px;background:var(--sk);flex:none;margin:0 10px}
+.mk-item[data-item="t-04b-compare"] .cp-it .i{font-size:44px;color:var(--g)}
+.mk-item[data-item="t-04b-compare"] .cp-vs{position:absolute;left:606px;top:186px;width:48px;height:60px;display:flex;align-items:center;justify-content:center;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:34px;letter-spacing:1px;color:var(--mute);padding-top:4px}
+.mk-item[data-item="t-04b-compare"] .cp-mid{position:absolute;left:629px;top:262px;bottom:60px;width:2px;background:var(--rule);transform-origin:center top}
+</style>
+  <div class="card cp-card" data-off="0" data-anim="up" data-d="0.5">
+    <div class="cp-bar"><span class="cp-title" data-slot="標題">收藏文章 vs 寫成卡片</span></div>
+    <div class="cp-vs" data-off="0.6" data-anim="fade" data-d="0.4">VS</div>
+    <div class="cp-mid" data-off="0.6" data-anim="drawv" data-d="0.6"></div>
+    <div class="cp-col cp-l">
+      <div class="cp-hd" data-bind="L" data-off="0" data-anim="up" data-d="0.45"><svg class="i"><use href="#bm"/></svg><span data-slot="左欄頭">只按收藏</span></div>
+      <div class="cp-items">
+        <div class="cp-it" data-bind="L" data-off="0.15" data-anim="up" data-d="0.45"><i class="cp-dash"></i><span data-slot="左1">存了就忘記放哪</span></div>
+        <div class="cp-it" data-bind="L" data-off="0.3" data-anim="up" data-d="0.45"><i class="cp-dash"></i><span data-slot="左2">要用的時候找不到</span></div>
+        <div class="cp-it" data-bind="L" data-off="0.45" data-anim="up" data-d="0.45"><i class="cp-dash"></i><span data-slot="左3">讀過等於沒讀</span></div>
+      </div>
+    </div>
+    <div class="cp-col cp-r">
+      <div class="cp-hd" data-bind="R" data-off="0" data-anim="up" data-d="0.45"><svg class="i"><use href="#note"/></svg><span data-slot="右欄頭">寫成卡片</span></div>
+      <div class="cp-items">
+        <div class="cp-it" data-bind="R" data-off="0.15" data-anim="up" data-d="0.45"><svg class="i"><use href="#tick"/></svg><span data-slot="右1">用自己的話重寫一次</span></div>
+        <div class="cp-it" data-bind="R" data-off="0.3" data-anim="up" data-d="0.45"><svg class="i"><use href="#tick"/></svg><span data-slot="右2">隨時接上舊的想法</span></div>
+        <div class="cp-it" data-bind="R" data-off="0.45" data-anim="up" data-d="0.45"><svg class="i"><use href="#tick"/></svg><span data-slot="右3">寫文章時有素材</span></div>
+      </div>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  MK.chars('.cp-title', T.T0 + 0.35, { mode: 'rise', stagger: 0.03 });
+  // 講到右邊時左欄退焦，讓眼睛停在新做法；右欄出來 2.5 秒後（不晚於結尾前 1.6 秒）兩邊亮回來一起看
+  var back = Math.min(T.R + 2.5, T.END - 1.6);
+  MK.dim(root.querySelector('.cp-l'), T.R, { to: 0.5, back: back });
+  MK.beat(root.querySelector('.cp-r .cp-hd'), T.R + 0.5, { scale: 1.04 });
+});
+</script>
+</div>

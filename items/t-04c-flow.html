@@ -1,0 +1,82 @@
+<!--
+{
+ "id": "t-04c-flow",
+ "name": "全畫面流程",
+ "group": "template",
+ "family": "版面",
+ "layout": "board",
+ "when": "3–4 步的流程，每一步有名稱和圖示，由左到右走一遍：講到哪一步，箭頭畫過去、那一站亮起來，走過的站留藍框（解說板，右下有朱騏小窗）",
+ "avoid": "超過四步請拆成兩段；每一步要寫整句說明改用 t-04a-list；流程會繞回原點改用 x-process-loop；不需要小窗改用 t-04c-flow-wide",
+ "limits": ["3–4 步", "標題 ≤ 14 字", "每步名稱 ≤ 5 字＋一個圖示", "每步相隔 ≥ 2 秒"],
+ "binds": [
+  {"key": "T1", "say": "先讀書，只畫讓你停下來的句子", "t": 1.4},
+  {"key": "T2", "say": "再把畫線的地方寫成卡片", "t": 3.8},
+  {"key": "T3", "say": "卡片夠多了，就串成一份大綱", "t": 6.2},
+  {"key": "T4", "say": "最後照著大綱寫出文章", "t": 8.6}
+ ],
+ "duration": 13.0,
+ "slots": {"標題": "一篇文章是怎麼來的", "步驟1": "讀書畫線", "步驟2": "寫成卡片", "步驟3": "串成大綱", "步驟4": "寫出文章"},
+ "slot_limits": {"標題": 14, "步驟1": 5, "步驟2": 5, "步驟3": 5, "步驟4": 5},
+ "needs": "只要 3 步時跟 AI 說「只要 3 步」，套用時會自動拿掉第 4 步，站距會自動排開。每一站的圖示可以請 AI 換成其他線條圖示",
+ "rows": {"min": 3, "max": 4, "binds": ["T1", "T2", "T3", "T4"]},
+ "source": "scenes/04c-fs-flow",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="t-04c-flow">
+<style>
+.mk-item[data-item="t-04c-flow"] .fw-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="t-04c-flow"] .fw-bar{position:absolute;left:0;right:0;top:0;height:124px;background:var(--grad);color:#fff;display:flex;align-items:center;padding:0 52px;font-size:56px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="t-04c-flow"] .fw-wire{position:absolute;left:0;top:0;width:1260px;height:700px;overflow:visible}
+.mk-item[data-item="t-04c-flow"] .fw-wire path{fill:none;stroke:var(--g);stroke-width:4;stroke-linecap:square}
+.mk-item[data-item="t-04c-flow"] .fw-st{position:absolute;top:274px;width:240px;margin-left:-120px;display:flex;flex-direction:column;align-items:center}
+.mk-item[data-item="t-04c-flow"] .fw-k{font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:28px;letter-spacing:4px;line-height:1;color:var(--m);white-space:nowrap}
+.mk-item[data-item="t-04c-flow"] .fw-box{margin-top:22px;width:150px;height:150px;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--g);box-shadow:inset 0 0 0 3px var(--g)}
+.mk-item[data-item="t-04c-flow"] .fw-box.fw-cur{background:var(--grad);color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.mk-item[data-item="t-04c-flow"] .fw-box svg{width:72px;height:72px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:square;stroke-linejoin:miter}
+.mk-item[data-item="t-04c-flow"] .fw-nm{margin-top:28px;font-size:40px;font-weight:900;line-height:1.2;white-space:nowrap;color:var(--ink)}
+</style>
+  <div class="card fw-card" data-off="0" data-anim="up" data-d="0.5">
+    <div class="fw-bar"><span class="fw-title" data-slot="標題">一篇文章是怎麼來的</span></div>
+    <svg class="fw-wire" viewBox="0 0 1260 700"></svg>
+    <div class="fw-st" data-bind="T1" data-off="0" data-anim="up" data-d="0.45" data-row="1"><span class="fw-k">STEP 01</span><span class="fw-box"><svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><span class="fw-nm" data-slot="步驟1">讀書畫線</span></div>
+    <div class="fw-st" data-bind="T2" data-off="0" data-anim="up" data-d="0.45" data-row="2"><span class="fw-k">STEP 02</span><span class="fw-box"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="fw-nm" data-slot="步驟2">寫成卡片</span></div>
+    <div class="fw-st" data-bind="T3" data-off="0" data-anim="up" data-d="0.45" data-row="3"><span class="fw-k">STEP 03</span><span class="fw-box"><svg viewBox="0 0 24 24"><path d="M3 4h6v5H3zM3 15h6v5H3zM15 9.5h6v5h-6z"/><path d="M9 6.5h3v11H9M12 12h3"/></svg></span><span class="fw-nm" data-slot="步驟3">串成大綱</span></div>
+    <div class="fw-st" data-bind="T4" data-off="0" data-anim="up" data-d="0.45" data-row="4"><span class="fw-k">STEP 04</span><span class="fw-box"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="fw-nm" data-slot="步驟4">寫出文章</span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var sts = [].slice.call(root.querySelectorAll('.fw-st')), N = sts.length;
+  var keys = ['T1', 'T2', 'T3', 'T4'], X = [];
+  // 依站數平均排開（卡片內容寬 52–1208），站號自動編
+  sts.forEach(function (s, i) {
+    var x = Math.round(52 + 1156 * (i + 0.5) / N); X.push(x);
+    s.style.left = x + 'px';
+    s.querySelector('.fw-k').textContent = 'STEP 0' + (i + 1);
+  });
+  // 站與站之間的箭頭（方塊寬 150，箭頭留 26 的空隙）
+  var svg = root.querySelector('.fw-wire'), NS = 'http://www.w3.org/2000/svg', Y = 274 + 28 + 22 + 75;
+  var arrows = [];
+  for (var i = 1; i < N; i++) {
+    var a = X[i - 1] + 75 + 26, b = X[i] - 75 - 26, g = document.createElementNS(NS, 'g');
+    g.innerHTML = '<path d="M' + a + ' ' + Y + 'H' + b + '"/><path d="M' + (b - 14) + ' ' + (Y - 14) + 'L' + b + ' ' + Y + 'L' + (b - 14) + ' ' + (Y + 14) + '"/>';
+    svg.appendChild(g); arrows.push(g);
+  }
+  MK.chars('.fw-title', T.T0 + 0.35, { mode: 'rise', stagger: 0.03 });
+  var back = Math.min(T[keys[N - 1]] + 2.0, T.END - 1.6);
+  sts.forEach(function (s, i) {
+    var t = T[keys[i]];
+    if (i > 0) MK.draw(arrows[i - 1], t - 0.35, { dur: 0.4, stagger: 0.25 });   // 先畫箭頭，站再出來
+    MK.draw(s.querySelector('svg'), t + 0.15, { dur: 0.7 });
+  });
+  // 聚焦：講到的那一站藍底，走過的站留藍框；最後一站講完 2 秒全部回到藍框
+  var boxes = sts.map(function (s) { return s.querySelector('.fw-box'); });
+  MK.frame(function (t) {
+    boxes.forEach(function (b, i) {
+      var nxt = i < N - 1 ? T[keys[i + 1]] : back;
+      b.classList.toggle('fw-cur', t >= T[keys[i]] && t < nxt);
+    });
+  });
+});
+</script>
+</div>

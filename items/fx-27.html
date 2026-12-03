@@ -1,0 +1,70 @@
+<!--
+{
+ "id": "fx-27",
+ "name": "打字機",
+ "group": "fx",
+ "family": "SWITCH",
+ "layout": "full",
+ "when": "講故事、引用心裡的一句話：第一句像打字一樣一個字一個字打出來（有閃爍游標），講到下一句時整句倒退刪掉，改打出新的一句（例：等靈感來再寫 → 先寫再說）",
+ "avoid": "只有一句話、不需要刪掉重打改用 fx-38；要打出一段提示詞或指令改用 x-prompt；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["每句 ≤ 8 字", "兩句之間相隔 ≥ 2 秒（第一句要打完、停一下、再刪掉）", "建議 4–6 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "以前我總想著：等靈感來再寫", "t": 0.5},
+  {"key": "T2", "say": "後來我只告訴自己：先寫再說", "t": 2.8}
+ ],
+ "duration": 5.0,
+ "slots": {"第一句": "等靈感來再寫", "第二句": "先寫再說"},
+ "slot_limits": {"第一句": 8, "第二句": 8},
+ "source": "fx/effects/fx-27-typewriter",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "打字時一串細的鍵盤聲，刪除時一聲短的倒退聲"
+}
+-->
+<div class="mk-item" data-item="fx-27">
+<style>
+.mk-item[data-item="fx-27"] .f27-line{position:absolute;left:960px;top:540px;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:900;font-size:180px;line-height:1.2;white-space:nowrap;transform:translate(-50%,-50%)}
+.mk-item[data-item="fx-27"] .f27-l1{color:var(--ink)}
+.mk-item[data-item="fx-27"] .f27-l2{color:var(--g)}
+.mk-item[data-item="fx-27"] .f27-cur{position:absolute;left:0;top:0;width:12px;height:180px;background:var(--g)}
+</style>
+  <div class="f27-line f27-l1" data-slot="第一句">等靈感來再寫</div>
+  <div class="f27-line f27-l2" data-slot="第二句">先寫再說</div>
+  <div class="f27-cur"></div>
+<script>
+MK.scene(function (T, root) {
+  // 游標先在空白處閃；講到第一句時逐字打出（每字 0.1 秒），停住閃游標；
+  // 第二句開始前 0.5 秒起把第一句由後往前逐字刪掉，講到第二句時逐字打出，最後停住閃游標
+  var L1 = root.querySelector('.f27-l1'), L2 = root.querySelector('.f27-l2'), cur = root.querySelector('.f27-cur');
+  var w = Math.max(L1.offsetWidth, L2.offsetWidth);
+  if (w > 1600) { var fs = Math.floor(180 * 1600 / w); L1.style.fontSize = L2.style.fontSize = fs + 'px'; }
+  function split(L) {
+    var cs = Array.from(L.textContent); L.textContent = '';
+    return cs.map(function (c) { var s = document.createElement('span'); s.textContent = c; L.appendChild(s); return s; });
+  }
+  var c1 = split(L1), c2 = split(L2);
+  // 量每個字右邊的位置（字都還在時量），游標貼著最後一個打出來的字
+  function edges(L, cs) {
+    var x0 = 960 - L.offsetWidth / 2, list = [x0];
+    cs.forEach(function (s) { list.push(x0 + s.offsetLeft + s.offsetWidth); });
+    return { x: list, top: 540 - L.offsetHeight / 2, h: L.offsetHeight };
+  }
+  var E1 = edges(L1, c1), E2 = edges(L2, c2);
+  var fsNow = parseFloat(getComputedStyle(L1).fontSize);
+  cur.style.height = Math.round(fsNow * 0.95) + 'px';
+  var TC = 0.1, TD = 0.05;
+  var tErase = Math.max(T.T1 + c1.length * TC + 0.6, T.T2 - 0.5 - c1.length * TD);
+  MK.frame(function (t) {
+    var n1 = 0, n2 = 0, busy = false, idle0 = T.T0, line = 1;
+    if (t >= T.T1) { n1 = Math.min(c1.length, Math.floor((t - T.T1) / TC) + 1); busy = n1 < c1.length; idle0 = T.T1 + c1.length * TC; }
+    if (t >= tErase) { n1 = Math.max(0, c1.length - Math.floor((t - tErase) / TD) - 1); busy = n1 > 0; idle0 = tErase + c1.length * TD; }
+    if (t >= T.T2) { line = 2; n1 = 0; n2 = Math.min(c2.length, Math.floor((t - T.T2) / TC) + 1); busy = n2 < c2.length; idle0 = T.T2 + c2.length * TC; }
+    c1.forEach(function (s, i) { s.style.visibility = i < n1 ? 'visible' : 'hidden'; });
+    c2.forEach(function (s, i) { s.style.visibility = i < n2 ? 'visible' : 'hidden'; });
+    var E = line === 1 ? E1 : E2, n = line === 1 ? n1 : n2;
+    var on = busy || Math.floor((t - idle0) / 0.5) % 2 === 0;
+    cur.style.visibility = on ? 'visible' : 'hidden';
+    cur.style.transform = 'translate(' + (E.x[n] + 8).toFixed(1) + 'px,' + (E.top + (E.h - cur.offsetHeight) / 2).toFixed(1) + 'px)';
+  });
+});
+</script>
+</div>

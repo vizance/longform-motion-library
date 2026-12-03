@@ -1,0 +1,96 @@
+<!--
+{
+ "id": "fx-29",
+ "name": "數字計數",
+ "group": "fx",
+ "family": "SWITCH",
+ "layout": "full",
+ "when": "講一個實績或累積的數字：左邊一句短標籤，中間的數字像里程表一樣每一位各自滾動，從 0 一路數到目標值停住，右邊接單位（例：一篇文章 330 分鐘、卡片盒 1,200 張）",
+ "avoid": "要比較兩個以上的數字改用 x-numbers；要拆解一個總數是怎麼加起來的改用 x-receipt；數字不重要、只是要公布答案改用 fx-28；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["標籤 ≤ 6 字", "數字 ≤ 6 位（可以有千分位逗號，前面補 0 會照樣顯示）", "單位 ≤ 3 字，不要可以留空", "建議 3–5 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "我算過，寫好一篇文章大概要 330 分鐘", "t": 0.5}
+ ],
+ "duration": 4.0,
+ "slots": {"標籤": "一篇文章", "數字": "330", "單位": "分鐘"},
+ "slot_limits": {"標籤": 6, "數字": 8, "單位": 3},
+ "source": "fx/effects/fx-29-odometer",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "數字停住時一聲 ding"
+}
+-->
+<div class="mk-item" data-item="fx-29">
+<style>
+.mk-item[data-item="fx-29"] .f29-row{position:absolute;left:960px;top:540px;display:flex;align-items:center;white-space:nowrap;transform:translate(-50%,-50%)}
+.mk-item[data-item="fx-29"] .f29-lab,.mk-item[data-item="fx-29"] .f29-unit{color:var(--ink);font-weight:900;line-height:1}
+.mk-item[data-item="fx-29"] .f29-src{display:none}
+.mk-item[data-item="fx-29"] .f29-digits{display:flex;align-items:center;color:var(--g);font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;line-height:1}
+.mk-item[data-item="fx-29"] .f29-win{position:relative;flex:none;overflow:hidden}
+.mk-item[data-item="fx-29"] .f29-it{position:absolute;left:0;top:0;width:100%;display:flex;align-items:center;justify-content:center}
+.mk-item[data-item="fx-29"] .f29-sep{display:flex;align-items:flex-end;justify-content:center}
+</style>
+  <span class="f29-src" data-slot="數字">330</span>
+  <div class="f29-row" data-overlap="ok">
+    <span class="f29-lab" data-slot="標籤">一篇文章</span>
+    <div class="f29-digits"></div>
+    <span class="f29-unit" data-slot="單位">分鐘</span>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 標籤、單位固定；講到時數值從 0 減速數到目標（1.8 秒），每一位數是獨立的滾輪：
+  // 個位一直滾，十位、百位只在進位的那一下滾一格（真的里程表）。停住時數字重拍一下
+  var lab = root.querySelector('.f29-lab'), unit = root.querySelector('.f29-unit'), digits = root.querySelector('.f29-digits');
+  var NUM = Array.from(root.querySelector('.f29-src').textContent.trim());
+  var nd = Math.max(1, NUM.filter(function (c) { return /\d/.test(c); }).length);
+  var hasUnit = unit.textContent.trim() !== '';
+  var fn = 260, fl = Math.round(fn * 0.42);
+  var H = Math.round(fn * 1.02), wW = Math.round(fn * 0.5);
+  function lay() {
+    lab.style.fontSize = unit.style.fontSize = fl + 'px';
+    lab.style.marginRight = Math.round(fn * 0.22) + 'px';
+    unit.style.marginLeft = hasUnit ? Math.round(fn * 0.14) + 'px' : '0';
+    digits.style.fontSize = fn + 'px';
+  }
+  var target = Number(NUM.filter(function (c) { return /\d/.test(c); }).join('') || '0');
+  var place = nd, wheels = [];
+  NUM.forEach(function (c) {
+    if (!/\d/.test(c)) {
+      var sp = document.createElement('div'); sp.className = 'f29-sep'; sp.textContent = c;
+      sp.style.height = H + 'px'; digits.appendChild(sp); return;
+    }
+    place--;
+    var win = document.createElement('div'); win.className = 'f29-win';
+    win.style.width = wW + 'px'; win.style.height = H + 'px';
+    var a = document.createElement('div'), b = document.createElement('div');
+    a.className = b.className = 'f29-it'; a.style.height = b.style.height = H + 'px';
+    win.appendChild(a); win.appendChild(b); digits.appendChild(win);
+    wheels.push({ a: a, b: b, p10: Math.pow(10, place), win: win });
+  });
+  lay();
+  var row = root.querySelector('.f29-row');
+  if (row.offsetWidth > 1700) {
+    var k = 1700 / row.offsetWidth; fn = Math.floor(fn * k); fl = Math.round(fn * 0.42);
+    H = Math.round(fn * 1.02); wW = Math.round(fn * 0.5);
+    wheels.forEach(function (w) { w.win.style.width = wW + 'px'; w.win.style.height = w.a.style.height = w.b.style.height = H + 'px'; });
+    [].slice.call(root.querySelectorAll('.f29-sep')).forEach(function (s) { s.style.height = H + 'px'; });
+    lay();
+  }
+  var ROLL = 1.8;
+  MK.beat(digits, T.T1 + ROLL, { scale: 1.07, up: 0.1, dur: 0.4 });
+  MK.frame(function (t) {
+    var v = target * MK.ease.out2(MK.prog(t, T.T1, ROLL));
+    if (t >= T.T1 + ROLL) v = target;
+    wheels.forEach(function (w) {
+      // 里程表：第 k 位的位置＝floor(v/10^k)＋進位那一下的小數
+      var p = Math.floor(v / w.p10) + Math.max(0, (v % w.p10) - (w.p10 - 1));
+      var base = Math.floor(p), fr = p - base;
+      w.a.textContent = String(base % 10);
+      w.b.textContent = String((base + 1) % 10);
+      w.a.style.transform = 'translateY(' + (-fr * H).toFixed(2) + 'px)';
+      w.b.style.transform = 'translateY(' + ((1 - fr) * H).toFixed(2) + 'px)';
+      w.b.style.visibility = fr > 0.001 ? 'visible' : 'hidden';
+    });
+  });
+});
+</script>
+</div>

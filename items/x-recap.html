@@ -1,0 +1,105 @@
+<!--
+{
+ "id": "x-recap",
+ "name": "回顧牆",
+ "group": "scene",
+ "family": "清單",
+ "layout": "board",
+ "when": "結尾回顧這一集講過的 2–4 件事，每一件前面都有一段畫面可以截圖（例：最後整理一下今天講的四件事，每天讀一章、寫成卡片、串成文章、排進行事曆）：截圖像拍立得一樣集合過來，講到哪一件那張就打勾",
+ "avoid": "前面沒有對得上的畫面改用 t-11-summary 或 x-checklist；超過 4 件請挑 4 件，或改用 t-04a-list；只是列出接下來要講什麼改用 x-scene-example-outline",
+ "limits": ["2–4 件", "標題 ≤ 10 字", "標籤 ≤ 6 字", "第一件離開頭 ≥ 3.3 秒", "每件相隔 ≥ 2.5 秒", "最後一件後 ≥ 4.6 秒"],
+ "binds": [
+  {"key": "T1", "say": "最後整理一下：每天讀一章", "t": 3.3},
+  {"key": "T2", "say": "讀完寫成卡片", "t": 5.8},
+  {"key": "T3", "say": "卡片再串成一篇文章", "t": 8.3},
+  {"key": "T4", "say": "最後把寫作排進行事曆", "t": 10.8}
+ ],
+ "duration": 15.4,
+ "slots": {"標題": "今天講了這 4 件事", "標籤1": "每天讀一章", "標籤2": "寫成卡片", "標籤3": "串成文章", "標籤4": "排進行事曆"},
+ "slot_limits": {"標題": 10, "標籤1": 6, "標籤2": 6, "標籤3": 6, "標籤4": 6},
+ "needs": "每一件要一張截圖（16:9 橫的，建議用講那一段時的完成畫面）。預覽裡的深色小畫面是示意，套用時請 AI 換成你給的圖片；只有 2 或 3 件時，請 AI 刪掉多的拍立得",
+ "source": "custom/x-recap",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "最後一件打勾時一聲 success"
+}
+-->
+<div class="mk-item" data-item="x-recap">
+<style>
+.mk-item[data-item="x-recap"] .rp-lbl{left:80px;top:108px}
+.mk-item[data-item="x-recap"] .rp-pos{position:absolute;width:440px;height:303px}
+.mk-item[data-item="x-recap"] .rp-p1{left:225px;top:246px}
+.mk-item[data-item="x-recap"] .rp-p2{left:755px;top:242px}
+.mk-item[data-item="x-recap"] .rp-p3{left:225px;top:588px}
+.mk-item[data-item="x-recap"] .rp-p4{left:755px;top:584px}
+.mk-item[data-item="x-recap"] .rp-pol{position:absolute;left:0;top:0;width:440px;height:303px;background:#F4F5F7;box-shadow:0 16px 36px rgba(0,0,0,.45);opacity:0}
+.mk-item[data-item="x-recap"] .rp-shot{position:absolute;left:18px;top:18px;width:404px;height:227px;background:#0E1015;overflow:hidden}
+.mk-item[data-item="x-recap"] .rp-shot svg{display:block}
+.mk-item[data-item="x-recap"] .rp-cap{position:absolute;left:0;right:0;top:245px;height:58px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#1A1D24;white-space:nowrap}
+.mk-item[data-item="x-recap"] .rp-ring{position:absolute;left:-6px;top:-6px;width:452px;height:315px;box-shadow:inset 0 0 0 6px var(--g);opacity:0}
+.mk-item[data-item="x-recap"] .rp-ok{position:absolute;right:-26px;top:-26px;width:72px;height:72px;overflow:visible}
+.mk-item[data-item="x-recap"] .rp-ok circle{fill:var(--mark);stroke:#F4F5F7;stroke-width:5}
+.mk-item[data-item="x-recap"] .rp-ok path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:square}
+.mk-item[data-item="x-recap"] .ms-bg{fill:var(--card)}
+.mk-item[data-item="x-recap"] .ms-bar{fill:var(--row)}
+.mk-item[data-item="x-recap"] .ms-sk{fill:var(--sk)}
+.mk-item[data-item="x-recap"] .ms-g{fill:var(--mark)}
+.mk-item[data-item="x-recap"] .ms-lt{fill:var(--g)}
+.mk-item[data-item="x-recap"] .ms-pp{fill:#F4F5F7}
+.mk-item[data-item="x-recap"] .ms-pk{fill:#6E7589}
+</style>
+  <div class="label rp-lbl" data-off="0.3" data-anim="up" data-d="0.45"><span class="k">RECAP</span><span class="rp-title" data-slot="標題">今天講了這 4 件事</span></div>
+  <div class="rp-pos rp-p1"><div class="rp-pol" data-rot="-3" data-dx="-60" data-dy="-30">
+    <div class="rp-shot"><svg width="404" height="227" viewBox="0 0 424 238"><rect class="ms-bg" width="424" height="238"/><rect class="ms-bar" width="424" height="30"/><rect class="ms-sk" x="40" y="58" width="150" height="10"/><rect class="ms-sk" x="40" y="80" width="150" height="10"/><rect class="ms-sk" x="40" y="102" width="130" height="10"/><rect class="ms-sk" x="40" y="124" width="150" height="10"/><rect class="ms-sk" x="40" y="146" width="110" height="10"/><rect class="ms-sk" x="234" y="58" width="150" height="10"/><rect class="ms-lt" x="234" y="80" width="150" height="10"/><rect class="ms-sk" x="234" y="102" width="140" height="10"/><rect class="ms-sk" x="234" y="124" width="150" height="10"/><rect class="ms-bar" x="211" y="46" width="2" height="128"/><rect class="ms-bar" x="40" y="200" width="344" height="10"/><rect class="ms-g" x="40" y="200" width="150" height="10"/></svg></div>
+    <span class="rp-cap" data-slot="標籤1">每天讀一章</span><i class="rp-ring"></i>
+    <svg class="rp-ok" viewBox="0 0 72 72"><circle cx="36" cy="36" r="33"/><path d="M21 37 L31 47 L52 25"/></svg></div></div>
+  <div class="rp-pos rp-p2"><div class="rp-pol" data-rot="2.5" data-dx="60" data-dy="-30">
+    <div class="rp-shot"><svg width="404" height="227" viewBox="0 0 424 238"><rect class="ms-bg" width="424" height="238"/><rect class="ms-bar" width="424" height="30"/><rect class="ms-pp" x="102" y="52" width="220" height="150"/><rect class="ms-g" x="102" y="52" width="220" height="28"/><rect class="ms-pk" x="120" y="96" width="180" height="9"/><rect class="ms-pk" x="120" y="116" width="170" height="9"/><rect class="ms-pk" x="120" y="136" width="184" height="9"/><rect class="ms-pk" x="120" y="156" width="120" height="9"/><rect class="ms-lt" x="120" y="180" width="54" height="12"/><rect class="ms-lt" x="182" y="180" width="54" height="12"/></svg></div>
+    <span class="rp-cap" data-slot="標籤2">寫成卡片</span><i class="rp-ring"></i>
+    <svg class="rp-ok" viewBox="0 0 72 72"><circle cx="36" cy="36" r="33"/><path d="M21 37 L31 47 L52 25"/></svg></div></div>
+  <div class="rp-pos rp-p3"><div class="rp-pol" data-rot="2" data-dx="-60" data-dy="30">
+    <div class="rp-shot"><svg width="404" height="227" viewBox="0 0 424 238"><rect class="ms-bg" width="424" height="238"/><rect class="ms-bar" width="424" height="30"/><rect class="ms-bar" x="0" y="30" width="110" height="208"/><rect class="ms-sk" x="16" y="50" width="78" height="22"/><rect class="ms-g" x="16" y="80" width="78" height="22"/><rect class="ms-sk" x="16" y="110" width="78" height="22"/><rect class="ms-lt" x="136" y="52" width="200" height="16"/><rect class="ms-sk" x="136" y="86" width="260" height="9"/><rect class="ms-sk" x="136" y="104" width="250" height="9"/><rect class="ms-sk" x="136" y="122" width="262" height="9"/><rect class="ms-sk" x="136" y="152" width="240" height="9"/><rect class="ms-sk" x="136" y="170" width="256" height="9"/><rect class="ms-sk" x="136" y="188" width="180" height="9"/></svg></div>
+    <span class="rp-cap" data-slot="標籤3">串成文章</span><i class="rp-ring"></i>
+    <svg class="rp-ok" viewBox="0 0 72 72"><circle cx="36" cy="36" r="33"/><path d="M21 37 L31 47 L52 25"/></svg></div></div>
+  <div class="rp-pos rp-p4"><div class="rp-pol" data-rot="-2" data-dx="60" data-dy="30">
+    <div class="rp-shot"><svg width="404" height="227" viewBox="0 0 424 238"><rect class="ms-bg" width="424" height="238"/><rect class="ms-bar" width="424" height="30"/><rect class="ms-bar" x="24" y="46" width="52" height="40"/><rect class="ms-bar" x="80" y="46" width="52" height="40"/><rect class="ms-g" x="136" y="46" width="52" height="40"/><rect class="ms-bar" x="192" y="46" width="52" height="40"/><rect class="ms-bar" x="248" y="46" width="52" height="40"/><rect class="ms-bar" x="304" y="46" width="52" height="40"/><rect class="ms-bar" x="360" y="46" width="40" height="40"/><rect class="ms-bar" x="24" y="92" width="52" height="40"/><rect class="ms-bar" x="80" y="92" width="52" height="40"/><rect class="ms-bar" x="136" y="92" width="52" height="40"/><rect class="ms-g" x="192" y="92" width="52" height="40"/><rect class="ms-bar" x="248" y="92" width="52" height="40"/><rect class="ms-bar" x="304" y="92" width="52" height="40"/><rect class="ms-bar" x="360" y="92" width="40" height="40"/><rect class="ms-g" x="24" y="138" width="52" height="40"/><rect class="ms-bar" x="80" y="138" width="52" height="40"/><rect class="ms-bar" x="136" y="138" width="52" height="40"/><rect class="ms-bar" x="192" y="138" width="52" height="40"/><rect class="ms-g" x="248" y="138" width="52" height="40"/><rect class="ms-bar" x="304" y="138" width="52" height="40"/><rect class="ms-bar" x="360" y="138" width="40" height="40"/><rect class="ms-bar" x="24" y="184" width="52" height="40"/><rect class="ms-bar" x="80" y="184" width="52" height="40"/><rect class="ms-g" x="136" y="184" width="52" height="40"/><rect class="ms-bar" x="192" y="184" width="52" height="40"/><rect class="ms-bar" x="248" y="184" width="52" height="40"/><rect class="ms-bar" x="304" y="184" width="52" height="40"/><rect class="ms-bar" x="360" y="184" width="40" height="40"/></svg></div>
+    <span class="rp-cap" data-slot="標籤4">排進行事曆</span><i class="rp-ring"></i>
+    <svg class="rp-ok" viewBox="0 0 72 72"><circle cx="36" cy="36" r="33"/><path d="M21 37 L31 47 L52 25"/></svg></div></div>
+<script>
+MK.scene(function (T, root) {
+  var pols = [].slice.call(root.querySelectorAll('.rp-pol'));
+  var keys = ['T1', 'T2', 'T3', 'T4'].filter(function (k) { return T[k] !== undefined; });
+  var n = Math.min(pols.length, keys.length);
+  for (var j = n; j < pols.length; j++) pols[j].parentNode.style.display = 'none';
+  pols = pols.slice(0, n);
+  var at = keys.map(function (k) { return T[k] - 0.1; });             // 每一件提早 0.1 秒聚焦
+  var back = Math.min(T[keys[n - 1]] + 2.0, T.END - 1.6);              // 最後一件講完 2 秒回均衡
+  MK.chars('.rp-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  pols.forEach(function (p, i) {
+    var rot = +p.getAttribute('data-rot'), dx = +p.getAttribute('data-dx'), dy = +p.getAttribute('data-dy');
+    var ring = p.querySelector('.rp-ring'), ok = p.querySelector('.rp-ok'), a0 = T.T0 + 0.8 + i * 0.12;
+    // 聚焦：講到第幾件（-1＝還沒講）；還沒講到的退焦 0.42，講過的留著
+    function lvl(t) {
+      var c = -1; for (var b = 0; b < n; b++) if (t >= at[b]) c = b;
+      var tg = function (c2) { return c2 < 0 || i <= c2 ? 1 : 0.42; };
+      var fo = function (c2) { return c2 === i ? 1 : 0; };
+      var k = c < 0 ? 1 : MK.ease.inOut2(MK.prog(t, at[c], 0.35));
+      var v = MK.lerp(tg(c - 1), tg(c), k), f = MK.lerp(fo(c - 1), fo(c), k);
+      var bk = MK.ease.inOut2(MK.prog(t, back, 0.5));
+      return [MK.lerp(v, 1, bk), f * (1 - bk)];
+    }
+    MK.frame(function (t) {
+      // 開場：從自己那一側飛進來合影（位移 ≤ 60px，0.9 秒）
+      var q = MK.prog(t, a0, 0.9), e = MK.ease.out3(q), L = lvl(t);
+      p.style.opacity = MK.clamp(q * 2.5).toFixed(4);
+      p.style.transform = 'translate(' + ((1 - e) * dx).toFixed(2) + 'px,' + ((1 - e) * dy).toFixed(2) + 'px) rotate(' + rot + 'deg) scale(' + (1 + 0.03 * L[1]).toFixed(4) + ')';
+      p.style.filter = L[0] >= 0.999 ? '' : 'opacity(' + L[0].toFixed(4) + ')';
+      p.style.zIndex = L[1] > 0.5 ? '2' : '1';
+      ring.style.opacity = L[1].toFixed(4);
+    });
+    // 講到那一件：打勾徽章蓋下來 → ＋0.1 描勾
+    MK.press(ok, T[keys[i]], { from: 1.8, dur: 0.2, rot: 0 });
+    MK.draw(ok.querySelector('path'), T[keys[i]] + 0.1, { dur: 0.3 });
+  });
+});
+</script>
+</div>

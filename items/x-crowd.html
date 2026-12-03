@@ -1,0 +1,87 @@
+<!--
+{
+ "id": "x-crowd",
+ "name": "人群比例",
+ "group": "scene",
+ "family": "數字",
+ "layout": "board",
+ "when": "講「10 個人裡有幾個」的比例，想讓觀眾看到人（例：10 個買了線上課的人，真的看完的只有 3 個）",
+ "avoid": "只是百分比、沒有「人」的意思改用 x-ring；兩群人比快慢改用 x-crowd-queue；人數超過 10 個不適合這支",
+ "limits": ["固定 10 人", "標題 ≤ 10 字", "人數只寫 0–10 的數字", "兩個說明各 ≤ 7 字", "結論 ≤ 8 字（選用）", "第 1 句離開頭 ≥ 1.5 秒", "每句相隔 ≥ 2.6 秒", "最後一句後 ≥ 2.8 秒"],
+ "binds": [
+  {"key": "T1", "say": "10 個買了線上課的人", "t": 1.5},
+  {"key": "T2", "say": "真的把課看完的，只有 3 個", "t": 4.1},
+  {"key": "T3", "say": "所以設計課程，要先顧好完課率", "t": 6.7}
+ ],
+ "duration": 9.6,
+ "slots": {"標題": "買課的 10 個人", "總數說明": "買了線上課", "人數": "3", "人數說明": "真的有看完", "結論": "先顧好完課率"},
+ "slot_limits": {"標題": 10, "總數說明": 7, "人數": 2, "人數說明": 7, "結論": 8},
+ "needs": "人數換成幾，就會有幾個人變藍；沒有結論那句時，請 AI 刪掉右上角的結論膠囊",
+ "source": "custom/x-crowd",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "那幾個人換色時一聲 impact"
+}
+-->
+<div class="mk-item" data-item="x-crowd">
+<style>
+.mk-item[data-item="x-crowd"] .xw-lab{left:80px;top:108px}
+.mk-item[data-item="x-crowd"] .xw-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="x-crowd"] .xw-pillw{position:absolute;right:50px;top:40px;display:flex}
+.mk-item[data-item="x-crowd"] .xw-pill{position:relative;height:72px;padding:0 32px;border-radius:36px;font-size:36px}
+.mk-item[data-item="x-crowd"] .xw-row{position:absolute;left:50px;top:175px;width:1160px;height:200px;display:flex;justify-content:space-between}
+.mk-item[data-item="x-crowd"] .xw-p{position:relative;width:104px;height:200px}
+.mk-item[data-item="x-crowd"] .xw-p svg.i{position:absolute;left:-23px;top:0;font-size:150px}
+.mk-item[data-item="x-crowd"] .xw-p .xw-hot{color:var(--g);opacity:0}
+.mk-item[data-item="x-crowd"] .xw-stat{position:absolute;top:470px;display:flex;align-items:flex-end;gap:26px}
+.mk-item[data-item="x-crowd"] .xw-s1{left:60px}
+.mk-item[data-item="x-crowd"] .xw-s2{left:660px}
+.mk-item[data-item="x-crowd"] .xw-num{font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;font-size:200px;line-height:.8;padding-top:20px}
+.mk-item[data-item="x-crowd"] .xw-s1 .xw-num{color:var(--ink)}
+.mk-item[data-item="x-crowd"] .xw-cap{display:flex;flex-direction:column;gap:6px;padding-bottom:10px}
+.mk-item[data-item="x-crowd"] .xw-unit{font-size:48px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-crowd"] .xw-desc{font-size:36px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.mk-item[data-item="x-crowd"] .xw-s2 .xw-desc{color:var(--g)}
+</style>
+  <div class="label xw-lab" data-off="0.2" data-anim="up"><span class="k">PEOPLE</span><span class="xw-title" data-slot="標題">買課的 10 個人</span></div>
+  <div class="card xw-card" data-off="0" data-anim="up" data-d="0.5">
+    <div class="xw-pillw" data-bind="T3" data-off="0" data-anim="pop" data-d="0.4"><div class="mk-cap mk-g xw-pill"><span class="xw-pt" data-slot="結論">先顧好完課率</span></div></div>
+    <div class="xw-row">
+      <i class="xw-p"><svg class="i mk-man"><use href="#mk-person"/></svg><svg class="i xw-hot"><use href="#mk-person"/></svg></i>
+      <i class="xw-p"><svg class="i mk-man"><use href="#mk-person"/></svg><svg class="i xw-hot"><use href="#mk-person"/></svg></i>
+      <i class="xw-p"><svg class="i mk-man"><use href="#mk-person"/></svg><svg class="i xw-hot"><use href="#mk-person"/></svg></i>
+      <i class="xw-p"><svg class="i mk-man"><use href="#mk-person"/></svg><svg class="i xw-hot"><use href="#mk-person"/></svg></i>
+      <i class="xw-p"><svg class="i mk-man"><use href="#mk-person"/></svg><svg class="i xw-hot"><use href="#mk-person"/></svg></i>
+      <i class="xw-p"><svg class="i mk-man"><use href="#mk-person"/></svg><svg class="i xw-hot"><use href="#mk-person"/></svg></i>
+      <i class="xw-p"><svg class="i mk-man"><use href="#mk-person"/></svg><svg class="i xw-hot"><use href="#mk-person"/></svg></i>
+      <i class="xw-p"><svg class="i mk-man"><use href="#mk-person"/></svg><svg class="i xw-hot"><use href="#mk-person"/></svg></i>
+      <i class="xw-p"><svg class="i mk-man"><use href="#mk-person"/></svg><svg class="i xw-hot"><use href="#mk-person"/></svg></i>
+      <i class="xw-p"><svg class="i mk-man"><use href="#mk-person"/></svg><svg class="i xw-hot"><use href="#mk-person"/></svg></i>
+    </div>
+    <div class="xw-stat xw-s1" data-bind="T1" data-off="0" data-anim="pop" data-d="0.4"><span class="xw-num xw-n1">10</span><span class="xw-cap"><span class="xw-unit">人</span><span class="xw-desc xw-d1" data-slot="總數說明">買了線上課</span></span></div>
+    <div class="xw-stat xw-s2" data-bind="T2" data-off="0" data-anim="pop" data-d="0.4"><span class="xw-num mk-bignum xw-n2" data-slot="人數">3</span><span class="xw-cap"><span class="xw-unit">人</span><span class="xw-desc xw-d2" data-slot="人數說明">真的有看完</span></span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var ps = [].slice.call(root.querySelectorAll('.xw-p'));
+  var hot = Math.max(0, Math.min(10, parseInt(root.querySelector('.xw-n2').textContent, 10) || 0));
+  MK.chars('.xw-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  // T1：10 個小人每 0.08 秒彈出一個、數字從 0 數到 10、說明逐字上浮
+  MK.count('.xw-n1', T.T1, { from: 0, to: 10, dur: 0.8 });
+  MK.chars('.xw-d1', T.T1 + 0.15, { mode: 'rise', stagger: 0.045 });
+  // T2：那幾個人的身體每 0.08 秒換成藍色一個、其他人淡到 0.35、數字從 0 數上去
+  MK.count('.xw-n2', T.T2, { from: 0, to: hot, dur: 0.6 });
+  MK.chars('.xw-d2', T.T2 + 0.15, { mode: 'rise', stagger: 0.045 });
+  ps.forEach(function (p, i) {
+    var a = T.T1 + i * 0.08, h = p.querySelector('.xw-hot');
+    MK.frame(function (t) {
+      var k = MK.ease.back(MK.prog(t, a, 0.35));
+      p.style.opacity = t < a ? '0' : Math.min(1, MK.prog(t, a, 0.15)).toFixed(3);
+      p.style.transform = 'scale(' + (0.5 + 0.5 * k).toFixed(4) + ')';
+      if (i < hot) h.style.opacity = MK.prog(t, T.T2 + i * 0.08, 0.25).toFixed(3);
+      else p.style.filter = 'opacity(' + (1 - 0.65 * MK.ease.inOut2(MK.prog(t, T.T2, 0.35))).toFixed(3) + ')';
+    });
+  });
+  if (T.T3 !== undefined) MK.chars('.xw-pt', T.T3 + 0.12, { mode: 'drop', stagger: 0.035 });
+});
+</script>
+</div>

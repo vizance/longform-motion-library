@@ -1,0 +1,67 @@
+<!--
+{
+ "id": "fx-16",
+ "name": "膠帶交叉",
+ "group": "fx",
+ "family": "FLOW",
+ "layout": "full",
+ "when": "提醒注意事項、「動手前先注意」這類要停下來的時刻：兩條封鎖線膠帶交叉成 X，各自往反方向一直流動（例：先備份再動手）",
+ "avoid": "只是一般的段落標題改用 fx-12；要逐條列出注意事項改用 x-warnings；做錯的做法要被劃掉改用 x-fix；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["提醒語 ≤ 8 字", "整段 3–4 秒（每 4 秒循環一輪，可以更長）", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "改檔案之前記得一件事：先備份再動手", "t": 0.3}
+ ],
+ "duration": 4.0,
+ "slots": {"提醒語": "先備份再動手"},
+ "slot_limits": {"提醒語": 8},
+ "source": "fx/effects/fx-16-tape-cross",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "膠帶出現時一聲 alert（警告語氣）或 impact",
+ "needs": "預設是藍色膠帶（提醒）。真的是「千萬不要」「踩雷」這種警告或否定時，可以請 AI 換成警告色：深色膠帶配桃紅字與桃紅邊線"
+}
+-->
+<div class="mk-item" data-item="fx-16">
+<style>
+.mk-item[data-item="fx-16"] .f16-src{display:none}
+.mk-item[data-item="fx-16"] .f16-tape{position:absolute;left:-400px;top:455px;width:2720px;height:170px;overflow:hidden;background:var(--mark);color:#fff;transform-origin:50% 50%;box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.mk-item[data-item="fx-16"] .f16-tape::before,.mk-item[data-item="fx-16"] .f16-tape::after{content:"";position:absolute;left:0;right:0;height:3px;background:#fff;z-index:1}
+.mk-item[data-item="fx-16"] .f16-tape::before{top:9px}
+.mk-item[data-item="fx-16"] .f16-tape::after{bottom:9px}
+.mk-item[data-item="fx-16"] .f16-a{transform:rotate(-14deg)}
+.mk-item[data-item="fx-16"] .f16-b{transform:rotate(14deg)}
+.mk-item[data-item="fx-16"] .f16-row{position:absolute;left:0;top:0;height:170px;display:flex;align-items:center;white-space:nowrap;font-weight:900;line-height:1}
+.mk-item[data-item="fx-16"] .f16-u{flex:0 0 auto;display:block;white-space:nowrap}
+.mk-item[data-item="fx-16"] .f16-warn .f16-tape{background:var(--card);color:var(--pt)}
+.mk-item[data-item="fx-16"] .f16-warn .f16-tape::before,.mk-item[data-item="fx-16"] .f16-warn .f16-tape::after{background:var(--pt)}
+</style>
+  <span class="f16-src" data-slot="提醒語">先備份再動手</span>
+  <div class="f16-flow" data-mk-flow>
+    <div class="f16-tape f16-b"><div class="f16-row"></div></div>
+    <div class="f16-tape f16-a"><div class="f16-row"></div></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 兩條膠帶以 ±14 度交叉成 X，上下各有一條白色細邊線，帶上的字各自往反方向流動。
+  // 每 4 秒每條剛好走整數個「提醒語・」，示範重播時頭尾一樣。
+  // 警告版：在 f16-flow 加上 f16-warn，膠帶變深底、字與邊線變桃紅。
+  var txt = root.querySelector('.f16-src').textContent.trim() + '・';
+  var P = 4, W = 2720;
+  var rows = [].slice.call(root.querySelectorAll('.f16-row')).map(function (row, i) {
+    row.style.fontSize = '100px';
+    var probe = document.createElement('span'); probe.className = 'f16-u'; probe.textContent = txt; row.appendChild(probe);
+    var U = Math.ceil(probe.offsetWidth); row.removeChild(probe);
+    var v = i ? 300 : 380, per = Math.max(1, Math.round(v * P / U)) * U;
+    var n = Math.ceil((W + per) / U) + 1;
+    for (var j = 0; j < n; j++) { var u = document.createElement('span'); u.className = 'f16-u'; u.style.width = U + 'px'; u.textContent = txt; row.appendChild(u); }
+    return { el: row, per: per, dir: i ? -1 : 1, ph: -((i * 0.5) % 1) * U };
+  });
+  MK.frame(function (t) {
+    var u = (t - T.T0) / P, f = u - Math.floor(u);
+    rows.forEach(function (r) {
+      var x = r.dir < 0 ? r.ph - f * r.per : r.ph - r.per + f * r.per;
+      r.el.style.transform = 'translateX(' + x.toFixed(2) + 'px)';
+    });
+  });
+});
+</script>
+</div>

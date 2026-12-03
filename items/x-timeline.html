@@ -1,0 +1,111 @@
+<!--
+{
+ "id": "x-timeline",
+ "name": "時間軸逐點前進",
+ "group": "scene",
+ "family": "流程",
+ "layout": "board",
+ "when": "有時間先後的 3–4 個點：年份、階段，或「這集分成三個部分，先…接著…最後…」（2018 開始寫部落格、2020 開始卡片盒、2023 開線上課、今年一人公司）",
+ "avoid": "沒有先後的並列項目改用 t-12-keywords 或 t-04a-list；每一站是一個動作改用 x-process；只有兩個時間點改用 t-04b-compare；同一個數字隨時間變化改用 x-trend",
+ "limits": ["3–4 個點", "標題 ≤ 10 字", "點上的字是 4 位數年份或 ≤ 2 字（例 01、今年）", "說明 ≤ 5 字", "第一個點離開頭 ≥ 3.1 秒", "每個點相隔 ≥ 3 秒", "最後一個點後 ≥ 5.2 秒"],
+ "binds": [
+  {"key": "T1", "say": "2018 年我開始寫部落格", "t": 3.1},
+  {"key": "T2", "say": "2020 年開始用卡片盒做筆記", "t": 6.1},
+  {"key": "T3", "say": "2023 年開了第一門線上課", "t": 9.1},
+  {"key": "T4", "say": "到了今年，變成一人公司", "t": 12.1}
+ ],
+ "duration": 17.3,
+ "slots": {
+  "標題": "我的寫作歷程",
+  "點1": "2018", "說明1": "寫部落格",
+  "點2": "2020", "說明2": "卡片盒",
+  "點3": "2023", "說明3": "開線上課",
+  "點4": "今年", "說明4": "一人公司"
+ },
+ "slot_limits": {"標題": 10, "點1": 4, "說明1": 5, "點2": 4, "說明2": 5, "點3": 4, "說明3": 5, "點4": 4, "說明4": 5},
+ "needs": "只要 3 個點時跟 AI 說「只要 3 個點」，套用時會自動拿掉第 4 個點，剩下的點會自動平均排在軸上",
+ "rows": {"min": 3, "max": 4, "binds": ["T1", "T2", "T3", "T4"]},
+ "source": "custom/x-timeline",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="x-timeline">
+<style>
+.mk-item[data-item="x-timeline"] .xtl-lab{left:80px;top:108px}
+.mk-item[data-item="x-timeline"] .xtl-wire{left:80px;top:200px;width:1260px;height:730px}
+.mk-item[data-item="x-timeline"] .xtl-axis{stroke:var(--sk);stroke-width:6;fill:none}
+.mk-item[data-item="x-timeline"] .xtl-dot{fill:var(--card);stroke:var(--sk);stroke-width:5}
+.mk-item[data-item="x-timeline"] .xtl-prog{left:130px;top:587px;height:6px;width:1px;background:var(--g);transform-origin:left center}
+.mk-item[data-item="x-timeline"] .xtl-pt{position:absolute;top:590px;width:0;height:0}
+.mk-item[data-item="x-timeline"] .xtl-on{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;background:var(--g);box-shadow:0 0 0 6px rgba(139,182,252,.3);opacity:0}
+.mk-item[data-item="x-timeline"] .xtl-tag{position:absolute;left:-120px;top:-196px;width:240px;height:124px}
+.mk-item[data-item="x-timeline"] .xtl-tin{position:absolute;inset:0;background:var(--card);box-shadow:inset 0 0 0 2px var(--g);display:flex;align-items:center;justify-content:center}
+.mk-item[data-item="x-timeline"] .xtl-tin::after{content:"";position:absolute;left:50%;top:100%;margin-left:-2px;width:4px;height:52px;background:var(--g)}
+.mk-item[data-item="x-timeline"] .xtl-tfill{position:absolute;inset:0;background:var(--grad);opacity:0}
+.mk-item[data-item="x-timeline"] .xtl-yr{position:relative;font-family:"DIN Condensed","Noto Sans TC",sans-serif;font-weight:700;font-size:76px;line-height:1;padding-top:8px;white-space:nowrap}
+.mk-item[data-item="x-timeline"] .xtl-desc{position:absolute;left:-150px;top:50px;width:300px;text-align:center;font-size:48px;font-weight:700;white-space:nowrap}
+.mk-item[data-item="x-timeline"] .xtl-head{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px rgba(139,182,252,.35),0 0 24px 8px var(--g)}
+.mk-item[data-item="x-timeline"] .xtl-comet{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px rgba(139,182,252,.35),0 0 26px 8px var(--g);opacity:0}
+</style>
+  <div class="label xtl-lab" data-off="0" data-anim="up" data-d="0.5"><span class="k">TIMELINE</span><span class="xtl-title" data-slot="標題">我的寫作歷程</span></div>
+  <svg class="mk-wire xtl-wire" viewBox="80 200 1260 730">
+    <path class="xtl-axis" d="M130 590 H1290"/>
+    <circle class="xtl-dot" r="16"/><circle class="xtl-dot" r="16"/><circle class="xtl-dot" r="16"/><circle class="xtl-dot" r="16"/>
+  </svg>
+  <div class="mk-abs xtl-prog"></div>
+  <div class="xtl-pt" data-row="1"><div class="xtl-on"></div>
+    <div class="xtl-tag" data-bind="T1" data-off="0" data-anim="up" data-d="0.45"><div class="xtl-tin"><div class="xtl-tfill"></div><span class="xtl-yr" data-slot="點1">2018</span></div></div>
+    <div class="xtl-desc" data-slot="說明1">寫部落格</div></div>
+  <div class="xtl-pt" data-row="2"><div class="xtl-on"></div>
+    <div class="xtl-tag" data-bind="T2" data-off="0" data-anim="up" data-d="0.45"><div class="xtl-tin"><div class="xtl-tfill"></div><span class="xtl-yr" data-slot="點2">2020</span></div></div>
+    <div class="xtl-desc" data-slot="說明2">卡片盒</div></div>
+  <div class="xtl-pt" data-row="3"><div class="xtl-on"></div>
+    <div class="xtl-tag" data-bind="T3" data-off="0" data-anim="up" data-d="0.45"><div class="xtl-tin"><div class="xtl-tfill"></div><span class="xtl-yr" data-slot="點3">2023</span></div></div>
+    <div class="xtl-desc" data-slot="說明3">開線上課</div></div>
+  <div class="xtl-pt" data-row="4"><div class="xtl-on"></div>
+    <div class="xtl-tag" data-bind="T4" data-off="0" data-anim="up" data-d="0.45"><div class="xtl-tin"><div class="xtl-tfill"></div><span class="xtl-yr" data-slot="點4">今年</span></div></div>
+    <div class="xtl-desc" data-slot="說明4">一人公司</div></div>
+  <div class="xtl-comet"></div>
+  <div class="xtl-head" data-bind="T1" data-off="-1.1" data-anim="pop" data-d="0.35"></div>
+<script>
+MK.scene(function (T, root) {
+  var pts = [].slice.call(root.querySelectorAll('.xtl-pt')), n = pts.length;
+  var dots = [].slice.call(root.querySelectorAll('.xtl-dot'));
+  var keys = ['T1', 'T2', 'T3', 'T4'];
+  var at = pts.map(function (p, i) { return T[keys[i]]; });
+  var X0 = 130, X1 = 1290, gap = (X1 - X0) / n;
+  var xs = pts.map(function (p, i) { return Math.round(X0 + gap * (i + 0.5)); });   // 點平均排在軸上
+  pts.forEach(function (p, i) { p.style.left = xs[i] + 'px'; });
+  dots.forEach(function (d, i) { if (i >= n) { d.style.display = 'none'; return; } d.setAttribute('cx', xs[i]); d.setAttribute('cy', 590); });
+  var bal = Math.min(at[n - 1] + 2.6, T.END - 1.6);
+  MK.chars('.xtl-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  // 橫軸帶發光頭畫出來，空心點錯拍描出
+  MK.draw('.xtl-axis', T.T0 + 1.2, { dur: 0.9 });
+  MK.along('.xtl-comet', '.xtl-axis', T.T0 + 1.2, { dur: 0.9, ease: 'inOut2' });
+  dots.forEach(function (d, i) { if (i < n) MK.draw(d, T.T0 + 1.35 + i * 0.15, { dur: 0.5 }); });
+  pts.forEach(function (p, i) {
+    MK.chars(p.querySelector('.xtl-desc'), at[i] + 0.14, { mode: 'rise', stagger: 0.05 });
+    if (i < n - 1) MK.dim(p.querySelector('.xtl-desc'), at[i + 1] + 0.6, { to: 0.5, back: bal });   // 前一點說明退焦
+  });
+  var comet = root.querySelector('.xtl-comet'), head = root.querySelector('.xtl-head'), prog = root.querySelector('.xtl-prog');
+  MK.frame(function (t) {
+    comet.style.opacity = (t >= T.T0 + 1.2 && t <= T.T0 + 2.15 ? 1 : 0).toFixed(0);
+    // 進度：在每個點前 0.5 秒出發，剛好在講到時到點
+    var x = X0;
+    for (var i = 0; i < n; i++) { var from = i ? xs[i - 1] : X0; if (t >= at[i] - 0.5) x = MK.lerp(from, xs[i], MK.ease.inOut2(MK.prog(t, at[i] - 0.5, 0.5))); }
+    head.style.left = x.toFixed(1) + 'px'; head.style.top = '590px';
+    prog.style.transform = 'scaleX(' + Math.max(0, x - X0).toFixed(1) + ')';
+    pts.forEach(function (p, i) {
+      var a = at[i], b = i + 1 < n ? at[i + 1] + 0.6 : bal;
+      var hit = MK.prog(t, a, 0.25), on = p.querySelector('.xtl-on');
+      on.style.opacity = hit.toFixed(3);
+      var rip = t >= a && t < a + 0.6 ? MK.prog(t, a, 0.6) : 0;
+      on.style.transform = 'scale(' + (1 + 0.6 * MK.ease.out3(rip) * (1 - rip)).toFixed(4) + ')';
+      if (i < dots.length) dots[i].style.stroke = t >= a ? 'var(--g)' : '';
+      var f = MK.ease.out3(MK.prog(t, a + 0.6, 0.35)) * (1 - MK.ease.inOut2(MK.prog(t, b, 0.35)));   // 聚焦：站名牌變藍底
+      p.querySelector('.xtl-tfill').style.opacity = f.toFixed(3);
+    });
+  });
+});
+</script>
+</div>

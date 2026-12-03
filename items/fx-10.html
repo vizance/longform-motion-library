@@ -1,0 +1,68 @@
+<!--
+{
+ "id": "fx-10",
+ "name": "直書逆流",
+ "group": "fx",
+ "family": "FLOW",
+ "layout": "full",
+ "when": "沉靜、有東方感的段落標題：主題字直書排成八欄、大小不一，相鄰兩欄一上一下反方向緩緩流動（例：深度閱讀、慢慢想）",
+ "avoid": "語氣輕快或要衝擊感時改用 fx-06 或 fx-04；要前中後有景深層次改用 fx-15；要看清楚一句完整的話改用 t-15-quote-full；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["主題字 ≤ 6 字", "整段 3–4 秒（每 4 秒循環一輪，可以更長）", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "這一段想跟你聊的是深度閱讀", "t": 0.3}
+ ],
+ "duration": 4.0,
+ "slots": {"主題字": "深度閱讀"},
+ "slot_limits": {"主題字": 6},
+ "source": "fx/effects/fx-10-vertical-typography",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="fx-10">
+<style>
+.mk-item[data-item="fx-10"] .f10-src{display:none}
+.mk-item[data-item="fx-10"] .f10-col{position:absolute;top:0;line-height:1;font-weight:900;color:var(--g)}
+.mk-item[data-item="fx-10"] .f10-col.f10-hi{color:var(--ink)}
+.mk-item[data-item="fx-10"] .f10-col.f10-lo{color:var(--mute);font-weight:700}
+.mk-item[data-item="fx-10"] .f10-u{display:block;writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;text-align:center}
+</style>
+  <span class="f10-src" data-slot="主題字">深度閱讀</span>
+  <div class="f10-flow" data-mk-flow></div>
+<script>
+MK.scene(function (T, root) {
+  // 八欄直書，字級大小不一；偶數欄往上、奇數欄往下，各欄速度不同。
+  // 每 4 秒每欄剛好走整數個「主題字・」，示範重播時頭尾一樣。
+  var txt = root.querySelector('.f10-src').textContent.replace(/\s+/g, '') + '・';
+  var flow = root.querySelector('.f10-flow');
+  var P = 4, H = 1080;
+  var COLS = [
+    { fs: 150, v: 150, c: '' }, { fs: 104, v: 210, c: 'f10-hi' },
+    { fs: 190, v: 120, c: '' }, { fs: 120, v: 180, c: 'f10-lo' },
+    { fs: 170, v: 140, c: 'f10-hi' }, { fs: 96, v: 230, c: '' },
+    { fs: 160, v: 160, c: 'f10-lo' }, { fs: 116, v: 195, c: 'f10-hi' }
+  ];
+  var n0 = Array.from(txt).length, k = Math.min(1, 1500 / (190 * n0));
+  var cols = COLS.map(function (c, i) {
+    var fs = Math.max(48, Math.round(c.fs * k)), U = fs * n0;
+    var per = Math.max(1, Math.round(c.v * P / U)) * U;
+    var col = document.createElement('div');
+    col.className = 'f10-col' + (c.c ? ' ' + c.c : '');
+    col.style.cssText = 'width:' + fs + 'px;font-size:' + fs + 'px;left:' + Math.round((i + 0.5) * 1920 / COLS.length - fs / 2) + 'px';
+    var n = Math.ceil((H + per) / U) + 2;
+    for (var j = 0; j < n; j++) {
+      var u = document.createElement('span'); u.className = 'f10-u';
+      u.style.height = U + 'px'; u.style.width = fs + 'px'; u.textContent = txt; col.appendChild(u);
+    }
+    flow.appendChild(col);
+    return { el: col, per: per, U: U, up: i % 2 === 0, ph: -((i * 0.37) % 1) * U };
+  });
+  MK.frame(function (t) {
+    var u = (t - T.T0) / P, f = u - Math.floor(u);
+    cols.forEach(function (c) {
+      var y = c.up ? c.ph - f * c.per : c.ph - c.per + f * c.per;
+      c.el.style.transform = 'translateY(' + y.toFixed(2) + 'px)';
+    });
+  });
+});
+</script>
+</div>

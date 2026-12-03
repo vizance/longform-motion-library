@@ -1,0 +1,64 @@
+<!--
+{
+ "id": "t-04a-list",
+ "name": "全畫面清單",
+ "group": "template",
+ "family": "版面",
+ "layout": "board",
+ "when": "資訊量大的 3–4 項清單，一項一句話，要觀眾一項一項看完（解說板，右下有朱騏小窗）",
+ "avoid": "只有關鍵詞沒有句子改用 t-12-keywords；要比較兩邊改用 t-04b-compare；有先後步驟改用 t-04c-flow；不需要小窗改用 t-04a-list-wide",
+ "limits": ["3–4 項", "標題 ≤ 14 字", "每項 ≤ 18 字", "每項相隔 ≥ 2 秒"],
+ "binds": [
+  {"key": "T1", "say": "第一，用一句話說出這本書在講什麼", "t": 1.6},
+  {"key": "T2", "say": "第二，記下三個讓你停下來的段落", "t": 4.2},
+  {"key": "T3", "say": "第三，挑一個這週就能試的做法", "t": 6.8},
+  {"key": "T4", "say": "最後，寫下一個你想問作者的問題", "t": 9.4}
+ ],
+ "duration": 13.6,
+ "slots": {
+  "標題": "讀完一本書，只留這四件事",
+  "項目1": "一句話說出這本書在講什麼",
+  "項目2": "三個讓你停下來的段落",
+  "項目3": "一個這週就能試的做法",
+  "項目4": "一個想問作者的問題"
+ },
+ "slot_limits": {"標題": 14, "項目1": 18, "項目2": 18, "項目3": 18, "項目4": 18},
+ "needs": "只要 3 項時跟 AI 說「只要 3 項」，套用時會自動拿掉第 4 項",
+ "rows": {"min": 3, "max": 4, "binds": ["T1", "T2", "T3", "T4"]},
+ "source": "scenes/04a-fs-list",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="t-04a-list">
+<style>
+.mk-item[data-item="t-04a-list"] .tl-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="t-04a-list"] .tl-bar{position:absolute;left:0;right:0;top:0;height:124px;background:var(--grad);color:#fff;display:flex;align-items:center;padding:0 52px;font-size:56px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="t-04a-list"] .tl-body{position:absolute;left:52px;right:52px;top:124px;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:54px}
+.mk-item[data-item="t-04a-list"] .tl-row{position:relative;display:flex;align-items:center;gap:30px;font-size:48px;font-weight:700;line-height:1.25;white-space:nowrap}
+.mk-item[data-item="t-04a-list"] .tl-row .mk-li-dot{width:20px;height:20px}
+</style>
+  <div class="card tl-card" data-off="0" data-anim="up" data-d="0.5">
+    <div class="tl-bar"><span class="tl-title" data-slot="標題">讀完一本書，只留這四件事</span></div>
+    <div class="tl-body">
+      <div class="tl-row" data-bind="T1" data-off="0" data-anim="up" data-d="0.45" data-row="1"><i class="mk-li-dot"></i><span data-slot="項目1">一句話說出這本書在講什麼</span></div>
+      <div class="tl-row" data-bind="T2" data-off="0" data-anim="up" data-d="0.45" data-row="2"><i class="mk-li-dot"></i><span data-slot="項目2">三個讓你停下來的段落</span></div>
+      <div class="tl-row" data-bind="T3" data-off="0" data-anim="up" data-d="0.45" data-row="3"><i class="mk-li-dot"></i><span data-slot="項目3">一個這週就能試的做法</span></div>
+      <div class="tl-row" data-bind="T4" data-off="0" data-anim="up" data-d="0.45" data-row="4"><i class="mk-li-dot"></i><span data-slot="項目4">一個想問作者的問題</span></div>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var rows = [].slice.call(root.querySelectorAll('.tl-row'));
+  var keys = ['T1', 'T2', 'T3', 'T4'];
+  MK.chars('.tl-title', T.T0 + 0.35, { mode: 'rise', stagger: 0.03 });
+  // 最後一項講完 2 秒（不晚於結尾前 1.6 秒）全部亮回來
+  var back = Math.min(T[keys[rows.length - 1]] + 2.0, T.END - 1.6);
+  rows.forEach(function (r, i) {
+    var t = T[keys[i]];
+    MK.beat(r.querySelector('.mk-li-dot'), t + 0.2, { scale: 1.5 });
+    // 下一項出現時，這一項退焦，讓眼睛停在新的那一項（同一個元素只掛一次 MK.dim）
+    if (i < rows.length - 1) MK.dim(r, T[keys[i + 1]], { to: 0.5, back: back });
+  });
+});
+</script>
+</div>

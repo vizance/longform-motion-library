@@ -1,0 +1,83 @@
+<!--
+{
+ "id": "fx-28",
+ "name": "拉霸滾輪",
+ "group": "fx",
+ "family": "SWITCH",
+ "layout": "full",
+ "when": "像抽獎一樣揭曉答案：每個字一個直的滾輪高速轉動，由左到右一個一個減速、帶一點回彈停在正確的字（例：每天 15 分鐘、創造閱讀時間）",
+ "avoid": "要公布一個數字從 0 長上來改用 fx-29；要從一句舊的換成新的改用 fx-25；不需要懸念、直接講結論改用 fx-24；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["答案 ≤ 7 格（每個中文字、每個數字各佔一格，空白不算）", "建議 3–5 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "答案是：每天 15 分鐘", "t": 0.8}
+ ],
+ "duration": 4.0,
+ "slots": {"答案": "每天 15 分鐘"},
+ "slot_limits": {"答案": 9},
+ "source": "fx/effects/fx-28-slot-text",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "轉動時一串細的喀啦聲，最後一格停住時一聲 ding"
+}
+-->
+<div class="mk-item" data-item="fx-28">
+<style>
+.mk-item[data-item="fx-28"] .f28-src{display:none}
+.mk-item[data-item="fx-28"] .f28-row{position:absolute;left:960px;top:540px;display:flex;align-items:center;transform:translate(-50%,-50%)}
+.mk-item[data-item="fx-28"] .f28-win{position:relative;flex:none;overflow:hidden;background:var(--card);border-radius:12px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),0 16px 34px rgba(0,0,0,.4)}
+.mk-item[data-item="fx-28"] .f28-it{position:absolute;left:0;top:0;width:100%;display:flex;align-items:center;justify-content:center;color:var(--ink);font-weight:900;line-height:1;white-space:pre}
+.mk-item[data-item="fx-28"] .f28-shade{position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(180deg,rgba(14,16,21,.85) 0%,rgba(14,16,21,0) 26%,rgba(14,16,21,0) 74%,rgba(14,16,21,.85) 100%)}
+</style>
+  <span class="f28-src" data-slot="答案">每天 15 分鐘</span>
+  <div class="f28-row" data-overlap="ok"></div>
+<script>
+MK.scene(function (T, root) {
+  // 一格一個滾輪：講到前 0.5 秒一起開始轉，第 1 格轉 0.9 秒、之後每格多轉 0.2 秒，衝過頭一點再退回來停在正確的字，停住後變藍色；
+  // 轉得快時字有一點上下模糊。滾輪上的亂字用固定種子算
+  var row = root.querySelector('.f28-row');
+  var TX = Array.from(root.querySelector('.f28-src').textContent.replace(/\s+/g, ''));
+  var N = Math.max(TX.length, 1);
+  var f = Math.min(220, Math.floor(1700 / (1.06 * N)));
+  var cw = 2 * Math.round(f * 0.5), H = Math.round(f * 1.3), gap = 2 * Math.round(f * 0.05);
+  var LATIN = '0123456789';
+  var CJK = '讀寫卡片筆記時間專案課程想法輸出整理書頁天週月分鐘';
+  function isCJK(c) { return c.codePointAt(0) >= 0x2e80; }
+  function rnd(a, b) { var x = Math.sin(a * 12.9898 + b * 78.233 + 3.1) * 43758.5453; return x - Math.floor(x); }
+  var S0 = T.T1 - 0.5;
+  var reels = TX.map(function (target, i) {
+    var win = document.createElement('div');
+    win.className = 'f28-win';
+    win.style.cssText = 'width:' + cw + 'px;height:' + H + 'px;margin:0 ' + gap / 2 + 'px;font-size:' + Math.round(f * 0.84) + 'px';
+    var K = Math.min(10 + 2 * i, 22);
+    var pool = isCJK(target) ? CJK : (/[0-9]/.test(target) ? LATIN : LATIN + 'ABCDEFGHJKLMNPRSTUVWXYZ');
+    var seq = [' '];
+    for (var k = 1; k < K; k++) seq.push(pool[Math.floor(rnd(i + 1, k) * pool.length)]);
+    seq.push(target, pool[Math.floor(rnd(i + 1, 99) * pool.length)]);
+    var a = document.createElement('div'), b = document.createElement('div');
+    a.className = b.className = 'f28-it'; a.style.height = b.style.height = H + 'px';
+    var sh = document.createElement('div'); sh.className = 'f28-shade';
+    win.appendChild(a); win.appendChild(b); win.appendChild(sh); row.appendChild(win);
+    return { a: a, b: b, seq: seq, K: K, dur: 0.9 + 0.2 * i };
+  });
+  // 轉到目標後多衝 0.3 格再退回來停住（回彈的幅度固定，不跟著轉的圈數變大）
+  function pos(r, t) {
+    var p = MK.prog(t, S0, r.dur);
+    if (p < 0.85) return (r.K + 0.3) * MK.ease.out3(p / 0.85);
+    return r.K + 0.3 - 0.3 * MK.ease.inOut2((p - 0.85) / 0.15);
+  }
+  MK.frame(function (t) {
+    reels.forEach(function (r) {
+      var p = Math.max(0, pos(r, t)), base = Math.floor(p), fr = p - base;
+      var v = Math.abs(pos(r, t + 0.02) - pos(r, t - 0.02)) / 0.04;   // 每秒轉幾格
+      var blur = Math.min(5, v * 0.25);
+      r.a.textContent = r.seq[Math.min(base, r.seq.length - 1)];
+      r.b.textContent = r.seq[Math.min(base + 1, r.seq.length - 1)];
+      r.a.style.transform = 'translateY(' + (-fr * H).toFixed(2) + 'px)';
+      r.b.style.transform = 'translateY(' + ((1 - fr) * H).toFixed(2) + 'px)';
+      r.b.style.visibility = fr > 0.001 ? 'visible' : 'hidden';
+      r.a.style.color = t >= S0 + r.dur ? 'var(--g)' : '';
+      r.a.style.filter = r.b.style.filter = blur > 0.3 ? 'blur(' + blur.toFixed(2) + 'px)' : '';
+    });
+  });
+});
+</script>
+</div>

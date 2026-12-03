@@ -1,0 +1,118 @@
+<!--
+{
+ "id": "x-process-trace",
+ "name": "流程：電路板",
+ "group": "scene",
+ "family": "流程",
+ "layout": "board",
+ "when": "講一則資料、一個想法一路經過幾個工具，3–4 站（靈感先記在手機，進收件匣，整理成卡片，最後變成草稿）",
+ "avoid": "一般的工作步驟改用 x-process；資料會分岔或回傳改用 x-architecture；做完又回到第一步改用 x-process-loop；超過 4 站改用 t-04a-list",
+ "limits": ["3–4 站", "標題 ≤ 10 字", "站名 ≤ 4 字", "第一站離開頭 ≥ 2.8 秒", "每站相隔 ≥ 2.8 秒", "最後一站後 ≥ 6 秒"],
+ "binds": [
+  {"key": "T1", "say": "靈感先隨手記在手機", "t": 2.8},
+  {"key": "T2", "say": "晚上統一丟進收件匣", "t": 5.6},
+  {"key": "T3", "say": "週末整理成卡片盒的卡片", "t": 8.4},
+  {"key": "T4", "say": "要寫的時候直接組成草稿", "t": 11.2}
+ ],
+ "duration": 17.2,
+ "slots": {
+  "標題": "一則靈感的路線",
+  "站1": "手機",
+  "站2": "收件匣",
+  "站3": "卡片盒",
+  "站4": "草稿"
+ },
+ "slot_limits": {"標題": 10, "站1": 4, "站2": 4, "站3": 4, "站4": 4},
+ "needs": "每顆晶片上的小圖示是示範用（手機、收件匣、卡片、草稿），換主題時請 AI 換成相符的圖示；只要 3 站時，請 AI 刪掉第 4 顆晶片和最後一段走線",
+ "source": "custom/x-process-trace",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="x-process-trace">
+<style>
+.mk-item[data-item="x-process-trace"] .xt-lab{left:80px;top:108px}
+.mk-item[data-item="x-process-trace"] .xt-wire{left:80px;top:200px;width:1260px;height:730px}
+.mk-item[data-item="x-process-trace"] .xt-wire .mk-link{stroke-width:5}
+.mk-item[data-item="x-process-trace"] .xt-pad{fill:var(--sk)}
+.mk-item[data-item="x-process-trace"] .xt-chip{position:absolute;width:230px;height:190px}
+.mk-item[data-item="x-process-trace"] .xt-in{position:absolute;inset:0;background:var(--card);box-shadow:inset 0 0 0 2px var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.mk-item[data-item="x-process-trace"] .xt-in::before,.mk-item[data-item="x-process-trace"] .xt-in::after{content:"";position:absolute;left:26px;right:26px;height:14px;background:repeating-linear-gradient(90deg,var(--sk) 0 10px,transparent 10px 26px)}
+.mk-item[data-item="x-process-trace"] .xt-in::before{top:-14px}
+.mk-item[data-item="x-process-trace"] .xt-in::after{bottom:-14px}
+.mk-item[data-item="x-process-trace"] .xt-fill{position:absolute;inset:0;background:var(--grad);opacity:0}
+.mk-item[data-item="x-process-trace"] .xt-led{position:absolute;right:16px;top:16px;width:16px;height:16px;border-radius:50%;background:var(--n);box-shadow:inset 0 0 0 2px var(--sk)}
+.mk-item[data-item="x-process-trace"] .xt-led i{position:absolute;inset:-2px;border-radius:50%;background:var(--g);box-shadow:0 0 14px 4px var(--g);opacity:0}
+.mk-item[data-item="x-process-trace"] .xt-rip{position:absolute;inset:0;box-shadow:0 0 0 3px var(--g);opacity:0}
+.mk-item[data-item="x-process-trace"] .xt-ic{position:relative;font-size:64px;color:var(--m)}
+.mk-item[data-item="x-process-trace"] .xt-name{position:relative;font-size:48px;font-weight:900;line-height:1.15;white-space:nowrap;color:var(--ink)}
+.mk-item[data-item="x-process-trace"] .xt-comet{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px rgba(139,182,252,.35),0 0 26px 8px var(--g);opacity:0}
+</style>
+  <div class="label xt-lab" data-off="0" data-anim="up" data-d="0.5"><span class="k">SIGNAL PATH</span><span class="xt-title" data-slot="標題">一則靈感的路線</span></div>
+  <svg class="mk-wire xt-wire" viewBox="80 200 1260 730">
+    <g class="xt-pre" data-off="1.2" data-anim="fade" data-d="0.5">
+      <path class="mk-link mk-dash mk-n" d="M330 395 H383 V695 H437 M667 695 H720 V395 H773 M1003 395 H1056 V695 H1110"/>
+      <circle class="xt-pad" cx="383" cy="395" r="8"/><circle class="xt-pad" cx="383" cy="695" r="8"/>
+      <circle class="xt-pad" cx="720" cy="695" r="8"/><circle class="xt-pad" cx="720" cy="395" r="8"/>
+      <circle class="xt-pad" cx="1056" cy="395" r="8"/><circle class="xt-pad" cx="1056" cy="695" r="8"/>
+    </g>
+    <path class="mk-link xt-seg" d="M330 395 H383 V695 H437"/>
+    <path class="mk-link xt-seg" d="M667 695 H720 V395 H773"/>
+    <path class="mk-link xt-seg" d="M1003 395 H1056 V695 H1110"/>
+  </svg>
+  <div class="xt-chip" style="left:100px;top:300px" data-off="0.7" data-anim="pop" data-d="0.5"><div class="xt-in"><div class="xt-fill"></div><div class="xt-rip"></div><div class="xt-led"><i></i></div>
+    <svg class="i xt-ic" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10.5 18.5h3"/></svg>
+    <span class="xt-name" data-slot="站1">手機</span></div></div>
+  <div class="xt-chip" style="left:437px;top:600px" data-off="0.82" data-anim="pop" data-d="0.5"><div class="xt-in"><div class="xt-fill"></div><div class="xt-rip"></div><div class="xt-led"><i></i></div>
+    <svg class="i xt-ic" viewBox="0 0 24 24"><path d="M3 13.5 5.5 4h13l2.5 9.5V20H3z"/><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"/></svg>
+    <span class="xt-name" data-slot="站2">收件匣</span></div></div>
+  <div class="xt-chip" style="left:773px;top:300px" data-off="0.94" data-anim="pop" data-d="0.5"><div class="xt-in"><div class="xt-fill"></div><div class="xt-rip"></div><div class="xt-led"><i></i></div>
+    <svg class="i xt-ic" viewBox="0 0 24 24"><path d="M3 9h18v12H3z"/><path d="M6 9V5h12v4M8.5 5V2.5h7V5"/><path d="M9 14h6"/></svg>
+    <span class="xt-name" data-slot="站3">卡片盒</span></div></div>
+  <div class="xt-chip" style="left:1110px;top:600px" data-off="1.06" data-anim="pop" data-d="0.5"><div class="xt-in"><div class="xt-fill"></div><div class="xt-rip"></div><div class="xt-led"><i></i></div>
+    <svg class="i xt-ic" viewBox="0 0 24 24"><path d="M14 2.5H5v19h14V7.5z"/><path d="M14 2.5v5h5M8 12h8M8 16h5"/></svg>
+    <span class="xt-name" data-slot="站4">草稿</span></div></div>
+  <div class="xt-comet"></div><div class="xt-comet"></div><div class="xt-comet"></div>
+<script>
+MK.scene(function (T, root) {
+  var ch = [].slice.call(root.querySelectorAll('.xt-chip'));
+  var segs = [].slice.call(root.querySelectorAll('.xt-seg'));
+  var comets = [].slice.call(root.querySelectorAll('.xt-comet'));
+  var keys = ['T1', 'T2', 'T3', 'T4'];
+  var at = ch.map(function (c, i) { return T[keys[i]]; });
+  var n = ch.length, last = at[n - 1], bal = Math.min(last + 2.6, T.END - 2.4);   // 講完 2.6 秒回均衡，同時一道光跑完全程
+  MK.chars('.xt-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  ch.forEach(function (c, i) {
+    MK.draw(c.querySelector('.xt-ic'), T.T0 + 0.85 + i * 0.12, { dur: 0.7 });
+    MK.dim(c, T.T0 + 1.7, { to: 0.45, back: at[i] - 0.1 });   // 預覽態，講到才亮
+    var inn = c.querySelector('.xt-in');
+    if (i === 0) inn.style.transformOrigin = 'left center';
+    if (i === n - 1) inn.style.transformOrigin = 'right center';
+  });
+  segs.forEach(function (p, j) {
+    if (j + 1 >= n) { p.style.display = 'none'; comets[j].style.display = 'none'; return; }
+    MK.draw(p, at[j + 1] - 0.85, { dur: 0.75 });
+    MK.along(comets[j], p, at[j + 1] - 0.85, { dur: 0.75, ease: 'inOut2' });
+    MK.along(comets[j], p, bal + 0.3 * j, { dur: 0.3, ease: 'linear' });     // 收尾：光沿全部走線接力跑一次
+  });
+  function win(t, a, d) { return t >= a && t <= a + d ? Math.min(1, (t - a) / 0.08, (a + d - t) / 0.1) : 0; }
+  MK.frame(function (t) {
+    comets.forEach(function (c, j) {
+      if (j + 1 >= n) return;
+      c.style.opacity = Math.max(win(t, at[j + 1] - 0.85, 0.8), win(t, bal + 0.3 * j, 0.32)).toFixed(3);
+    });
+    ch.forEach(function (c, i) {
+      var a = at[i], b = i + 1 < n ? at[i + 1] : bal;
+      var on1 = MK.ease.out3(MK.prog(t, a, 0.3)) * (1 - MK.ease.inOut2(MK.prog(t, b, 0.35)));
+      var inn = c.querySelector('.xt-in');
+      inn.querySelector('.xt-fill').style.opacity = on1.toFixed(3);
+      inn.querySelector('.xt-led i').style.opacity = MK.ease.out3(MK.prog(t, a, 0.25)).toFixed(3);   // 指示燈亮了就一直亮
+      inn.querySelector('.xt-ic').style.color = on1 > 0.5 ? '#fff' : '';
+      inn.style.transform = 'scale(' + (1 + 0.05 * on1).toFixed(4) + ')';
+      var r = MK.prog(t, a, 0.6), rip = inn.querySelector('.xt-rip');
+      rip.style.opacity = (t >= a && r < 1 ? 0.8 * (1 - r) : 0).toFixed(3);
+      rip.style.transform = 'scale(' + (1 + 0.2 * MK.ease.out3(r)).toFixed(4) + ')';
+    });
+  });
+});
+</script>
+</div>

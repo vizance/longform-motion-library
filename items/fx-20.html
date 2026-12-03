@@ -1,0 +1,81 @@
+<!--
+{
+ "id": "fx-20",
+ "name": "文字漩渦",
+ "group": "fx",
+ "family": "DEPTH",
+ "layout": "full",
+ "when": "講到混亂、腦袋打結、被資訊淹沒這類高潮時：一個詞先好好排成一行，接著每個字被拉長、繞著中心捲成漩渦，最後又還原成一行（例：資訊焦慮）",
+ "avoid": "要冷靜說明原因或步驟改用解說板（t-04a-list、x-process）；要表達「從混亂到整齊」的前後對比改用 x-before-after；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["詞 2–6 字", "整段 3.5–5 秒（漩渦會依整段長度放慢或加快，捲一次再還原）", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "書越讀越多，最後只剩資訊焦慮", "t": 0.3}
+ ],
+ "duration": 4.0,
+ "slots": {"詞": "資訊焦慮"},
+ "slot_limits": {"詞": 6},
+ "source": "fx/effects/fx-20-text-vortex",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "needs": "預設白藍兩色。若這個詞代表壓力、警告，可請 AI 把漩渦裡多出來的字改成桃紅色"
+}
+-->
+<div class="mk-item" data-item="fx-20">
+<style>
+.mk-item[data-item="fx-20"] .f20-src{display:none}
+.mk-item[data-item="fx-20"] .f20-field{position:absolute;left:960px;top:540px;width:0;height:0}
+.mk-item[data-item="fx-20"] .f20-c{position:absolute;left:0;top:0;font-weight:900;line-height:1;white-space:nowrap;color:var(--ink);transform-origin:50% 50%}
+.mk-item[data-item="fx-20"] .f20-c.f20-b{color:var(--g)}
+</style>
+  <span class="f20-src" data-slot="詞">資訊焦慮</span>
+  <div class="f20-field" data-overlap="ok"></div>
+<script>
+MK.scene(function (T, root) {
+  // 一開始正常橫排；接著每個字沿著螺旋排開、順著切線方向拉長並繞中心旋轉，多出來的複本淡入把螺旋補滿；
+  // 中段停在漩渦裡轉，最後還原成原本的一行。整個過程攤在整段長度上（示範 4 秒），頭尾都是靜止的橫排。
+  var base = Array.from(root.querySelector('.f20-src').textContent.replace(/\s+/g, ''));
+  var field = root.querySelector('.f20-field');
+  var n = base.length;
+  var probe = document.createElement('span'); probe.className = 'f20-c'; probe.style.fontSize = '100px'; probe.textContent = base.join('');
+  field.appendChild(probe); var em = probe.offsetWidth / 100; field.removeChild(probe);
+  var fs = Math.min(260, Math.floor(1600 / em));
+  var all = []; while (all.length < 40) all = all.concat(base);
+  var N = all.length;
+  var els = all.map(function (ch, i) {
+    var s = document.createElement('span'); s.className = 'f20-c' + (i % 2 ? ' f20-b' : ''); s.style.fontSize = fs + 'px'; s.textContent = ch;
+    field.appendChild(s); return s;
+  });
+  var adv = els.slice(0, n).map(function (e) { return e.offsetWidth; });
+  var tot = adv.reduce(function (a, b) { return a + b; }, 0), acc = -tot / 2;
+  var xn = adv.map(function (a) { var x = acc + a / 2; acc += a; return x; });
+  var hh = els[0].offsetHeight;
+  var ws = els.map(function (e) { return e.offsetWidth; });
+  var sv = Math.min(1, 105 / fs);
+  function ss(x) { x = MK.clamp(x); return x * x * (3 - 2 * x); }
+  function weight(u) {
+    if (u < 0.12) return 0;
+    if (u < 0.4) return ss((u - 0.12) / 0.28);
+    if (u < 0.6) return 1;
+    if (u < 0.88) return ss(1 - (u - 0.6) / 0.28);
+    return 0;
+  }
+  MK.frame(function (t) {
+    var D = Math.max(1, T.END - T.T0), u = MK.clamp((t - T.T0) / D);
+    var w = weight(u), spin = u * Math.PI * 4;
+    els.forEach(function (el, i) {
+      var f = i / (N - 1), primary = i < n;
+      var a = f * Math.PI * 4.4 + spin;
+      var rho = 70 + 320 * Math.pow(f, 0.9);
+      var xv = 1.65 * rho * Math.cos(a), yv = rho * Math.sin(a);
+      var rotV = a * 180 / Math.PI + 90;
+      var sxV = (1.2 + 1.6 * f) * sv, syV = sv;
+      var xN = primary ? xn[i] : 0;
+      var x = xN + (xv - xN) * w, y = yv * w, rot = rotV * w;
+      var sx = primary ? 1 + (sxV - 1) * w : sxV * w;
+      var sy = primary ? 1 + (syV - 1) * w : syV * w;
+      el.style.opacity = (primary ? 1 : w).toFixed(3);
+      el.style.transform = 'translate(' + (x - ws[i] / 2).toFixed(2) + 'px,' + (y - hh / 2).toFixed(2) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + Math.max(sx, 0.001).toFixed(3) + ',' + Math.max(sy, 0.001).toFixed(3) + ')';
+    });
+  });
+});
+</script>
+</div>

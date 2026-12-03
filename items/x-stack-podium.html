@@ -1,0 +1,88 @@
+<!--
+{
+ "id": "x-stack-podium",
+ "name": "台座堆疊",
+ "group": "scene",
+ "family": "架構",
+ "layout": "board",
+ "when": "由下往上、越上面越接近目標的組成，3–4 層、從底層講起（例：穩定作息、寫作習慣、知識產品，最上面才是個人品牌）",
+ "avoid": "每層要配一句說明改用 x-stack；從最上層往下講改用 t-13-title-list 或 t-04a-list；有先後的步驟改用 x-process；超過 4 層不適合這支",
+ "limits": ["3–4 層（第 1 句講到的放最底層）", "標題 ≤ 10 字", "層名 ≤ 5 字（最上層 ≤ 4 字）", "第 1 層離開頭 ≥ 1.8 秒", "每層相隔 ≥ 2.5 秒", "「合起來」那句後 ≥ 2.6 秒"],
+ "binds": [
+  {"key": "T1", "say": "最底層是穩定的作息", "t": 1.8},
+  {"key": "T2", "say": "上面一層是固定的寫作習慣", "t": 4.3},
+  {"key": "T3", "say": "再往上才做得出知識產品", "t": 6.8},
+  {"key": "T4", "say": "最上面才是個人品牌", "t": 9.3},
+  {"key": "ALL", "say": "一層一層疊上去，品牌才站得穩", "t": 11.8}
+ ],
+ "duration": 14.4,
+ "slots": {"標題": "一人公司的四層台階", "層1": "穩定作息", "層2": "寫作習慣", "層3": "知識產品", "層4": "個人品牌"},
+ "slot_limits": {"標題": 10, "層1": 5, "層2": 5, "層3": 5, "層4": 4},
+ "needs": "只要 3 層時，請 AI 刪掉第 4 層（第 3 層會變成最上層、合起來時換主色）；各層圖示可以請 AI 換",
+ "source": "custom/x-stack-podium",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "最上層換主色那一拍一聲 success"
+}
+-->
+<div class="mk-item" data-item="x-stack-podium">
+<style>
+.mk-item[data-item="x-stack-podium"] .xp-lab{left:80px;top:108px}
+.mk-item[data-item="x-stack-podium"] .xp-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="x-stack-podium"] .xp-ground{position:absolute;left:90px;top:630px;width:1080px;height:6px;background:var(--gradt);transform-origin:center center}
+.mk-item[data-item="x-stack-podium"] .xp-layer{position:absolute;height:120px}
+.mk-item[data-item="x-stack-podium"] .xp-in{position:absolute;inset:0;background:var(--row);box-shadow:inset 0 0 0 2px var(--rule);display:flex;align-items:center;justify-content:center;gap:24px;transform-origin:50% 100%}
+.mk-item[data-item="x-stack-podium"] .xp-layer.xp-on .xp-in{background:var(--gt);box-shadow:inset 0 0 0 4px var(--g)}
+.mk-item[data-item="x-stack-podium"] .xp-layer.xp-top .xp-in{background:var(--grad);box-shadow:none;color:#fff}
+.mk-item[data-item="x-stack-podium"] .xp-layer.xp-top .xp-ic{color:#fff}
+.mk-item[data-item="x-stack-podium"] .xp-ic{position:relative;color:var(--m);font-size:60px;flex:none;display:flex}
+.mk-item[data-item="x-stack-podium"] .xp-ring{position:absolute;left:-14px;top:-14px;width:88px;height:88px;border-radius:50%;box-shadow:inset 0 0 0 4px #fff;opacity:0}
+.mk-item[data-item="x-stack-podium"] .xp-nm{font-size:46px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-stack-podium"] .xp-l1{left:130px;width:1000px;top:504px}
+.mk-item[data-item="x-stack-podium"] .xp-l2{left:220px;width:820px;top:378px}
+.mk-item[data-item="x-stack-podium"] .xp-l3{left:310px;width:640px;top:252px}
+.mk-item[data-item="x-stack-podium"] .xp-l4{left:400px;width:460px;top:126px}
+</style>
+  <div class="label xp-lab" data-off="0.2" data-anim="up"><span class="k">PODIUM</span><span class="xp-title" data-slot="標題">一人公司的四層台階</span></div>
+  <div class="card xp-card" data-off="0" data-anim="up" data-d="0.5">
+    <div class="xp-ground"></div>
+    <div class="xp-layer xp-l1" data-bind="T1" data-off="0" data-anim="fade" data-d="0.2"><div class="xp-in"><span class="xp-ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="xp-nm" data-slot="層1">穩定作息</span></div></div>
+    <div class="xp-layer xp-l2" data-bind="T2" data-off="0" data-anim="fade" data-d="0.2"><div class="xp-in"><span class="xp-ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="xp-nm" data-slot="層2">寫作習慣</span></div></div>
+    <div class="xp-layer xp-l3" data-bind="T3" data-off="0" data-anim="fade" data-d="0.2"><div class="xp-in"><span class="xp-ic"><svg class="i" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><span class="xp-nm" data-slot="層3">知識產品</span></div></div>
+    <div class="xp-layer xp-l4" data-bind="T4" data-off="0" data-anim="fade" data-d="0.2"><div class="xp-in"><span class="xp-ic"><svg class="i" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><i class="xp-ring"></i></span><span class="xp-nm" data-slot="層4">個人品牌</span></div></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  function lvl(t, st) { var v = st[0][1]; for (var i = 1; i < st.length; i++) v += (st[i][1] - v) * MK.ease.inOut2(MK.prog(t, st[i][0], 0.35)); return v; }
+  var ls = [].slice.call(root.querySelectorAll('.xp-layer'));
+  var keys = ['T1', 'T2', 'T3', 'T4'].slice(0, ls.length);
+  var ALL = T.ALL !== undefined ? T.ALL : T[keys[keys.length - 1]] + 2.0;
+  var top = ls[ls.length - 1];
+  MK.chars('.xp-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  MK.frame(function (t) { root.querySelector('.xp-ground').style.transform = 'scaleX(' + MK.ease.inOut2(MK.prog(t, T.T0 + 1.0, 0.7)).toFixed(4) + ')'; });
+  ls.forEach(function (l, i) {
+    var a = T[keys[i]];
+    // 那一層從平躺以底邊為軸翻起來（0.5 秒），0.2 秒後圖示描線、0.25 秒後名稱逐字上浮；0.6 秒後聚焦、下面的層退焦到 0.6
+    MK.flip(l.querySelector('.xp-in'), a, { axis: 'x', from: 84, to: 0, dur: 0.5, persp: 900, ease: 'out3' });
+    MK.draw(l.querySelector('.xp-ic svg'), a + 0.2, { dur: 0.6 });
+    MK.chars(l.querySelector('.xp-nm'), a + 0.25, { mode: 'rise', stagger: 0.035 });
+    var st = [[0, 1]];
+    for (var j = i + 1; j < keys.length; j++) st.push([T[keys[j]] + 0.6, 0.6]);
+    st.push([ALL, 1]);
+    var nx = i + 1 < keys.length ? T[keys[i + 1]] + 0.6 : ALL;
+    MK.frame(function (t) {
+      l.classList.toggle('xp-on', t >= a + 0.6 && t < nx);
+      l.style.filter = 'opacity(' + lvl(t, st).toFixed(3) + ')';
+    });
+  });
+  // 合起來：全部亮回，最上層換主色、圖示漣漪
+  MK.frame(function (t) {
+    top.classList.toggle('xp-top', t >= ALL);
+    var rg = top.querySelector('.xp-ring');
+    if (!rg) return;
+    var p = MK.prog(t, ALL + 0.1, 0.7);
+    rg.style.opacity = (t < ALL + 0.1 || p >= 1) ? '0' : (0.9 * (1 - p)).toFixed(3);
+    rg.style.transform = 'scale(' + (1 + 0.6 * MK.ease.out3(p)).toFixed(4) + ')';
+  });
+});
+</script>
+</div>

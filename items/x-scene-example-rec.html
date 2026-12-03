@@ -1,0 +1,138 @@
+<!--
+{
+ "id": "x-scene-example-rec",
+ "name": "示意：早晨流程",
+ "group": "scene",
+ "family": "流程",
+ "layout": "board",
+ "when": "參考範例：一連串具體的動作，中間有東西換狀態（例：早上起床先讀 15 分鐘，時間一到寫一張卡片，再打開電腦開始工作）。要做自己的版本時從這支改",
+ "avoid": "只有名詞、沒有動作改用 t-12-keywords；抽象的步驟、畫不出具體東西改用 x-process；只想列出本集段落改用 x-scene-example-outline；東西超過 4 個請拆成兩段",
+ "limits": ["6 拍", "標題 ≤ 10 字", "標籤 ≤ 7 字（空格也算）", "結果 ≤ 6 字", "每一拍相隔 ≥ 2.5 秒", "第一拍離開頭 ≥ 2 秒", "最後一拍後 ≥ 4.6 秒"],
+ "binds": [
+  {"key": "T1", "say": "我每天早上起床", "t": 2.0},
+  {"key": "T2", "say": "先讀十五分鐘的書", "t": 4.5},
+  {"key": "T3", "say": "十五分鐘一到", "t": 7.0},
+  {"key": "T4", "say": "就寫一張卡片", "t": 9.5},
+  {"key": "T5", "say": "然後才打開電腦開始工作", "t": 12.0},
+  {"key": "T6", "say": "一整天都很順", "t": 14.5}
+ ],
+ "duration": 19.2,
+ "slots": {"標題": "我的早晨流程", "標籤1": "起床", "標籤2": "讀 15 分鐘", "標籤3": "寫一張卡", "標籤4": "開始工作", "結果": "一整天都很順"},
+ "slot_limits": {"標題": 10, "標籤1": 7, "標籤2": 7, "標籤3": 7, "標籤4": 7, "結果": 6},
+ "needs": "不用準備圖片，插圖都是程式畫的線條（時鐘、書、咖啡杯、筆記卡片、筆電）。時鐘上面的時間預設 06:30 走到 06:45，要改時間請 AI 一起改；藍色小圓點代表「我現在在做哪一件」，會走到正在講的那個東西下面",
+ "source": "custom/x-scene-example-rec",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "最後打勾那一拍一聲 success"
+}
+-->
+<div class="mk-item" data-item="x-scene-example-rec">
+<style>
+.mk-item[data-item="x-scene-example-rec"] .sr-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="x-scene-example-rec"] .sr-bar{position:absolute;left:0;right:0;top:0;height:104px;background:var(--grad);color:#fff;display:flex;align-items:center;gap:18px;padding:0 44px;font-size:48px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-scene-example-rec"] .sr-bar .i{font-size:44px}
+.mk-item[data-item="x-scene-example-rec"] .sr-it{position:absolute;top:418px;display:flex;flex-direction:column;align-items:center;gap:44px}
+.mk-item[data-item="x-scene-example-rec"] .sr-il{width:220px;height:220px;overflow:visible}
+.mk-item[data-item="x-scene-example-rec"] .sr-il *{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:square;stroke-linejoin:miter}
+.mk-item[data-item="x-scene-example-rec"] .sr-il .ac{stroke:var(--g)}
+.mk-item[data-item="x-scene-example-rec"] .sr-il.sr-wide{width:286px}
+.mk-item[data-item="x-scene-example-rec"] .sr-lbl{font-size:34px;font-weight:700;color:var(--ink);white-space:nowrap;line-height:1.2}
+.mk-item[data-item="x-scene-example-rec"] .sr-1{left:145px;width:220px}
+.mk-item[data-item="x-scene-example-rec"] .sr-2{left:412px;width:286px}
+.mk-item[data-item="x-scene-example-rec"] .sr-3{left:755px;width:220px}
+.mk-item[data-item="x-scene-example-rec"] .sr-4{left:1055px;width:220px}
+.mk-item[data-item="x-scene-example-rec"] .sr-tpos{position:absolute;left:255px;top:346px;width:0;height:52px;display:flex;justify-content:center}
+.mk-item[data-item="x-scene-example-rec"] .sr-time{position:relative;flex:none;height:52px;padding:0 20px;display:flex;align-items:center;background:var(--gt);color:var(--g);font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:40px;padding-top:5px;letter-spacing:2px;white-space:nowrap}
+.mk-item[data-item="x-scene-example-rec"] .sr-wire{position:absolute;left:80px;top:200px;width:1260px;height:700px;overflow:visible}
+.mk-item[data-item="x-scene-example-rec"] .sr-floor{fill:none;stroke:var(--sk);stroke-width:4}
+.mk-item[data-item="x-scene-example-rec"] .sr-here{position:absolute;left:141px;top:644px;width:28px;height:28px;border-radius:50%;background:var(--g);box-shadow:0 0 0 8px rgba(139,182,252,.22)}
+.mk-item[data-item="x-scene-example-rec"] .sr-ok{position:absolute;left:710px;top:788px;transform:translateX(-50%);display:flex;align-items:center;gap:22px}
+.mk-item[data-item="x-scene-example-rec"] .sr-ok svg{width:96px;height:96px;overflow:visible}
+.mk-item[data-item="x-scene-example-rec"] .sr-ok circle{fill:var(--mark)}
+.mk-item[data-item="x-scene-example-rec"] .sr-ok path{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:square}
+.mk-item[data-item="x-scene-example-rec"] .sr-okt{font-size:48px;font-weight:900;color:var(--ink);white-space:nowrap}
+</style>
+  <div class="card sr-card" data-off="0" data-anim="up" data-d="0.5">
+    <div class="sr-bar"><svg class="i"><use href="#clock"/></svg><span class="sr-title" data-slot="標題">我的早晨流程</span></div>
+  </div>
+  <svg class="sr-wire" viewBox="80 200 1260 700"><path class="sr-floor" d="M150 658 H1270"/></svg>
+  <!-- 1 時鐘（指針會走） -->
+  <div class="sr-it sr-1">
+    <svg class="sr-il" viewBox="0 0 200 200"><circle class="dr" cx="100" cy="110" r="64"/><path class="dr" d="M50 56 L68 40 M150 56 L132 40"/><path class="dr" d="M64 168 L52 184 M136 168 L148 184"/><path class="dr" d="M100 56 V64 M100 156 V164 M46 110 H54 M146 110 H154"/><path class="dr" d="M100 110 L92 140"/><g class="sr-min"><path class="dr ac" d="M100 110 V156"/></g></svg>
+    <span class="sr-lbl" data-slot="標籤1">起床</span>
+  </div>
+  <div class="sr-tpos" data-overlap="ok"><div class="sr-time" data-bind="T1" data-off="0.5" data-anim="pop" data-d="0.35">06:<span class="sr-mm">30</span></div></div>
+  <!-- 2 書＋咖啡杯（咖啡杯是場景，一開場就在） -->
+  <div class="sr-it sr-2">
+    <svg class="sr-il sr-wide" viewBox="0 0 260 200"><path class="dr" d="M96 66 C78 56 50 54 24 60 V160 C50 154 78 156 96 166"/><path class="dr" d="M96 66 C114 56 142 54 168 60 V160 C142 154 114 156 96 166"/><path class="dr" d="M96 66 V166"/><path class="dr ac" d="M40 86 H80 M40 106 H80 M40 126 H70 M112 86 H152 M112 106 H152 M112 126 H144"/>
+      <path class="pre" d="M190 120 H240 V160 C240 172 232 180 220 180 H210 C198 180 190 172 190 160 Z"/><path class="pre" d="M240 130 C256 130 256 156 240 156"/><path class="pre ac" d="M206 106 C200 98 212 92 206 84 M224 106 C218 98 230 92 224 84"/></svg>
+    <span class="sr-lbl" data-slot="標籤2">讀 15 分鐘</span>
+  </div>
+  <!-- 3 筆記卡片（字一行一行寫上去） -->
+  <div class="sr-it sr-3">
+    <svg class="sr-il" viewBox="0 0 200 200"><rect class="dr" x="26" y="50" width="148" height="108"/><path class="dr" d="M26 76 H174"/><path class="wr ac" d="M44 64 H96"/><path class="wr" d="M44 98 H156"/><path class="wr" d="M44 118 H148"/><path class="wr" d="M44 138 H112"/></svg>
+    <span class="sr-lbl" data-slot="標籤3">寫一張卡</span>
+  </div>
+  <!-- 4 筆電（螢幕：關著 → 開始工作） -->
+  <div class="sr-it sr-4">
+    <svg class="sr-il" viewBox="0 0 200 200"><rect class="dr" x="34" y="48" width="132" height="92"/><path class="dr" d="M34 140 L16 164 H184 L166 140"/>
+      <g class="st-b"><path class="ac" d="M54 68 H110"/><path d="M54 88 H146 M54 104 H146 M54 120 H122"/></g></svg>
+    <span class="sr-lbl" data-slot="標籤4">開始工作</span>
+  </div>
+  <div class="sr-here" data-bind="T1" data-off="0" data-anim="pop" data-d="0.35"></div>
+  <div class="sr-ok"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="48"/><path d="M27 49 L42 63 L70 33"/></svg><span class="sr-okt" data-slot="結果">一整天都很順</span></div>
+<script>
+MK.scene(function (T, root) {
+  var q = function (s) { return root.querySelector(s); };
+  function drawIt(it, t) {
+    [].slice.call(it.querySelectorAll('.dr')).forEach(function (s, i, a) { MK.draw(s, t + i * (0.5 / a.length), { dur: 0.3 }); });
+    MK.chars(it.querySelector('.sr-lbl'), t + 0.3, { mode: 'rise', stagger: 0.035 });
+  }
+  function focus(els, beats, back) {
+    els.forEach(function (el, i) {
+      MK.frame(function (t) {
+        var j = -1; for (var b = 0; b < beats.length; b++) if (t >= beats[b][0]) j = b;
+        var tg = function (b) { return b < 0 || beats[b][1] === i ? 1 : 0.42; };
+        var v = j < 0 ? 1 : MK.lerp(tg(j - 1), tg(j), MK.ease.inOut2(MK.prog(t, beats[j][0], 0.35)));
+        v = MK.lerp(v, 1, MK.ease.inOut2(MK.prog(t, back, 0.5)));
+        el.style.filter = v >= 0.999 ? '' : 'opacity(' + v.toFixed(4) + ')';
+      });
+    });
+  }
+  var it = [q('.sr-1'), q('.sr-2'), q('.sr-3'), q('.sr-4')], ok = q('.sr-ok'), time = q('.sr-time');
+  // 開場：主卡上浮 → ＋0.5 標題逐字上浮 → ＋1.2 桌面線和咖啡杯畫出來（場景骨架）
+  MK.chars('.sr-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  MK.draw('.sr-floor', T.T0 + 1.2, { dur: 0.8 });
+  [].slice.call(root.querySelectorAll('.pre')).forEach(function (s, i) { MK.draw(s, T.T0 + 1.3 + i * 0.12, { dur: 0.4 }); });
+  // T1 起床：畫出時鐘、時間 06:30 彈出、藍點出現在時鐘下面
+  drawIt(it[0], T.T1);
+  // T2 讀書：畫出書
+  drawIt(it[1], T.T2);
+  // T3 十五分鐘一到：分針轉 90 度、時間數到 06:45、時鐘重拍
+  var mh = q('.sr-min');
+  MK.frame(function (t) { mh.setAttribute('transform', 'rotate(' + (90 * MK.ease.inOut3(MK.prog(t, T.T3, 0.9))).toFixed(3) + ' 100 110)'); });
+  MK.count('.sr-mm', T.T3, { from: 30, to: 45, dur: 0.9, ease: 'inOut3' });
+  MK.frame(function (t) { var m = q('.sr-mm'); if (m.textContent.length < 2) m.textContent = '0' + m.textContent; });
+  MK.beat(time, T.T3 + 0.9, { scale: 1.15 });
+  // T4 寫卡片：畫出卡片 → 字一行一行寫上去
+  drawIt(it[2], T.T4);
+  [].slice.call(it[2].querySelectorAll('.wr')).forEach(function (s, i) { MK.draw(s, T.T4 + 0.7 + i * 0.25, { dur: 0.3, ease: 'linear' }); });
+  // T5 開始工作：畫出筆電 → 螢幕亮起來
+  drawIt(it[3], T.T5);
+  var stb = q('.sr-4 .st-b');
+  MK.frame(function (t) { stb.style.opacity = MK.ease.out3(MK.prog(t, T.T5 + 0.75, 0.4)).toFixed(4); });
+  // 藍點（我現在在哪）：每一拍提早 0.4 秒走到那個東西下面，走 0.8 秒
+  var X = [255, 555, 865, 1165], f = function (x) { return (x - 150) / 1120; };
+  var walk = [[T.T1, 0, 0], [T.T2, 0, 1], [T.T3, 1, 0], [T.T4, 0, 2], [T.T5, 2, 3]];
+  walk.forEach(function (w) { MK.along('.sr-here', '.sr-floor', w[0] - 0.4, { dur: w[1] === w[2] ? 0.01 : 0.8, from: f(X[w[1]]), to: f(X[w[2]]) }); });
+  // T6 結果：打勾徽章蓋下來 → ＋0.3 描勾，字逐字上浮
+  MK.press(ok.querySelector('svg'), T.T6, { from: 1.8, dur: 0.22, rot: 0 });
+  MK.draw(ok.querySelector('path'), T.T6 + 0.3, { dur: 0.35 });
+  MK.chars(ok.querySelector('.sr-okt'), T.T6 + 0.2, { mode: 'rise', stagger: 0.04 });
+  // 一拍一個焦點：時鐘（和時間）、書、時鐘、卡片、筆電、結果；最後一拍講完 2 秒全部亮回來
+  var back = Math.min(T.T6 + 2.0, T.END - 1.6);
+  var beats = [[T.T1, 0], [T.T2, 1], [T.T3, 0], [T.T4, 2], [T.T5, 3], [T.T6, 4]];
+  focus([it[0], it[1], it[2], it[3], ok], beats, back);
+  focus([time], beats.map(function (b) { return [b[0], b[1] === 0 ? 0 : -1]; }), back);
+});
+</script>
+</div>

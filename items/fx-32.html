@@ -1,0 +1,64 @@
+<!--
+{
+ "id": "fx-32",
+ "name": "上下分割",
+ "group": "fx",
+ "family": "SWITCH",
+ "layout": "full",
+ "when": "前後反差、轉換：一行大字從中間橫著裂成上下兩半往外打開，中間露出一句藍色的小字（轉換的關鍵），再合起來時大字已經換成新的一句（例：讀完就忘 →〔寫成一張卡片〕→ 讀過就記得）",
+ "avoid": "沒有中間那句「關鍵」只是換字改用 fx-26；要左右兩欄逐項比較改用 t-04b-compare；要強調舊做法是錯的改用 x-fix；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["前、後大字各 ≤ 6 字", "中間小字 ≤ 8 字", "裂開到合起相隔 ≥ 1.2 秒", "建議 4–5 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "讀完就忘的書，只要多一步：寫成一張卡片", "t": 1.0},
+  {"key": "T2", "say": "就會變成讀過就記得", "t": 2.6}
+ ],
+ "duration": 4.4,
+ "slots": {"前": "讀完就忘", "中間": "寫成一張卡片", "後": "讀過就記得"},
+ "slot_limits": {"前": 6, "中間": 8, "後": 6},
+ "source": "fx/effects/fx-32-split-halves",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "裂開時一聲 whoosh，合起來時一聲輕的 impact"
+}
+-->
+<div class="mk-item" data-item="fx-32">
+<style>
+.mk-item[data-item="fx-32"] .f32-a{left:960px;top:540px}
+.mk-item[data-item="fx-32"] .f32-box{display:grid;place-items:center;font-weight:900;line-height:1}
+.mk-item[data-item="fx-32"] .f32-half{grid-area:1/1;display:grid;place-items:center}
+.mk-item[data-item="fx-32"] .f32-top{clip-path:inset(-20px -20px 50% -20px)}
+.mk-item[data-item="fx-32"] .f32-bot{clip-path:inset(50% -20px -20px -20px)}
+.mk-item[data-item="fx-32"] .f32-t{grid-area:1/1;white-space:nowrap;font-size:250px;color:var(--ink)}
+.mk-item[data-item="fx-32"] .f32-B{color:var(--g)}
+.mk-item[data-item="fx-32"] .f32-in{grid-area:1/1;white-space:nowrap;font-size:72px;padding:14px 30px;background:var(--mark);color:#fff;border-radius:6px}
+</style>
+  <div class="mk-anchor f32-a"><div class="f32-box" style="transform:translate(-50%,-50%)" data-overlap="ok">
+    <span class="f32-in" data-slot="中間">寫成一張卡片</span>
+    <div class="f32-half f32-top"><span class="f32-t f32-A" data-slot="前">讀完就忘</span><span class="f32-t f32-B" data-slot="後">讀過就記得</span></div>
+    <div class="f32-half f32-bot"><span class="f32-t f32-A" data-slot="前">讀完就忘</span><span class="f32-t f32-B" data-slot="後">讀過就記得</span></div>
+  </div></div>
+<script>
+MK.scene(function (T, root) {
+  // 同一行大字疊兩份，上面那份只露上半、下面那份只露下半。講到「關鍵」時兩半往外打開（0.45 秒），中間的藍色小字放大浮現；
+  // 講到「結果」時兩半合回（0.45 秒），開始合回的那一刻大字換成新的一句，小字跟著縮回消失
+  var top = root.querySelector('.f32-top'), bot = root.querySelector('.f32-bot'), inner = root.querySelector('.f32-in');
+  var As = [].slice.call(root.querySelectorAll('.f32-A')), Bs = [].slice.call(root.querySelectorAll('.f32-B'));
+  var w = Math.max(As[0].offsetWidth, Bs[0].offsetWidth);
+  var f = 250;
+  if (w > 1600) { f = Math.floor(250 * 1600 / w); As.concat(Bs).forEach(function (e) { e.style.fontSize = f + 'px'; }); }
+  if (inner.offsetWidth > 1400) inner.style.fontSize = Math.floor(72 * 1400 / inner.offsetWidth) + 'px';
+  var g = Math.max(Math.round(f * 0.42), Math.round(inner.offsetHeight * 0.5 + f * 0.12));
+  var OPEN = 0.45, CLOSE = 0.45;
+  var t1 = T.T1 - 0.15, t2 = T.T2 - 0.3;
+  MK.frame(function (t) {
+    var o = MK.ease.out3(MK.prog(t, t1, OPEN)) * (1 - MK.ease.inOut3(MK.prog(t, t2, CLOSE)));
+    top.style.transform = 'translateY(' + (-g * o).toFixed(2) + 'px)';
+    bot.style.transform = 'translateY(' + (g * o).toFixed(2) + 'px)';
+    inner.style.opacity = MK.clamp(o * 1.4).toFixed(3);
+    inner.style.transform = 'scale(' + (0.7 + 0.3 * o).toFixed(4) + ')';
+    var showB = t >= t2;
+    As.forEach(function (e) { e.style.visibility = showB ? 'hidden' : 'visible'; });
+    Bs.forEach(function (e) { e.style.visibility = showB ? 'visible' : 'hidden'; });
+  });
+});
+</script>
+</div>

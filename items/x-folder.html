@@ -1,0 +1,112 @@
+<!--
+{
+ "id": "x-folder",
+ "name": "資料夾樹",
+ "group": "scene",
+ "family": "清單",
+ "layout": "board",
+ "when": "帶觀眾走過一個資料夾結構：講到哪一層，樹狀線長過去、那一列滑進來，旁邊可以標一句用途（「我的筆記庫分成收件匣和卡片盒，卡片盒底下再分文獻筆記和永久筆記」）",
+ "avoid": "只是並列幾個名詞、沒有上下層改用 t-12-keywords 或 x-checklist；在檔案總管裡實際操作、有螢幕錄影就直接用錄影；超過 9 列請拆成兩段",
+ "limits": ["3–9 列、最多 4 層", "名稱 ≤ 10 字", "用途標籤 ≤ 5 字（可省略）", "第一列跟著開場出現，之後每列相隔 ≥ 2.2 秒", "講完最後一列到總結 ≥ 2.2 秒", "總結後 ≥ 2.6 秒"],
+ "binds": [
+  {"key": "T1", "say": "新東西一律先丟進收件匣", "t": 2.4},
+  {"key": "T2", "say": "整理過的才放進卡片盒", "t": 4.6},
+  {"key": "T3", "say": "卡片盒裡一個是文獻筆記，放讀書摘要", "t": 6.8},
+  {"key": "T4", "say": "另一個是永久筆記，只寫自己的話", "t": 9.0},
+  {"key": "T5", "say": "最外面留一個首頁，每天從這裡打開", "t": 11.2},
+  {"key": "ALL", "say": "整個筆記庫就這幾層，夠用了", "t": 13.4}
+ ],
+ "duration": 16.0,
+ "slots": {
+  "標題": "我的筆記庫",
+  "列0": "第二大腦",
+  "列1": "0 收件匣", "註1": "先丟這裡",
+  "列2": "1 卡片盒",
+  "列3": "文獻筆記", "註3": "讀書摘要",
+  "列4": "永久筆記", "註4": "自己的話",
+  "列5": "首頁.md", "註5": "每天打開"
+ },
+ "slot_limits": {"標題": 10, "列0": 10, "列1": 10, "註1": 5, "列2": 10, "列3": 10, "註3": 5, "列4": 10, "註4": 5, "列5": 10, "註5": 5},
+ "needs": "項目比較少時跟 AI 說「只要前幾列」，套用時會自動拿掉後面的列；要加列、改層級（第幾層）或把資料夾換成檔案時，請 AI 照講解改；每一列對到講到它的那句話",
+ "rows": {"min": 2, "max": 5, "binds": ["T1", "T2", "T3", "T4", "T5"]},
+ "source": "custom/x-folder",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "總結那一句全部亮回時一顆 ding"
+}
+-->
+<div class="mk-item" data-item="x-folder">
+<style>
+.mk-item[data-item="x-folder"] .xf-lab{left:80px;top:108px}
+.mk-item[data-item="x-folder"] .xf-card{left:80px;top:226px;width:1260px;height:640px}
+.mk-item[data-item="x-folder"] .xf-wire{position:absolute;left:0;top:0;width:1260px;height:640px;overflow:visible}
+.mk-item[data-item="x-folder"] .xf-wire path{fill:none;stroke:var(--sk);stroke-width:3}
+.mk-item[data-item="x-folder"] .xf-row{position:absolute;left:0;right:0;height:88px}
+.mk-item[data-item="x-folder"] .xf-ic{position:absolute;top:20px;width:48px;height:48px;font-size:48px;color:var(--g)}
+.mk-item[data-item="x-folder"] .xf-ic svg{position:absolute;left:0;top:0}
+.mk-item[data-item="x-folder"] .xf-row[data-kind="file"] .xf-ic{color:var(--ink2)}
+.mk-item[data-item="x-folder"] .xf-nm{position:absolute;top:0;line-height:88px;font-size:44px;font-weight:700;white-space:nowrap}
+.mk-item[data-item="x-folder"] .xf-note{left:820px;top:16px;height:56px;font-size:30px}
+</style>
+  <div class="label xf-lab" data-off="0.15" data-anim="left"><span class="k">FOLDERS</span><span data-slot="標題">我的筆記庫</span></div>
+  <div class="card xf-card" data-off="0.3" data-anim="up" data-d="0.5">
+    <svg class="xf-wire"></svg>
+    <div class="xf-row" data-depth="0" data-kind="folder" data-off="1.0" data-anim="left" data-d="0.45"><div class="xf-nm" data-slot="列0">第二大腦</div></div>
+    <div class="xf-row" data-depth="1" data-kind="folder" data-bind="T1" data-off="0" data-anim="left" data-d="0.45" data-row="1"><div class="xf-nm" data-slot="列1">0 收件匣</div><span class="mk-cap xf-note" data-bind="T1" data-off="0.2" data-anim="pop" data-slot="註1">先丟這裡</span></div>
+    <div class="xf-row" data-depth="1" data-kind="folder" data-bind="T2" data-off="0" data-anim="left" data-d="0.45" data-row="2"><div class="xf-nm" data-slot="列2">1 卡片盒</div></div>
+    <div class="xf-row" data-depth="2" data-kind="folder" data-bind="T3" data-off="0" data-anim="left" data-d="0.45" data-row="3"><div class="xf-nm" data-slot="列3">文獻筆記</div><span class="mk-cap xf-note" data-bind="T3" data-off="0.2" data-anim="pop" data-slot="註3">讀書摘要</span></div>
+    <div class="xf-row" data-depth="2" data-kind="folder" data-bind="T4" data-off="0" data-anim="left" data-d="0.45" data-row="4"><div class="xf-nm" data-slot="列4">永久筆記</div><span class="mk-cap xf-note" data-bind="T4" data-off="0.2" data-anim="pop" data-slot="註4">自己的話</span></div>
+    <div class="xf-row" data-depth="1" data-kind="file" data-bind="T5" data-off="0" data-anim="left" data-d="0.45" data-row="5"><div class="xf-nm" data-slot="列5">首頁.md</div><span class="mk-cap xf-note" data-bind="T5" data-off="0.2" data-anim="pop" data-slot="註5">每天打開</span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var rows = [].slice.call(root.querySelectorAll('.xf-row'));
+  var svg = root.querySelector('.xf-wire'), NS = 'http://www.w3.org/2000/svg';
+  var X0 = 56, IND = 76, RH = 88, TOP = Math.max(32, Math.round((640 - rows.length * RH) / 2));
+  var OPEN = '<svg class="i xf-open" viewBox="0 0 24 24"><path d="M3 18.5V6.5A1.5 1.5 0 0 1 4.5 5h4.2l2 2.5h7.8A1.5 1.5 0 0 1 20 9v1.5"/><path d="M3 18.5 5.6 11h16l-2.6 7.5z"/></svg>';
+  // 每一列出現的時間：第一列跟開場，之後依序是 T1、T2…
+  var times = rows.map(function (r, i) { return i === 0 ? T.T0 + 1.0 : T['T' + i]; });
+  var all = T.ALL !== undefined ? T.ALL : T.END - 1.6;
+  rows.forEach(function (r, i) {
+    var dep = +r.getAttribute('data-depth') || 0, folder = r.getAttribute('data-kind') !== 'file';
+    r.style.top = (TOP + i * RH) + 'px';
+    var ic = document.createElement('div'); ic.className = 'xf-ic'; ic.style.left = (X0 + dep * IND) + 'px';
+    ic.innerHTML = folder ? MK.icon('mk-folder') + OPEN : MK.icon('note');
+    r.insertBefore(ic, r.firstChild);
+    r.querySelector('.xf-nm').style.left = (X0 + dep * IND + 66) + 'px';
+    r.__dep = dep; r.__ic = ic;
+  });
+  rows.forEach(function (r, i) {
+    // 找上一層資料夾：往上第一個層級比自己少的那一列
+    var p = -1; for (var j = i - 1; j >= 0; j--) if (rows[j].__dep < r.__dep) { p = j; break; }
+    var ic = r.__ic, open = ic.querySelector('.xf-open'), shut = ic.querySelector('svg:not(.xf-open)');
+    if (open) open.style.opacity = '0';
+    if (p >= 0) {
+      // 樹狀線：從上一層的圖示底下往下、再往右接到這一列（講到這一列前 0.25 秒長出來）
+      var px = X0 + rows[p].__dep * IND + 24, py = TOP + p * RH + 70, cy = TOP + i * RH + 44, cx = X0 + r.__dep * IND - 8;
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', 'M' + px + ' ' + py + 'V' + cy + 'H' + cx);
+      svg.appendChild(path);
+      MK.draw(path, times[i] - 0.25, { dur: 0.35 });
+      // 上一層資料夾在第一個子項目出現時換成打開的圖示
+      var pic = rows[p].__ic;
+      if (!pic.__opened) {
+        pic.__opened = true;
+        var po = pic.querySelector('.xf-open'), pc = pic.querySelector('svg:not(.xf-open)'), ot = times[i] - 0.25;
+        if (po) MK.frame(function (t) { var k = MK.prog(t, ot, 0.25); po.style.opacity = k.toFixed(3); pc.style.opacity = (1 - k).toFixed(3); });
+      }
+    }
+  });
+  // 一拍一個焦點：講到的那一列 0.35 秒後聚焦，其他列退到 0.55；總結那一句全部亮回
+  MK.frame(function (t) {
+    var n = rows.length, back = MK.prog(t, all, 0.4);
+    var none = 1 - MK.prog(t, times[1] + 0.35, 0.3);
+    rows.forEach(function (r, i) {
+      var w = none;
+      if (i > 0) w = Math.max(w, MK.prog(t, times[i] + 0.35, 0.3) * (i + 1 < n ? 1 - MK.prog(t, times[i + 1] + 0.35, 0.3) : 1));
+      var o = MK.lerp(0.55 + 0.45 * w, 1, back);
+      r.style.filter = o >= 0.999 ? '' : 'opacity(' + o.toFixed(3) + ')';
+    });
+  });
+});
+</script>
+</div>

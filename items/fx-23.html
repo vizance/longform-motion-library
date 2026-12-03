@@ -1,0 +1,60 @@
+<!--
+{
+ "id": "fx-23",
+ "name": "文字方塊",
+ "group": "fx",
+ "family": "DEPTH",
+ "layout": "full",
+ "when": "一口氣講三到四個短詞（例：閱讀、筆記、寫作、分享）：一個立體方塊每講到一個詞就往上翻一面，四面各一個詞",
+ "avoid": "詞超過 3 字、或要邊講邊解釋每一項時改用 t-04a-list；只有一個詞要強調改用 fx-24；兩個詞前後對比改用 fx-32；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["4 個詞，每個 ≤ 3 字", "每個詞相隔 ≥ 1.2 秒", "建議 5–7 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "先閱讀", "t": 0.3},
+  {"key": "T2", "say": "再做筆記", "t": 1.6},
+  {"key": "T3", "say": "接著寫作", "t": 2.9},
+  {"key": "T4", "say": "最後分享出去", "t": 4.2}
+ ],
+ "duration": 5.9,
+ "slots": {"詞1": "閱讀", "詞2": "筆記", "詞3": "寫作", "詞4": "分享"},
+ "slot_limits": {"詞1": 3, "詞2": 3, "詞3": 3, "詞4": 3},
+ "source": "fx/effects/fx-23-text-cube",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "每翻一面一聲短的 whoosh（共三聲）"
+}
+-->
+<div class="mk-item" data-item="fx-23">
+<style>
+.mk-item[data-item="fx-23"] .f23-scene{position:absolute;left:960px;top:540px;width:0;height:0;perspective:1700px}
+.mk-item[data-item="fx-23"] .f23-tilt{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform:rotateY(-24deg)}
+.mk-item[data-item="fx-23"] .f23-cube{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.mk-item[data-item="fx-23"] .f23-face{position:absolute;left:-200px;top:-200px;width:400px;height:400px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-weight:900;font-size:150px;line-height:1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mk-item[data-item="fx-23"] .f23-a{background:var(--mark);color:#fff}
+.mk-item[data-item="fx-23"] .f23-b{background:var(--card);color:var(--g);box-shadow:inset 0 0 0 4px var(--g)}
+.mk-item[data-item="fx-23"] .f23-cap{background:#12151B}
+</style>
+  <div class="f23-scene" data-overlap="ok" data-bind="T1" data-off="-0.2" data-anim="pop" data-d="0.45">
+    <div class="f23-tilt"><div class="f23-cube">
+      <div class="f23-face f23-a" style="transform:rotateX(0deg) translateZ(200px)"><span data-slot="詞1">閱讀</span></div>
+      <div class="f23-face f23-b" style="transform:rotateX(90deg) translateZ(200px)"><span data-slot="詞2">筆記</span></div>
+      <div class="f23-face f23-a" style="transform:rotateX(180deg) translateZ(200px)"><span data-slot="詞3">寫作</span></div>
+      <div class="f23-face f23-b" style="transform:rotateX(270deg) translateZ(200px)"><span data-slot="詞4">分享</span></div>
+      <div class="f23-face f23-cap" style="transform:rotateY(90deg) translateZ(200px)"></div>
+      <div class="f23-face f23-cap" style="transform:rotateY(-90deg) translateZ(200px)"></div>
+    </div></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 立方體四面各一個詞，稍微側一點看得到厚度；講到下一個詞時往上翻 90 度（0.6 秒，先慢後快再慢），翻完停住
+  var cube = root.querySelector('.f23-cube');
+  [].slice.call(root.querySelectorAll('.f23-face span')).forEach(function (s) {
+    if (s.offsetWidth > 330) s.style.fontSize = Math.floor(150 * 330 / s.offsetWidth) + 'px';
+  });
+  var at = [T.T2, T.T3, T.T4], FL = 0.6;
+  MK.frame(function (t) {
+    var deg = 0;
+    at.forEach(function (a) { deg -= 90 * MK.ease.inOut3(MK.prog(t, a - FL * 0.7, FL)); });
+    cube.style.transform = 'rotateX(' + deg.toFixed(3) + 'deg)';
+  });
+});
+</script>
+</div>

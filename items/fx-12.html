@@ -1,0 +1,65 @@
+<!--
+{
+ "id": "fx-12",
+ "name": "斜向帶狀",
+ "group": "fx",
+ "family": "FLOW",
+ "layout": "full",
+ "when": "轉場、或想要有街頭感的主題過場：三條斜斜的帶子深藍交錯，帶上的主題字相鄰兩條反方向捲動（例：一人公司）",
+ "avoid": "沉靜的段落標題改用 fx-10；要觀眾看清楚一句完整的話改用 t-15-quote-full；警告、注意事項改用 fx-16；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["主題字 ≤ 8 字", "整段 3–4 秒（每 4 秒循環一輪，可以更長）", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "接下來進入第二部分：一人公司", "t": 0.3}
+ ],
+ "duration": 4.0,
+ "slots": {"主題字": "一人公司"},
+ "slot_limits": {"主題字": 8},
+ "source": "fx/effects/fx-12-diagonal-text-bands",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="fx-12">
+<style>
+.mk-item[data-item="fx-12"] .f12-src{display:none}
+.mk-item[data-item="fx-12"] .f12-rig{position:absolute;left:-340px;top:0;width:2600px;height:1080px;transform:rotate(-12deg);transform-origin:50% 50%}
+.mk-item[data-item="fx-12"] .f12-band{position:absolute;left:0;width:2600px;height:230px;overflow:hidden}
+.mk-item[data-item="fx-12"] .f12-dark{background:var(--card);color:var(--g);box-shadow:inset 0 2px 0 var(--rule),inset 0 -2px 0 var(--rule)}
+.mk-item[data-item="fx-12"] .f12-blue{background:var(--mark);color:#fff}
+.mk-item[data-item="fx-12"] .f12-row{position:absolute;left:0;top:0;height:230px;display:flex;align-items:center;white-space:nowrap;font-weight:900;line-height:1}
+.mk-item[data-item="fx-12"] .f12-u{flex:0 0 auto;display:block;white-space:nowrap}
+</style>
+  <span class="f12-src" data-slot="主題字">一人公司</span>
+  <div class="f12-flow" data-mk-flow><div class="f12-rig"></div></div>
+<script>
+MK.scene(function (T, root) {
+  // 三條往左上傾斜 12 度的帶子：深色／藍色／深色交錯，相鄰兩條反方向捲動、速度各不同。
+  // 每 4 秒每條剛好走整數個「主題字・」，示範重播時頭尾一樣。
+  var txt = root.querySelector('.f12-src').textContent.trim() + '・';
+  var rig = root.querySelector('.f12-rig');
+  var P = 4, W = 2600;
+  var BANDS = [
+    { y: 175, cls: 'f12-dark', v: 300, dir: -1 },
+    { y: 425, cls: 'f12-blue', v: 400, dir: 1 },
+    { y: 675, cls: 'f12-dark', v: 240, dir: -1 }
+  ];
+  var rows = BANDS.map(function (b, i) {
+    var band = document.createElement('div'); band.className = 'f12-band ' + b.cls; band.style.top = b.y + 'px';
+    var row = document.createElement('div'); row.className = 'f12-row'; row.style.fontSize = '150px';
+    band.appendChild(row); rig.appendChild(band);
+    var probe = document.createElement('span'); probe.className = 'f12-u'; probe.textContent = txt; row.appendChild(probe);
+    var U = Math.ceil(probe.offsetWidth); row.removeChild(probe);
+    var per = Math.max(1, Math.round(b.v * P / U)) * U;
+    var n = Math.ceil((W + per) / U) + 1;
+    for (var j = 0; j < n; j++) { var u = document.createElement('span'); u.className = 'f12-u'; u.style.width = U + 'px'; u.textContent = txt; row.appendChild(u); }
+    return { el: row, per: per, dir: b.dir, ph: -((i * 0.41) % 1) * U };
+  });
+  MK.frame(function (t) {
+    var u = (t - T.T0) / P, f = u - Math.floor(u);
+    rows.forEach(function (r) {
+      var x = r.dir < 0 ? r.ph - f * r.per : r.ph - r.per + f * r.per;
+      r.el.style.transform = 'translateX(' + x.toFixed(2) + 'px)';
+    });
+  });
+});
+</script>
+</div>

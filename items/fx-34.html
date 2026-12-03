@@ -1,0 +1,75 @@
+<!--
+{
+ "id": "fx-34",
+ "name": "故障切片",
+ "group": "fx",
+ "family": "STYLE",
+ "layout": "full",
+ "when": "衝擊、出錯、腦袋當機的一瞬間：一行大字被切成六條橫條，講到時每條亂跳左右錯位、閃出藍色殘影，再一下子全部對齊（例：資訊爆炸、讀了就忘、系統崩潰）",
+ "avoid": "要正面、穩定地強調一句結論改用 fx-24；要列出好幾個要注意的問題改用 x-warnings；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["文字 ≤ 6 字", "建議 2.5–4 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "結果就是：資訊爆炸", "t": 0.5}
+ ],
+ "duration": 3.4,
+ "slots": {"文字": "資訊爆炸"},
+ "slot_limits": {"文字": 6},
+ "source": "fx/effects/fx-34-glitch-slices",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "故障那一下配一聲短的 glitch 雜訊",
+ "needs": "這支預設是藍色；如果這句話是在講錯誤、警告，可以請 AI 把文字換成桃紅色"
+}
+-->
+<div class="mk-item" data-item="fx-34">
+<style>
+.mk-item[data-item="fx-34"] .f34-a{left:960px;top:540px}
+.mk-item[data-item="fx-34"] .f34-box{position:relative;display:inline-block;white-space:nowrap;font-size:280px;font-weight:900;line-height:1.1}
+.mk-item[data-item="fx-34"] .f34-ghost{visibility:hidden}
+.mk-item[data-item="fx-34"] .f34-sl{position:absolute;left:0;top:0;width:100%;height:100%}
+.mk-item[data-item="fx-34"] .f34-ly{position:absolute;left:0;top:0;white-space:nowrap}
+.mk-item[data-item="fx-34"] .f34-c1{color:#C4D9FF;opacity:.85}
+.mk-item[data-item="fx-34"] .f34-c2{color:var(--mark);opacity:.85}
+.mk-item[data-item="fx-34"] .f34-m{color:var(--g)}
+</style>
+  <div class="mk-anchor f34-a"><div class="f34-box" style="transform:translate(-50%,-50%)" data-overlap="ok"><span class="f34-ghost" data-slot="文字">資訊爆炸</span></div></div>
+<script>
+MK.scene(function (T, root) {
+  // 同一行字複製成 6 條水平切片。講到時有 0.64 秒的故障：每 0.08 秒一步，切片隨機左右錯開 30–140px，
+  // 有時閃出淡藍、深藍兩層錯色；每三步有一步完全對齊。之後全部對齊停住；片段後段再小小故障一次。亂數用固定種子
+  var box = root.querySelector('.f34-box'), ghost = root.querySelector('.f34-ghost');
+  if (ghost.offsetWidth > 1400) box.style.fontSize = Math.floor(280 * 1400 / ghost.offsetWidth) + 'px';
+  var txt = ghost.textContent, N = 6, slices = [];
+  for (var i = 0; i < N; i++) {
+    var sl = document.createElement('div');
+    sl.className = 'f34-sl';
+    sl.style.clipPath = 'inset(' + (i / N * 100).toFixed(3) + '% -400px ' + ((N - 1 - i) / N * 100).toFixed(3) + '% -400px)';
+    var L = ['f34-c1', 'f34-c2', 'f34-m'].map(function (c) {
+      var l = document.createElement('div'); l.className = 'f34-ly ' + c; l.textContent = txt; sl.appendChild(l); return l;
+    });
+    box.appendChild(sl);
+    slices.push(L);
+  }
+  function rnd(a, b, c) { var x = Math.sin(a * 12.9898 + b * 78.233 + c * 37.719 + 0.5) * 43758.5453; return x - Math.floor(x); }
+  var STEP = 0.08;
+  var wins = [{ a: T.T1 - 0.05, len: 0.64, amp: 1 }, { a: T.T1 + 1.7, len: 0.32, amp: 0.5 }];
+  MK.frame(function (t) {
+    var w = null;
+    wins.forEach(function (x) { if (t >= x.a && t < x.a + x.len && x.a + x.len < T.END - 0.3) w = x; });
+    slices.forEach(function (L, i) {
+      var dx = 0, ca = 0;
+      if (w) {
+        var j = Math.floor((t - w.a) / STEP);
+        if (j % 3 !== 2) {
+          if (rnd(i, j, 1) < 0.75) dx = (rnd(i, j, 2) < 0.5 ? -1 : 1) * (30 + rnd(i, j, 3) * 110) * w.amp;
+          if (rnd(i, j, 4) < 0.55) ca = (8 + rnd(i, j, 5) * 10) * w.amp;
+        }
+      }
+      L[0].style.transform = 'translateX(' + (dx + ca).toFixed(1) + 'px)';
+      L[1].style.transform = 'translateX(' + (dx - ca).toFixed(1) + 'px)';
+      L[0].style.visibility = L[1].style.visibility = ca ? 'visible' : 'hidden';
+      L[2].style.transform = 'translateX(' + dx.toFixed(1) + 'px)';
+    });
+  });
+});
+</script>
+</div>

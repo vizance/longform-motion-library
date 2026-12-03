@@ -1,0 +1,94 @@
+<!--
+{
+ "id": "x-trend-blocks",
+ "name": "方塊堆疊",
+ "group": "scene",
+ "family": "數字",
+ "layout": "board",
+ "when": "同一個量在 3–5 個時間點的變化，數字小、一格一格數得出來（剛開始寫一篇要 9 小時，半年後 6 小時，一年後 4 小時，現在只要 2 小時）",
+ "avoid": "數字大或要看精確比例改用 x-trend；只有兩組數字改用 x-numbers 或 x-before-after；在比誰最多改用 x-rank；超過 5 組改用 t-04d-table",
+ "limits": ["3–5 組", "每組 1–10 格（只能是整數）", "標題 ≤ 10 字", "時間標籤 ≤ 4 字", "圖例 ≤ 6 字", "單位 ≤ 2 字", "第一組離開頭 ≥ 2 秒", "每組相隔 ≥ 2.4 秒", "最後一組後 ≥ 3.2 秒"],
+ "binds": [
+  {"key": "T1", "say": "剛開始寫一篇要 9 個小時", "t": 2.0},
+  {"key": "T2", "say": "半年後變成 6 小時", "t": 4.4},
+  {"key": "T3", "say": "一年後 4 小時", "t": 6.8},
+  {"key": "T4", "say": "現在只要 2 小時", "t": 9.2}
+ ],
+ "duration": 12.6,
+ "slots": {
+  "標題": "寫一篇文章要多久",
+  "圖例": "＝ 1 小時",
+  "單位": "小時",
+  "時間1": "剛開始", "數值1": "9",
+  "時間2": "半年後", "數值2": "6",
+  "時間3": "一年後", "數值3": "4",
+  "時間4": "現在", "數值4": "2"
+ },
+ "slot_limits": {"標題": 10, "圖例": 6, "單位": 2, "時間1": 4, "數值1": 2, "時間2": 4, "數值2": 2, "時間3": 4, "數值3": 2, "時間4": 4, "數值4": 2},
+ "needs": "方塊會照數值自動疊；只要 3 組時請 AI 刪掉第 4 組，要 5 組時照樣多加一組",
+ "source": "custom/x-trend-blocks",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "最後一組疊完一聲 impact"
+}
+-->
+<div class="mk-item" data-item="x-trend-blocks">
+<style>
+.mk-item[data-item="x-trend-blocks"] .xtb-lab{left:80px;top:108px}
+.mk-item[data-item="x-trend-blocks"] .xtb-key{left:1010px;top:224px;display:flex;align-items:center;gap:16px;font-size:34px;font-weight:700;white-space:nowrap;color:var(--ink2)}
+.mk-item[data-item="x-trend-blocks"] .xtb-key i{display:block;width:58px;height:38px;background:var(--sk);flex:none}
+.mk-item[data-item="x-trend-blocks"] .xtb-wire{left:80px;top:200px;width:1260px;height:730px}
+.mk-item[data-item="x-trend-blocks"] .xtb-base{stroke:var(--ink2);stroke-width:3;fill:none}
+.mk-item[data-item="x-trend-blocks"] .xtb-g{position:absolute;top:0;width:0;height:0}
+.mk-item[data-item="x-trend-blocks"] .xtb-b{position:absolute;left:-62px;width:124px;height:38px;background:var(--sk);opacity:0}
+.mk-item[data-item="x-trend-blocks"] .xtb-g.xtb-last .xtb-b{background:var(--grad)}
+.mk-item[data-item="x-trend-blocks"] .xtb-val{position:absolute;left:-120px;width:240px;display:flex;justify-content:center;align-items:baseline;gap:8px;white-space:nowrap}
+.mk-item[data-item="x-trend-blocks"] .xtb-num{display:inline-block;font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;font-size:80px;line-height:1;padding-top:8px;transform-origin:50% 70%}
+.mk-item[data-item="x-trend-blocks"] .xtb-unit{display:inline-block;font-size:32px;font-weight:700;color:var(--ink2)}
+.mk-item[data-item="x-trend-blocks"] .xtb-tl{position:absolute;left:-120px;top:858px;width:240px;text-align:center;font-size:36px;font-weight:700;white-space:nowrap;color:var(--ink2)}
+</style>
+  <div class="label xtb-lab" data-off="0" data-anim="up" data-d="0.5"><span class="k">COUNT</span><span class="xtb-title" data-slot="標題">寫一篇文章要多久</span></div>
+  <div class="mk-abs xtb-key" data-off="0.55" data-anim="pop" data-d="0.4"><i></i><span data-slot="圖例">＝ 1 小時</span></div>
+  <svg class="mk-wire xtb-wire" viewBox="80 200 1260 730">
+    <path class="xtb-base" d="M140 840 H1320"/>
+  </svg>
+  <div class="xtb-g"><div class="xtb-val"><span class="xtb-num" data-slot="數值1">9</span><span class="xtb-unit" data-slot="單位">小時</span></div><span class="xtb-tl" data-slot="時間1">剛開始</span></div>
+  <div class="xtb-g"><div class="xtb-val"><span class="xtb-num" data-slot="數值2">6</span><span class="xtb-unit" data-slot="單位">小時</span></div><span class="xtb-tl" data-slot="時間2">半年後</span></div>
+  <div class="xtb-g"><div class="xtb-val"><span class="xtb-num" data-slot="數值3">4</span><span class="xtb-unit" data-slot="單位">小時</span></div><span class="xtb-tl" data-slot="時間3">一年後</span></div>
+  <div class="xtb-g"><div class="xtb-val"><span class="xtb-num" data-slot="數值4">2</span><span class="xtb-unit" data-slot="單位">小時</span></div><span class="xtb-tl" data-slot="時間4">現在</span></div>
+<script>
+MK.scene(function (T, root) {
+  var gs = [].slice.call(root.querySelectorAll('.xtb-g')), n = gs.length;
+  var keys = ['T1', 'T2', 'T3', 'T4', 'T5'];
+  var X0 = 140, W = 1180, BASE = 840, BH = 38, GAP = 6, DROP = 0.12;   // 一格掉下來間隔 0.12 秒
+  gs[n - 1].classList.add('xtb-last');
+  MK.chars('.xtb-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  MK.draw('.xtb-base', T.T0 + 1.2, { dur: 0.5 });
+  var stacks = gs.map(function (g, i) {
+    g.style.left = (X0 + W / n * (i + 0.5)).toFixed(1) + 'px';
+    var num = g.querySelector('.xtb-num'), v = Math.max(1, Math.min(10, Math.round(parseFloat(num.textContent) || 1)));
+    var t0 = T[keys[i]], blocks = [];
+    for (var k = 0; k < v; k++) {
+      var b = document.createElement('i'); b.className = 'xtb-b'; b.style.top = (BASE - (k + 1) * (BH + GAP)) + 'px';
+      g.insertBefore(b, g.firstChild); blocks.push(b);
+    }
+    var val = g.querySelector('.xtb-val'); val.style.top = (BASE - v * (BH + GAP) - 124) + 'px';
+    MK.chars(g.querySelector('.xtb-tl'), T.T0 + 1.25 + i * 0.12, { mode: 'drop' });
+    MK.chars(g.querySelector('.xtb-unit'), t0, { mode: 'rise' });
+    MK.count(num, t0, { from: 0, to: v, dur: v * DROP + 0.25, ease: 'linear' });   // 數到時方塊剛好疊完
+    return { t0: t0, blocks: blocks, val: val, done: t0 + (v - 1) * DROP + 0.3 };
+  });
+  var lastS = stacks[n - 1];
+  MK.beat(gs[n - 1].querySelector('.xtb-num'), lastS.done, { scale: 1.2 });
+  MK.frame(function (t) {
+    stacks.forEach(function (s) {
+      s.val.style.opacity = MK.prog(t, s.t0, 0.25).toFixed(3);
+      s.blocks.forEach(function (b, k) {
+        var a = s.t0 + k * DROP, p = MK.prog(t, a, 0.3);
+        b.style.opacity = t < a ? '0' : Math.min(1, p * 4).toFixed(3);
+        b.style.transform = 'translateY(' + (-56 * (1 - MK.ease.in2(p))).toFixed(2) + 'px)';   // 往下掉、落定
+      });
+    });
+  });
+});
+</script>
+</div>

@@ -1,0 +1,88 @@
+<!--
+{
+ "id": "x-warnings",
+ "name": "警告逐條聚焦",
+ "group": "scene",
+ "family": "清單",
+ "layout": "board",
+ "when": "一組 2–3 條要小心的事，一條一句，右邊同時給對應的做法（寫作有三件事要小心：不要邊寫邊改、別一次寫太長、發文前要唸過）",
+ "avoid": "只有 1 條警告改用 t-07-key-point；4 條以上改用 t-04a-list；先講痛點再給一個解法改用 x-fix；要逐條打勾完成改用 x-checklist",
+ "limits": ["2–3 條", "標題 ≤ 10 字", "每條 ≤ 8 字（各條字數差 ≤ 1 字）", "右邊做法 ≤ 7 字", "第一條離開頭 ≥ 1.6 秒", "每條相隔 ≥ 2.5 秒", "最後一條後 ≥ 4.6 秒"],
+ "binds": [
+  {"key": "W1", "say": "第一，不要邊寫邊改", "t": 1.6},
+  {"key": "W2", "say": "第二，別一次寫太長", "t": 4.1},
+  {"key": "W3", "say": "第三，發文前一定要唸過一遍", "t": 6.6}
+ ],
+ "duration": 11.2,
+ "slots": {
+  "標題": "寫作要小心的三件事",
+  "警告1": "不要邊寫邊改",
+  "做法1": "先寫完再修",
+  "警告2": "別一次寫太長",
+  "做法2": "拆成三篇短文",
+  "警告3": "發文前要唸過",
+  "做法3": "唸一遍找卡頓"
+ },
+ "slot_limits": {"標題": 10, "警告1": 8, "做法1": 7, "警告2": 8, "做法2": 7, "警告3": 8, "做法3": 7},
+ "needs": "右邊的圖示是示範用（筆、分段、麥克風），換主題時請 AI 換成相符的圖示；只要 2 條時跟 AI 說「只要 2 條」，套用時會自動拿掉第 3 條和第 3 張示意",
+ "rows": {"min": 2, "max": 3, "binds": ["W1", "W2", "W3"]},
+ "source": "custom/x-warnings",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="x-warnings">
+<style>
+.mk-item[data-item="x-warnings"] .xw-lab{left:80px;top:108px}
+.mk-item[data-item="x-warnings"] .xw-row{position:absolute;left:100px;width:660px;height:150px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);display:flex;align-items:center;gap:30px;padding:0 34px}
+.mk-item[data-item="x-warnings"] .xw-ib{width:84px;height:84px;display:flex;align-items:center;justify-content:center;background:var(--r);color:#fff;font-size:48px;flex:none}
+.mk-item[data-item="x-warnings"] .xw-t{font-size:50px;font-weight:900;white-space:nowrap;line-height:1.2}
+.mk-item[data-item="x-warnings"] .xw-no{position:absolute;right:26px;top:18px;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:30px;letter-spacing:3px;color:var(--ink2)}
+.mk-item[data-item="x-warnings"] .xw-panel{left:810px;top:300px;width:510px;height:510px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.mk-item[data-item="x-warnings"] .xw-pk{position:absolute;left:32px;top:30px;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:28px;letter-spacing:6px;line-height:1;color:var(--m)}
+.mk-item[data-item="x-warnings"] .xw-fig{position:absolute;left:0;right:0;top:70px;bottom:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+.mk-item[data-item="x-warnings"] .xw-fic{font-size:170px;color:var(--m)}
+.mk-item[data-item="x-warnings"] .xw-ft{font-size:48px;font-weight:900;white-space:nowrap}
+</style>
+  <div class="label xw-lab" data-off="0" data-anim="up" data-d="0.5"><span class="k">WARNING</span><span class="xw-title" data-slot="標題">寫作要小心的三件事</span></div>
+  <div class="xw-row" style="top:300px" data-bind="W1" data-off="0" data-anim="pop" data-d="0.4" data-hl-bind="W1" data-hl-off="0.6" data-hlout-bind="W2" data-hlout-off="0.6" data-row="1">
+    <span class="xw-ib"><svg class="i xw-ic" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>
+    <span class="xw-t" data-slot="警告1">不要邊寫邊改</span><span class="xw-no">01</span></div>
+  <div class="xw-row" style="top:480px" data-bind="W2" data-off="0" data-anim="pop" data-d="0.4" data-hl-bind="W2" data-hl-off="0.6" data-hlout-bind="W3" data-hlout-off="0.6" data-row="2">
+    <span class="xw-ib"><svg class="i xw-ic" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>
+    <span class="xw-t" data-slot="警告2">別一次寫太長</span><span class="xw-no">02</span></div>
+  <div class="xw-row" style="top:660px" data-bind="W3" data-off="0" data-anim="pop" data-d="0.4" data-hl-bind="W3" data-hl-off="0.6" data-hlout-bind="W3" data-hlout-off="2.0" data-row="3">
+    <span class="xw-ib"><svg class="i xw-ic" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>
+    <span class="xw-t" data-slot="警告3">發文前要唸過</span><span class="xw-no">03</span></div>
+  <div class="mk-abs xw-panel" data-bind="W1" data-off="0" data-anim="pop" data-d="0.45">
+    <span class="xw-pk">DO THIS</span>
+    <div class="xw-fig" data-bind="W1" data-off="0.05" data-anim="pop" data-d="0.4" data-bind-out="W2" data-off-out="0" data-od="0.25" data-row="1">
+      <svg class="i xw-fic" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+      <span class="xw-ft" data-slot="做法1">先寫完再修</span></div>
+    <div class="xw-fig" data-bind="W2" data-off="0.1" data-anim="pop" data-d="0.4" data-bind-out="W3" data-off-out="0" data-od="0.25" data-row="2">
+      <svg class="i xw-fic" viewBox="0 0 24 24"><path d="M4 3.5h16v5H4zM4 10.5h16v5H4zM4 17.5h16v3H4z"/></svg>
+      <span class="xw-ft" data-slot="做法2">拆成三篇短文</span></div>
+    <div class="xw-fig" data-bind="W3" data-off="0.1" data-anim="pop" data-d="0.4" data-row="3">
+      <svg class="i xw-fic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M8.5 21.5h7"/></svg>
+      <span class="xw-ft" data-slot="做法3">唸一遍找卡頓</span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var rows = [].slice.call(root.querySelectorAll('.xw-row')), figs = [].slice.call(root.querySelectorAll('.xw-fig'));
+  var keys = ['W1', 'W2', 'W3'], n = rows.length;
+  var bal = Math.min(T[keys[n - 1]] + 2.0, T.END - 1.6);
+  MK.chars('.xw-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  rows.forEach(function (r, i) {
+    var t = T[keys[i]];
+    MK.chars(r.querySelector('.xw-t'), t + 0.12, { mode: 'rise', stagger: 0.04 });
+    MK.draw(r.querySelector('.xw-ic'), t + 0.15, { dur: 0.5 });
+    // 講到下一條時，這一條壓暗到 0.4；最後一條講完 2 秒全部亮回
+    if (i < n - 1) MK.dim(r, T[keys[i + 1]] + 0.6, { to: 0.4, back: bal });
+  });
+  figs.forEach(function (f, i) {
+    if (i >= n) return;
+    MK.draw(f.querySelector('.xw-fic'), T[keys[i]] + 0.3, { dur: 0.7, stagger: 0.1 });
+    MK.chars(f.querySelector('.xw-ft'), T[keys[i]] + 0.35, { mode: 'rise', stagger: 0.04 });
+  });
+});
+</script>
+</div>

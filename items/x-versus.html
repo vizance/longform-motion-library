@@ -1,0 +1,132 @@
+<!--
+{
+ "id": "x-versus",
+ "name": "A vs B 逐項比較",
+ "group": "scene",
+ "family": "對比",
+ "layout": "board",
+ "when": "兩個選項在 2–3 個面向上比，每個面向都有數字（找一則舊筆記，筆記本要 15 分鐘、卡片盒 1 分鐘；每週寫出的文章，筆記本 1 篇、卡片盒 3 篇）",
+ "avoid": "沒有數字的特點對照改用 t-04b-compare；同一件事前後的變化改用 x-before-after；超過 3 個面向或超過 2 個選項改用 t-04d-table；在比誰最多改用 x-rank",
+ "limits": ["2–3 個面向", "標題 ≤ 10 字", "兩邊名稱各 ≤ 4 字", "面向名稱 ≤ 4 字（把單位寫進去，例「找到分鐘」）", "數字 ≤ 4 位", "每列要寫哪一邊贏", "兩個標頭出現完 ≥ 2.6 秒才講第一個面向", "每列相隔 ≥ 2.5 秒", "結論後 ≥ 5.2 秒"],
+ "binds": [
+  {"key": "T1", "say": "找一則舊筆記，筆記本要 15 分鐘，卡片盒 1 分鐘", "t": 2.6},
+  {"key": "T2", "say": "每週寫出的文章，一篇對三篇", "t": 5.1},
+  {"key": "T3", "say": "不過上手要多久，筆記本當天就會", "t": 7.6},
+  {"key": "WIN", "say": "整體來說，卡片盒勝出", "t": 10.1}
+ ],
+ "duration": 15.3,
+ "slots": {
+  "標題": "筆記本 vs 卡片盒",
+  "名稱A": "筆記本",
+  "名稱B": "卡片盒",
+  "面向1": "找到分鐘", "A1": "15", "B1": "1",
+  "面向2": "每週篇數", "A2": "1", "B2": "3",
+  "面向3": "上手天數", "A3": "1", "B3": "14"
+ },
+ "slot_limits": {"標題": 10, "名稱A": 4, "名稱B": 4, "面向1": 4, "A1": 4, "B1": 4, "面向2": 4, "A2": 4, "B2": 4, "面向3": 4, "A3": 4, "B3": 4},
+ "needs": "每一列要告訴 AI 哪一邊贏（數字越小越好的面向，例如花多少分鐘，贏的是小的那邊），整體贏家也要指定；兩邊的圖示是示範用；只要 2 個面向時請 AI 刪掉第 3 列；沒有結論句時請 AI 拿掉結論那一拍",
+ "source": "custom/x-versus",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "結論一聲 success"
+}
+-->
+<div class="mk-item" data-item="x-versus">
+<style>
+.mk-item[data-item="x-versus"] .xv-lab{left:80px;top:108px}
+.mk-item[data-item="x-versus"] .xv-hd{position:absolute;top:230px;width:440px;height:120px}
+.mk-item[data-item="x-versus"] .xv-hin{position:absolute;inset:0;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);display:flex;align-items:center;gap:22px;padding:0 30px;font-size:52px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-versus"] .xv-A .xv-hin{justify-content:flex-end}
+.mk-item[data-item="x-versus"] .xv-hfill{position:absolute;inset:0;background:var(--grad);opacity:0}
+.mk-item[data-item="x-versus"] .xv-hglow{position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--g),0 0 36px rgba(139,182,252,.4);opacity:0}
+.mk-item[data-item="x-versus"] .xv-hic{position:relative;font-size:56px;color:var(--m)}
+.mk-item[data-item="x-versus"] .xv-hn{position:relative;display:inline-block}
+.mk-item[data-item="x-versus"] .xv-vs{left:650px;top:245px;width:120px;height:90px;display:flex;align-items:center;justify-content:center;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:72px;line-height:1;padding-top:8px;color:var(--m)}
+.mk-item[data-item="x-versus"] .xv-row{position:absolute;left:0;top:0;width:0;height:0}
+.mk-item[data-item="x-versus"] .xv-rin{position:absolute;left:100px;width:1220px;height:150px;transform-origin:710px 75px}
+.mk-item[data-item="x-versus"] .xv-asp{position:absolute;left:510px;top:0;width:200px;text-align:center;font-size:34px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.mk-item[data-item="x-versus"] .xv-tr{position:absolute;top:62px;width:400px;height:52px;background:var(--row)}
+.mk-item[data-item="x-versus"] .xv-tA{left:140px}
+.mk-item[data-item="x-versus"] .xv-tB{left:680px}
+.mk-item[data-item="x-versus"] .xv-fl{position:absolute;top:0;bottom:0;background:var(--sk)}
+.mk-item[data-item="x-versus"] .xv-tA .xv-fl{right:0;transform-origin:right center}
+.mk-item[data-item="x-versus"] .xv-tB .xv-fl{left:0;transform-origin:left center}
+.mk-item[data-item="x-versus"] .xv-fl.xv-w{background:var(--grad)}
+.mk-item[data-item="x-versus"] .xv-n{position:absolute;top:48px;width:130px;font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;font-size:72px;line-height:1;padding-top:8px;color:var(--ink2)}
+.mk-item[data-item="x-versus"] .xv-nA{left:0;text-align:right}
+.mk-item[data-item="x-versus"] .xv-nB{left:1090px;text-align:left}
+.mk-item[data-item="x-versus"] .xv-n.xv-w{color:var(--ink)}
+.mk-item[data-item="x-versus"] .xv-n b{display:inline-block;font-weight:700;transform-origin:50% 70%}
+</style>
+  <div class="label xv-lab" data-off="0" data-anim="up" data-d="0.5"><span class="k">VERSUS</span><span class="xv-title" data-slot="標題">筆記本 vs 卡片盒</span></div>
+  <div class="xv-hd xv-A" style="left:200px"><div class="xv-hin"><div class="xv-hfill"></div><div class="xv-hglow"></div><span class="xv-hn" data-slot="名稱A">筆記本</span>
+    <svg class="i xv-hic" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></div></div>
+  <div class="mk-abs xv-vs" data-off="0.6" data-anim="pop" data-d="0.4">VS</div>
+  <div class="xv-hd xv-B" style="left:780px" data-winner="yes"><div class="xv-hin"><div class="xv-hfill"></div><div class="xv-hglow"></div>
+    <svg class="i xv-hic" viewBox="0 0 24 24"><path d="M3 9h18v12H3z"/><path d="M6 9V5h12v4M8.5 5V2.5h7V5"/><path d="M9 14h6"/></svg><span class="xv-hn" data-slot="名稱B">卡片盒</span></div></div>
+  <div class="xv-row" data-win="b"><div class="xv-rin" style="top:410px">
+    <span class="xv-asp" data-slot="面向1">找到分鐘</span>
+    <div class="xv-tr xv-tA"><div class="xv-fl"></div></div><div class="xv-tr xv-tB"><div class="xv-fl"></div></div>
+    <span class="xv-n xv-nA"><b data-slot="A1">15</b></span><span class="xv-n xv-nB"><b data-slot="B1">1</b></span></div></div>
+  <div class="xv-row" data-win="b"><div class="xv-rin" style="top:580px">
+    <span class="xv-asp" data-slot="面向2">每週篇數</span>
+    <div class="xv-tr xv-tA"><div class="xv-fl"></div></div><div class="xv-tr xv-tB"><div class="xv-fl"></div></div>
+    <span class="xv-n xv-nA"><b data-slot="A2">1</b></span><span class="xv-n xv-nB"><b data-slot="B2">3</b></span></div></div>
+  <div class="xv-row" data-win="a"><div class="xv-rin" style="top:750px">
+    <span class="xv-asp" data-slot="面向3">上手天數</span>
+    <div class="xv-tr xv-tA"><div class="xv-fl"></div></div><div class="xv-tr xv-tB"><div class="xv-fl"></div></div>
+    <span class="xv-n xv-nA"><b data-slot="A3">1</b></span><span class="xv-n xv-nB"><b data-slot="B3">14</b></span></div></div>
+<script>
+MK.scene(function (T, root) {
+  var rows = [].slice.call(root.querySelectorAll('.xv-row')), n = rows.length;
+  var keys = ['T1', 'T2', 'T3'], at = rows.map(function (r, i) { return T[keys[i]]; });
+  var A = root.querySelector('.xv-A'), B = root.querySelector('.xv-B');
+  var W = A.hasAttribute('data-winner') ? A : B, Lo = W === A ? B : A;   // 整體贏家：標頭上有 data-winner 的那一邊
+  var hasWin = T.WIN !== undefined;
+  var bal = Math.min((hasWin ? T.WIN : at[n - 1]) + 2.6, T.END - 1.6);
+  MK.chars('.xv-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  // 標頭：A 由左擦開、B 由右擦開，圖示描線
+  MK.wipe(A, T.T0 + 1.0, { dir: 'right', dur: 0.5 });
+  MK.wipe(B, T.T0 + 1.5, { dir: 'left', dur: 0.5 });
+  MK.draw(A.querySelector('.xv-hic'), T.T0 + 1.15, { dur: 0.7 });
+  MK.draw(B.querySelector('.xv-hic'), T.T0 + 1.65, { dur: 0.7 });
+  rows.forEach(function (r, i) {
+    var t = at[i], win = r.getAttribute('data-win') === 'a' ? 'a' : 'b';
+    var na = r.querySelector('.xv-nA b'), nb = r.querySelector('.xv-nB b');
+    var a = parseFloat(na.textContent) || 0, b = parseFloat(nb.textContent) || 0, mx = Math.max(a, b) || 1;
+    var fa = r.querySelector('.xv-tA .xv-fl'), fb = r.querySelector('.xv-tB .xv-fl');
+    fa.style.width = (400 * a / mx) + 'px'; fb.style.width = (400 * b / mx) + 'px';
+    (win === 'a' ? fa : fb).classList.add('xv-w'); (win === 'a' ? na : nb).parentNode.classList.add('xv-w');
+    // 這一列彈出，0.15 秒後兩條同時長、數字同時跑，0.8 秒贏的數字重拍
+    var rin = r.querySelector('.xv-rin');
+    MK.wipe(rin, t, { dir: 'down', dur: 0.35 });
+    MK.chars(r.querySelector('.xv-asp'), t + 0.05, { mode: 'rise', stagger: 0.04 });
+    MK.grow(fa, t + 0.15, { dur: 0.65 }); MK.grow(fb, t + 0.15, { dur: 0.65 });
+    MK.count(na, t + 0.15, { from: 0, to: a, dur: 0.65 }); MK.count(nb, t + 0.15, { from: 0, to: b, dur: 0.65 });
+    MK.beat(win === 'a' ? na : nb, t + 0.8, { scale: 1.2 });
+    r.__t = t;
+  });
+  if (hasWin) {
+    MK.beat(W.querySelector('.xv-hn'), T.WIN, { scale: 1.1 });
+    MK.dim(Lo, T.WIN + 0.6, { to: 0.5, back: bal });
+  }
+  var hfill = W.querySelector('.xv-hfill'), hglow = W.querySelector('.xv-hglow'), hic = W.querySelector('.xv-hic');
+  MK.frame(function (t) {
+    // 前一列退後（亮度 0.6、縮小 0.96）；結論時各列都退後；回均衡亮回
+    rows.forEach(function (r, i) {
+      var back = i + 1 < n ? at[i + 1] : (hasWin ? T.WIN : 1e9);
+      var k = MK.ease.inOut2(MK.prog(t, back, 0.35)) * (1 - MK.ease.inOut2(MK.prog(t, bal, 0.35)));
+      var rin = r.querySelector('.xv-rin');
+      rin.style.transform = 'scale(' + (1 - 0.04 * k).toFixed(4) + ')';
+      rin.style.filter = k > 0.001 ? 'opacity(' + (1 - 0.4 * k).toFixed(4) + ')' : '';
+    });
+    if (!hasWin) return;
+    var f = MK.ease.out3(MK.prog(t, T.WIN, 0.3));                                                   // 贏家底色亮起（留著）
+    hfill.style.opacity = f.toFixed(3);
+    hic.style.color = f > 0.5 ? '#fff' : '';
+    var g = MK.ease.out3(MK.prog(t, T.WIN + 0.6, 0.35)) * (1 - MK.ease.inOut2(MK.prog(t, bal, 0.35)));   // 聚焦：抬起發光
+    hglow.style.opacity = g.toFixed(3);
+    W.querySelector('.xv-hin').style.transform = 'translateY(' + (-8 * g).toFixed(2) + 'px) scale(' + (1 + 0.03 * g).toFixed(4) + ')';
+  });
+});
+</script>
+</div>

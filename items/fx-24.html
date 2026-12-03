@@ -1,0 +1,53 @@
+<!--
+{
+ "id": "fx-24",
+ "name": "立體擠出",
+ "group": "fx",
+ "family": "DEPTH",
+ "layout": "full",
+ "when": "一句很短、要有分量的大標題或結論：字一出來就往後長出厚度，厚度的方向慢慢繞圈，像有一盞燈繞著字走（例：先寫再說、知識複利）",
+ "avoid": "要「蓋章定案」的口號改用 fx-03；句子超過 6 字改用 fx-38；三四個詞輪流改用 fx-23；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["文字 ≤ 6 字", "建議 3–5 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "我的建議只有四個字：先寫再說", "t": 0.3}
+ ],
+ "duration": 4.0,
+ "slots": {"文字": "先寫再說"},
+ "slot_limits": {"文字": 6},
+ "source": "fx/effects/fx-24-extrude-text",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "字長出厚度那一刻一聲 impact"
+}
+-->
+<div class="mk-item" data-item="fx-24">
+<style>
+.mk-item[data-item="fx-24"] .f24-a{left:960px;top:540px}
+.mk-item[data-item="fx-24"] .f24-w{font-size:280px;font-weight:900;line-height:1;white-space:nowrap;color:var(--g)}
+</style>
+  <div class="mk-anchor f24-a"><div class="f24-w" style="transform:translate(-50%,-50%)" data-slot="文字">先寫再說</div></div>
+<script>
+MK.scene(function (T, root) {
+  // 淺藍字後面疊 36 層由藍到深藍的複本（每層 2.25px）形成厚度；講到時厚度 0.5 秒長出來並重拍一下，
+  // 之後厚度方向 4 秒繞一整圈
+  var w = root.querySelector('.f24-w');
+  var LAYERS = 36, STEP = 2.25, P = 4;
+  if (w.offsetWidth > 1500) w.style.fontSize = Math.floor(280 * 1500 / w.offsetWidth) + 'px';
+  var A = [27, 100, 217], B = [6, 24, 62];   // #1B64D9 → 深藍
+  var cols = [];
+  for (var k = 1; k <= LAYERS; k++) {
+    var f = (k - 1) / (LAYERS - 1);
+    cols.push('rgb(' + A.map(function (v, i) { return Math.round(v + (B[i] - v) * f); }).join(',') + ')');
+  }
+  MK.beat(w, T.T1 + 0.35, { scale: 1.06, up: 0.1, dur: 0.4 });
+  MK.frame(function (t) {
+    var grow = MK.ease.out3(MK.prog(t, T.T1, 0.5));
+    var th = (t - T.T0) / P * Math.PI * 2 + Math.PI / 4;
+    var dx = Math.cos(th) * STEP * grow, dy = Math.sin(th) * STEP * grow;
+    var parts = [];
+    for (var k = 1; k <= LAYERS; k++) parts.push((dx * k).toFixed(2) + 'px ' + (dy * k).toFixed(2) + 'px 0 ' + cols[k - 1]);
+    parts.push((dx * LAYERS * 1.1).toFixed(1) + 'px ' + (dy * LAYERS * 1.1 + 12).toFixed(1) + 'px 30px rgba(0,0,0,.55)');
+    w.style.textShadow = parts.join(',');
+  });
+});
+</script>
+</div>

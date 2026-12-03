@@ -1,0 +1,84 @@
+<!--
+{
+ "id": "fx-09",
+ "name": "巨字捲動",
+ "group": "fx",
+ "family": "FLOW",
+ "layout": "full",
+ "when": "開場或進入新主題時，把主題字當成滿版背景吸睛：超大字橫向一直捲過去、快慢交替，下方一行小字反方向等速捲動（例：創造閱讀時間）",
+ "avoid": "要讓觀眾停下來看清楚一句結論改用 fx-03 或 t-15-quote-full；正式的章節切換改用 t-01-chapter；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["主題字 ≤ 8 字", "整段 3–4 秒（每 4 秒循環一輪，可以更長）", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "今天要聊的是：怎麼創造閱讀時間", "t": 0.3}
+ ],
+ "duration": 4.0,
+ "slots": {"主題字": "創造閱讀時間"},
+ "slot_limits": {"主題字": 8},
+ "source": "fx/effects/fx-09-huge-text-scroll",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="fx-09">
+<style>
+.mk-item[data-item="fx-09"] .f9-src{display:none}
+.mk-item[data-item="fx-09"] .f9-row{position:absolute;left:0;display:flex;white-space:nowrap;line-height:1;font-weight:900}
+.mk-item[data-item="fx-09"] .f9-u{flex:0 0 auto;display:block;white-space:nowrap}
+.mk-item[data-item="fx-09"] .f9-u i{font-style:normal}
+.mk-item[data-item="fx-09"] .f9-big{color:var(--g)}
+.mk-item[data-item="fx-09"] .f9-big i{color:var(--ink)}
+.mk-item[data-item="fx-09"] .f9-small{color:var(--ink);letter-spacing:.12em}
+.mk-item[data-item="fx-09"] .f9-small i{color:var(--g)}
+.mk-item[data-item="fx-09"] .f9-rule{position:absolute;left:0;width:1920px;height:2px;background:var(--rule)}
+</style>
+  <span class="f9-src" data-slot="主題字">創造閱讀時間</span>
+  <div class="f9-flow" data-mk-flow>
+    <div class="f9-row f9-big"></div>
+    <div class="f9-rule" style="top:830px"></div>
+    <div class="f9-row f9-small"></div>
+    <div class="f9-rule" style="top:932px"></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 超大字一路往左捲，速度快—慢—快（每 4 秒一輪，接縫處速度相同，看不出接頭）；下方小字往右等速捲動。
+  // 每一輪剛好走整數個「主題字・」，所以示範 4 秒重播時畫面頭尾一樣。
+  var txt = root.querySelector('.f9-src').textContent.trim();
+  var P = 4;
+  function build(row, fs, top) {
+    row.style.fontSize = fs + 'px'; row.style.top = top + 'px';
+    var probe = document.createElement('span'); probe.className = 'f9-u'; probe.innerHTML = '';
+    probe.appendChild(document.createTextNode(txt)); var d = document.createElement('i'); d.textContent = '・'; probe.appendChild(d);
+    row.appendChild(probe);
+    var U = Math.ceil(probe.offsetWidth);
+    row.removeChild(probe);
+    return U;
+  }
+  function fill(row, U, per) {
+    var n = Math.ceil((1920 + per) / U) + 1;
+    for (var i = 0; i < n; i++) {
+      var u = document.createElement('span'); u.className = 'f9-u'; u.style.width = U + 'px';
+      u.appendChild(document.createTextNode(txt)); var d = document.createElement('i'); d.textContent = '・'; u.appendChild(d);
+      row.appendChild(u);
+    }
+  }
+  var big = root.querySelector('.f9-big'), small = root.querySelector('.f9-small');
+  var bfs = 420;
+  var bU = build(big, bfs, 0);
+  if (bU < 1400) { bfs = Math.min(560, Math.floor(bfs * 1400 / bU)); bU = build(big, bfs, 0); }
+  big.style.top = Math.round(470 - bfs * 0.55) + 'px';
+  var bPer = Math.max(1, Math.round(640 * P / bU)) * bU;
+  fill(big, bU, bPer);
+  var sU = build(small, 64, 850);
+  var sPer = Math.max(1, Math.round(260 * P / sU)) * sU;
+  fill(small, sU, sPer);
+  var A = 0.8;
+  function fss(p) { return p + A / (2 * Math.PI) * Math.sin(2 * Math.PI * p); }   // 速度＝1＋0.8·cos，頭尾同速
+  MK.frame(function (t) {
+    var u = (t - T.T0) / P, k = Math.floor(u), f = u - k;
+    var bx = -(fss(f) * bPer);
+    var sx = -sPer + (f * sPer);
+    big.style.transform = 'translateX(' + bx.toFixed(2) + 'px)';
+    small.style.transform = 'translateX(' + sx.toFixed(2) + 'px)';
+  });
+});
+</script>
+</div>

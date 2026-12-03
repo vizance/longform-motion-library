@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>播放｜朱騏的長片動畫庫</title>
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<header class="hd"><div class="wrap"><a class="brand" href="index.html"><span class="dot"></span>朱騏的長片動畫庫</a><nav><a href="index.html">全部動畫</a><a href="rules.html">動態規則</a></nav></div></header>
+<main class="wrap play">
+  <p class="back"><a href="index.html">← 回到全部動畫</a></p>
+  <div class="ptitle"><span class="no" id="pno"></span><h1 id="pname">載入中</h1><span class="tag" id="ptag"></span></div>
+  <div class="stage"><div class="pvbox big" id="pbox"><iframe id="pframe" title="動畫預覽"></iframe></div></div>
+  <div class="ctrl">
+    <button type="button" class="btn" id="pbtn" aria-label="暫停">暫停</button>
+    <div class="scrub"><input type="range" id="pr" min="0" max="10" step="0.01" value="0" aria-label="拖曳時間"><div class="marks" id="pmarks"></div></div>
+    <span class="time" id="ptime">0.0 秒</span>
+  </div>
+  <div class="pinfo">
+    <dl id="pdl"></dl>
+    <div class="acts"><button type="button" class="btn copy" id="pcopy">複製片段</button></div>
+  </div>
+</main>
+<footer class="ft"><p>改作自 Dean Lin（林鼎淵）auto-edit-workspace，<a href="https://github.com/dean9703111/auto-edit-workspace">https://github.com/dean9703111/auto-edit-workspace</a> ，情境模板與動畫以 CC BY 4.0 授權。本站內容同樣以 CC BY 4.0 釋出。</p></footer>
+<script src="data.js"></script>
+<script src="assets/site.js"></script>
+</body></html>

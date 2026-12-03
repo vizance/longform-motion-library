@@ -1,0 +1,80 @@
+<!--
+{
+ "id": "x-wordcut",
+ "name": "同字異材快切",
+ "group": "scene",
+ "family": "其他",
+ "layout": "board",
+ "when": "整支影片最想讓觀眾記住的那一個詞：揭曉今天的主題、喊出一個方法的名字、結論的關鍵詞（例：今天要講的就是，卡片盒）",
+ "avoid": "一集只能用 1 次，第二次就沒有效果；要放一整句話改用 t-15-quote；只是句子裡的一個重點詞改用 t-07-key-point 或字卡動態 fx-03；講者露臉時想要更有衝擊感改用 x-wall",
+ "limits": ["一集最多 1 次", "詞 ≤ 4 字", "副標 ≤ 12 字", "引子到那個詞相隔 ≥ 2.5 秒", "講完那個詞後 ≥ 3 秒"],
+ "binds": [
+  {"key": "OPEN", "say": "今天要跟你分享的方法，就是", "t": 1.0},
+  {"key": "HIT", "say": "卡片盒", "t": 3.6}
+ ],
+ "duration": 7.0,
+ "slots": {"詞": "卡片盒", "副標": "讓讀過的書變成你的資產"},
+ "slot_limits": {"詞": 4, "副標": 12},
+ "needs": "不用另外準備圖片。那個詞會在畫面上用五種材質出現，換詞時五處會一起換",
+ "source": "custom/x-wordcut",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "停在藍色大字那一下一聲 impact（重拍）"
+}
+-->
+<div class="mk-item" data-item="x-wordcut">
+<style>
+.mk-item[data-item="x-wordcut"] .wc-card{position:absolute;left:80px;top:210px;width:1260px;height:700px;overflow:hidden;border-radius:2px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.mk-item[data-item="x-wordcut"] .wc-p{position:absolute;left:0;top:0;width:1260px;height:700px;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap}
+.mk-item[data-item="x-wordcut"] .wc-w{display:block;font-size:240px;line-height:1;font-weight:900;letter-spacing:8px}
+.mk-item[data-item="x-wordcut"] .wc-p1{background:#F4F5F7;color:#1A1D24;gap:34px}
+.mk-item[data-item="x-wordcut"] .wc-p1 .wc-w{padding:26px 44px 30px;border-top:10px double #1A1D24;border-bottom:10px double #1A1D24}
+.mk-item[data-item="x-wordcut"] .wc-bars{display:flex;flex-direction:column;gap:14px;width:900px}
+.mk-item[data-item="x-wordcut"] .wc-bars i{display:block;height:14px;background:#6E7589}
+.mk-item[data-item="x-wordcut"] .wc-bars i:last-child{width:620px}
+.mk-item[data-item="x-wordcut"] .wc-mast{font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:36px;letter-spacing:10px;color:#1A1D24}
+.mk-item[data-item="x-wordcut"] .wc-p2{background:#0B0D12}
+.mk-item[data-item="x-wordcut"] .wc-p2 .wc-w{color:transparent;-webkit-text-stroke:4px #F4F5F7;font-weight:500}
+.mk-item[data-item="x-wordcut"] .wc-p3{background:var(--gt)}
+.mk-item[data-item="x-wordcut"] .wc-p3 .wc-w{color:var(--g);text-shadow:12px 12px 0 #0B0D12}
+.mk-item[data-item="x-wordcut"] .wc-p4{background:var(--card);color:var(--ink)}
+.mk-item[data-item="x-wordcut"] .wc-p4 .wc-w{font-size:190px}
+.mk-item[data-item="x-wordcut"] .wc-p4 .wc-ghost{color:transparent;-webkit-text-stroke:3px var(--g);opacity:.45}
+.mk-item[data-item="x-wordcut"] .wc-p5{background:#0B0D12;color:var(--g);flex-direction:row;gap:36px}
+.mk-item[data-item="x-wordcut"] .wc-p5 .wc-w{font-size:200px;font-family:"SF Mono",Menlo,monospace}
+.mk-item[data-item="x-wordcut"] .wc-cur{display:block;width:96px;height:200px;background:var(--g)}
+.mk-item[data-item="x-wordcut"] .wc-p6{background:var(--grad);color:#fff;gap:30px}
+.mk-item[data-item="x-wordcut"] .wc-big{display:inline-block;transform-origin:50% 55%}
+.mk-item[data-item="x-wordcut"] .wc-line{width:480px;height:16px;background:#fff}
+.mk-item[data-item="x-wordcut"] .wc-sub{font-size:52px;font-weight:700;color:#fff;letter-spacing:2px}
+</style>
+  <div class="wc-card" data-bind="OPEN" data-off="0" data-anim="pop" data-d="0.3" data-overlap="ok">
+    <div class="wc-p wc-p1"><span class="wc-mast">THE DAILY NOTE</span><div class="wc-bars"><i></i><i></i></div><span class="wc-w" data-slot="詞">卡片盒</span><div class="wc-bars"><i></i><i></i><i></i></div></div>
+    <div class="wc-p wc-p2"><span class="wc-w" data-slot="詞">卡片盒</span></div>
+    <div class="wc-p wc-p3"><span class="wc-w" data-slot="詞">卡片盒</span></div>
+    <div class="wc-p wc-p4"><span class="wc-w wc-ghost" data-slot="詞">卡片盒</span><span class="wc-w" data-slot="詞">卡片盒</span><span class="wc-w wc-ghost" data-slot="詞">卡片盒</span></div>
+    <div class="wc-p wc-p5"><span class="wc-w">&gt;</span><span class="wc-w" data-slot="詞">卡片盒</span><i class="wc-cur"></i></div>
+    <div class="wc-p wc-p6"><span class="wc-w wc-big" data-slot="詞">卡片盒</span><div class="wc-line"></div><span class="wc-sub" data-slot="副標">讓讀過的書變成你的資產</span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var layers = [].slice.call(root.querySelectorAll('.wc-p'));
+  // 拍 1 講到引子：視窗彈出（外層 data-anim），第一層白紙印刷材質停在畫面上
+  // 快切：講到那個詞前 0.8 秒起，每 0.2 秒硬切一層（描邊 → 色塊 → 殘影 → 終端機），最後一層藍色大字剛好落在 HIT
+  var starts = layers.map(function (l, i) { return i === 0 ? -1e9 : T.HIT - 0.8 + (i - 1) * 0.2; });
+  MK.frame(function (t) {
+    var cur = 0;
+    for (var i = 0; i < starts.length; i++) if (t >= starts[i]) cur = i;
+    layers.forEach(function (l, i) { l.style.visibility = i === cur ? 'visible' : 'hidden'; });
+  });
+  // 終端機那一層的游標：亮滅只看時間
+  MK.frame(function (t) {
+    var c = root.querySelector('.wc-cur');
+    c.style.opacity = Math.floor((t - T.HIT) / 0.1) % 2 === 0 ? '1' : '0.25';
+  });
+  // 拍 2 講到那個詞：藍色大字重拍 → ＋0.15 底線由左擦開 → ＋0.35 副標逐字上浮
+  MK.beat('.wc-big', T.HIT, { scale: 1.12, up: 0.1, dur: 0.4 });
+  MK.wipe('.wc-line', T.HIT + 0.15, { dir: 'right', dur: 0.4 });
+  MK.chars('.wc-sub', T.HIT + 0.35, { mode: 'rise', stagger: 0.035 });
+});
+</script>
+</div>

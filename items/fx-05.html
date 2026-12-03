@@ -1,0 +1,71 @@
+<!--
+{
+ "id": "fx-05",
+ "name": "動態堆疊",
+ "group": "fx",
+ "family": "IMPACT",
+ "layout": "full",
+ "when": "兩組並列的短詞或上下句要有節奏地丟出來時：每組兩行，第一行從左、第二行從右滑進來疊成一組，講到第二組時整組往上推走換下一組（例：先寫／再改、少想／多做）",
+ "avoid": "兩件事要逐項比較優缺點改用 x-versus 或 t-04b-compare；只有一個詞要強調改用 fx-01；超過兩組改用 t-12-keywords；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["固定兩組、每組上下兩行", "每行 ≤ 6 字", "兩組相隔 ≥ 1.8 秒", "整段約 4 秒", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "我寫作只有一個原則：先寫，再改", "t": 0.3},
+  {"key": "T2", "say": "換成行動就是：少想，多做", "t": 2.1}
+ ],
+ "duration": 4.0,
+ "slots": {"第一組上": "先寫", "第一組下": "再改", "第二組上": "少想", "第二組下": "多做"},
+ "slot_limits": {"第一組上": 6, "第一組下": 6, "第二組上": 6, "第二組下": 6},
+ "source": "fx/effects/fx-05-kinetic-stack",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="fx-05">
+<style>
+.mk-item[data-item="fx-05"] .f5-g{position:absolute;left:120px;top:190px;width:1680px;height:700px}
+.mk-item[data-item="fx-05"] .f5-l{position:absolute;left:0;width:1680px;height:330px;display:flex;align-items:center;justify-content:center}
+.mk-item[data-item="fx-05"] .f5-a{top:20px}
+.mk-item[data-item="fx-05"] .f5-b{top:350px}
+.mk-item[data-item="fx-05"] .f5-t{display:inline-block;font-weight:900;font-size:240px;line-height:1.2;letter-spacing:.04em;white-space:nowrap}
+.mk-item[data-item="fx-05"] .f5-a .f5-t{color:var(--ink)}
+.mk-item[data-item="fx-05"] .f5-b .f5-t{color:var(--g)}
+</style>
+  <div class="f5-g">
+    <div class="f5-l f5-a"><span class="f5-t" data-slot="第一組上">先寫</span></div>
+    <div class="f5-l f5-b"><span class="f5-t" data-slot="第一組下">再改</span></div>
+  </div>
+  <div class="f5-g">
+    <div class="f5-l f5-a"><span class="f5-t" data-slot="第二組上">少想</span></div>
+    <div class="f5-l f5-b"><span class="f5-t" data-slot="第二組下">多做</span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 每組：上行（白）從左邊揭開滑入、0.12 秒後下行（藍）從右邊揭開滑入，疊成上下一組。
+  // 講到第二組時，第一組整組往上推走淡出，第二組同樣兩行左右滑入；最後一組停到結尾。
+  var gs = [].slice.call(root.querySelectorAll('.f5-g'));
+  var at = [T.T1, T.T2];
+  gs.forEach(function (g, gi) {
+    var ts = [].slice.call(g.querySelectorAll('.f5-t'));
+    ts.forEach(function (s) { if (s.offsetWidth > 1600) s.style.fontSize = Math.floor(240 * 1600 / s.offsetWidth) + 'px'; });
+  });
+  var IN = 0.45, OUT = 0.3;
+  MK.frame(function (t) {
+    gs.forEach(function (g, gi) {
+      var a = at[gi];
+      var exitAt = gi + 1 < at.length ? at[gi + 1] - 0.3 : 1e9;
+      var e = MK.ease.in2(MK.prog(t, exitAt, OUT));
+      g.style.transform = e > 0 ? 'translateY(' + (-160 * e).toFixed(1) + 'px)' : '';
+      g.style.opacity = t < a ? 0 : (1 - e).toFixed(3);
+      [].slice.call(g.querySelectorAll('.f5-t')).forEach(function (s, li) {
+        var k = MK.prog(t, a + li * 0.12, IN), q = 1 - Math.pow(1 - k, 4);
+        var dir = li === 0 ? -1 : 1;
+        s.style.transform = 'translateX(' + (dir * 60 * (1 - q)).toFixed(1) + 'px)';
+        // 從進來的那一側揭開
+        var cut = (100 * (1 - q)).toFixed(2) + '%';
+        s.style.clipPath = li === 0 ? 'inset(-10% ' + cut + ' -10% 0)' : 'inset(-10% 0 -10% ' + cut + ')';
+        s.style.opacity = k > 0 ? 1 : 0;
+      });
+    });
+  });
+});
+</script>
+</div>

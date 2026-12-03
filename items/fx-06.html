@@ -1,0 +1,50 @@
+<!--
+{
+ "id": "fx-06",
+ "name": "縱向伸縮",
+ "group": "fx",
+ "family": "IMPACT",
+ "layout": "full",
+ "when": "語氣輕快、想讓一個關鍵詞有彈性和流行感時：每個字輪流上下伸縮，像在跟著節拍彈跳（例：每天寫一點、輕鬆開始）",
+ "avoid": "嚴肅、警告或要讓人停下來思考的內容改用 fx-03 或 t-15-quote-full；要重重強調一次改用 fx-01；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["關鍵詞 ≤ 6 字", "整段約 3 秒（每 1.5 秒伸縮一輪）", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "不用一次寫很多，每天寫一點就好", "t": 0.3}
+ ],
+ "duration": 3.0,
+ "slots": {"關鍵詞": "每天寫一點"},
+ "slot_limits": {"關鍵詞": 6},
+ "source": "fx/effects/fx-06-stretch-text",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="fx-06">
+<style>
+.mk-item[data-item="fx-06"] .f6-box{position:absolute;left:120px;top:140px;width:1680px;height:800px;display:flex;align-items:center;justify-content:center}
+.mk-item[data-item="fx-06"] .f6-w{font-weight:900;font-size:280px;line-height:1;white-space:nowrap;color:var(--g)}
+.mk-item[data-item="fx-06"] .f6-c{display:inline-block;transform-origin:50% 50%;padding:0 .03em}
+.mk-item[data-item="fx-06"] .f6-c.f6-alt{color:var(--ink)}
+</style>
+  <div class="f6-box" data-overlap="ok"><div class="f6-w" data-slot="關鍵詞">每天寫一點</div></div>
+<script>
+MK.scene(function (T, root) {
+  // 每個字的高度在 0.4–1.6 倍之間來回伸縮（正弦），字與字之間錯開相位，看起來像一道波從左跑到右。
+  // 每 1.5 秒一輪，示範 3 秒剛好兩輪，重播時頭尾銜接。白藍兩色隔字交錯。
+  var w = root.querySelector('.f6-w'), txt = w.textContent.replace(/\s+/g, '');
+  var fs = 280;
+  if (w.offsetWidth > 1600) fs = Math.floor(280 * 1600 / w.offsetWidth);
+  w.style.fontSize = fs + 'px';
+  w.textContent = '';
+  var cs = Array.from(txt).map(function (c, i) {
+    var s = document.createElement('span'); s.className = 'f6-c' + (i % 2 ? ' f6-alt' : ''); s.textContent = c; w.appendChild(s); return s;
+  });
+  var P = 1.5, ph = (Math.PI * 2) / Math.max(4, cs.length) * 1.1;
+  MK.frame(function (t) {
+    var u = (t - T.T0) / P;
+    cs.forEach(function (c, i) {
+      c.style.transform = 'scaleY(' + (1 + 0.6 * Math.sin(Math.PI * 2 * u - i * ph)).toFixed(4) + ')';
+    });
+  });
+});
+</script>
+</div>

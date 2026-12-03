@@ -1,0 +1,89 @@
+<!--
+{
+ "id": "x-slider",
+ "name": "前後拉桿",
+ "group": "scene",
+ "family": "對比",
+ "layout": "board",
+ "when": "同一個畫面整理前、整理後的差別（例：這是整理前的筆記，這是整理後）：兩張一樣構圖的截圖疊在一起，講到「之後」拉桿一甩揭開，再慢慢掃回中間讓人看清差在哪",
+ "avoid": "兩張不同的畫面改用 t-04b-compare；有數字在變改用 x-before-after 或 x-numbers；程式改前改後改用 x-code-diff；沒有截圖、只是兩種做法比較改用 x-versus",
+ "limits": ["標題 ≤ 12 字", "前後標籤各 ≤ 4 字", "講到「之前」要在開頭 1.5 秒內", "「之前」到「之後」相隔 ≥ 2.5 秒", "講到「之後」後 ≥ 5 秒"],
+ "binds": [
+  {"key": "TS", "say": "你看，這是整理前的筆記", "t": 0.6},
+  {"key": "TW", "say": "這是整理後", "t": 3.3}
+ ],
+ "duration": 8.6,
+ "slots": {"標題": "同一篇讀書筆記", "之前": "整理前", "之後": "整理後"},
+ "slot_limits": {"標題": 12, "之前": 4, "之後": 4},
+ "needs": "要兩張構圖一樣的截圖（之前、之後各一張，16:9 橫的，同一個視窗大小）。預覽裡的深色畫面是示意，套用時請 AI 換成你給的兩張圖片",
+ "source": "custom/x-slider",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "拉桿一甩那一下一聲 impact；慢慢掃回去不配"
+}
+-->
+<div class="mk-item" data-item="x-slider">
+<style>
+.mk-item[data-item="x-slider"] .sl-lbl{left:80px;top:108px}
+.mk-item[data-item="x-slider"] .sl-box{position:absolute;left:150px;top:236px;width:1120px;height:630px;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);overflow:hidden;background:var(--card)}
+.mk-item[data-item="x-slider"] .sl-img{position:absolute;left:0;top:0;width:1120px;height:630px}
+.mk-item[data-item="x-slider"] .sl-img svg{display:block}
+.mk-item[data-item="x-slider"] .sl-handle{position:absolute;left:0;top:0;width:0;height:630px}
+.mk-item[data-item="x-slider"] .sl-handle i{position:absolute;left:-3px;top:0;width:6px;height:630px;background:#F4F5F7;box-shadow:0 0 18px rgba(0,0,0,.5)}
+.mk-item[data-item="x-slider"] .sl-knob{position:absolute;left:-38px;top:277px;width:76px;height:76px;border-radius:50%;background:var(--mark);box-shadow:0 0 0 5px #F4F5F7,0 8px 22px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.mk-item[data-item="x-slider"] .sl-knob svg{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:square}
+.mk-item[data-item="x-slider"] .sl-tag{position:absolute;top:24px;height:56px;display:flex;align-items:center;padding:0 22px;font-size:32px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-slider"] .sl-tb{right:24px;background:var(--n);color:var(--ink)}
+.mk-item[data-item="x-slider"] .sl-ta{left:24px;background:var(--grad);color:#fff}
+.mk-item[data-item="x-slider"] .ms-bg{fill:var(--card)}
+.mk-item[data-item="x-slider"] .ms-bg2{fill:#14171D}
+.mk-item[data-item="x-slider"] .ms-bar{fill:var(--row)}
+.mk-item[data-item="x-slider"] .ms-sk{fill:var(--sk)}
+.mk-item[data-item="x-slider"] .ms-g{fill:var(--mark)}
+.mk-item[data-item="x-slider"] .ms-lt{fill:var(--g)}
+.mk-item[data-item="x-slider"] .ms-pp{fill:#F4F5F7}
+.mk-item[data-item="x-slider"] .ms-pk{fill:#6E7589}
+.mk-item[data-item="x-slider"] .ms-tx{fill:var(--ink)}
+</style>
+  <div class="label sl-lbl" data-off="0.3" data-anim="up" data-d="0.45"><span class="k">BEFORE / AFTER</span><span class="sl-title" data-slot="標題">同一篇讀書筆記</span></div>
+  <div class="sl-box" data-bind="TS" data-off="0" data-anim="up" data-d="0.5" data-overlap="ok">
+    <!-- 之前：亂糟糟的筆記（換成你的「之前」截圖） -->
+    <div class="sl-img sl-before"><svg width="1120" height="630" viewBox="0 0 1120 630"><rect class="ms-bg2" width="1120" height="630"/><rect class="ms-bar" width="1120" height="44"/>
+      <rect class="ms-sk" x="70" y="88" width="420" height="16"/><rect class="ms-sk" x="70" y="118" width="610" height="12"/><rect class="ms-sk" x="70" y="140" width="300" height="12"/><rect class="ms-sk" x="420" y="160" width="520" height="12"/><rect class="ms-sk" x="70" y="186" width="760" height="12"/>
+      <rect class="ms-pk" x="640" y="74" width="300" height="70" transform="rotate(4 790 109)"/><rect class="ms-sk" x="120" y="226" width="240" height="12"/><rect class="ms-sk" x="380" y="226" width="400" height="12"/><rect class="ms-sk" x="70" y="252" width="900" height="12"/>
+      <rect class="ms-bar" x="150" y="290" width="330" height="130" transform="rotate(-5 315 355)"/><rect class="ms-sk" x="180" y="320" width="250" height="10" transform="rotate(-5 315 355)"/><rect class="ms-sk" x="180" y="346" width="200" height="10" transform="rotate(-5 315 355)"/>
+      <rect class="ms-sk" x="560" y="300" width="460" height="12"/><rect class="ms-sk" x="620" y="324" width="300" height="12"/><rect class="ms-sk" x="540" y="350" width="420" height="12"/><rect class="ms-bar" x="700" y="390" width="280" height="110" transform="rotate(6 840 445)"/>
+      <rect class="ms-sk" x="70" y="460" width="520" height="12"/><rect class="ms-sk" x="200" y="486" width="340" height="12"/><rect class="ms-sk" x="70" y="512" width="610" height="12"/><rect class="ms-sk" x="380" y="548" width="560" height="12"/><rect class="ms-sk" x="90" y="574" width="230" height="12"/></svg></div>
+    <!-- 之後：整理好的筆記（換成你的「之後」截圖） -->
+    <div class="sl-img sl-after"><svg width="1120" height="630" viewBox="0 0 1120 630"><rect class="ms-bg" width="1120" height="630"/><rect class="ms-bar" width="1120" height="44"/>
+      <rect class="ms-tx" x="70" y="84" width="420" height="22"/><rect class="ms-lt" x="70" y="124" width="90" height="26"/><rect class="ms-lt" x="172" y="124" width="110" height="26"/><rect class="ms-lt" x="294" y="124" width="80" height="26"/>
+      <rect class="ms-g" x="70" y="186" width="14" height="14"/><rect class="ms-lt" x="100" y="184" width="260" height="16"/><rect class="ms-sk" x="100" y="214" width="560" height="11"/><rect class="ms-sk" x="100" y="236" width="520" height="11"/>
+      <rect class="ms-g" x="70" y="282" width="14" height="14"/><rect class="ms-lt" x="100" y="280" width="220" height="16"/><rect class="ms-sk" x="100" y="310" width="580" height="11"/><rect class="ms-sk" x="100" y="332" width="470" height="11"/>
+      <rect class="ms-g" x="70" y="378" width="14" height="14"/><rect class="ms-lt" x="100" y="376" width="300" height="16"/><rect class="ms-sk" x="100" y="406" width="540" height="11"/><rect class="ms-sk" x="100" y="428" width="500" height="11"/>
+      <rect class="ms-pp" x="740" y="186" width="310" height="200"/><rect class="ms-g" x="740" y="186" width="310" height="34"/><rect class="ms-pk" x="762" y="242" width="250" height="10"/><rect class="ms-pk" x="762" y="266" width="230" height="10"/><rect class="ms-pk" x="762" y="290" width="260" height="10"/><rect class="ms-pk" x="762" y="314" width="170" height="10"/><rect class="ms-lt" x="762" y="346" width="70" height="20"/><rect class="ms-lt" x="842" y="346" width="70" height="20"/>
+      <rect class="ms-bar" x="70" y="486" width="980" height="96"/><rect class="ms-g" x="70" y="486" width="8" height="96"/><rect class="ms-sk" x="100" y="514" width="620" height="11"/><rect class="ms-sk" x="100" y="540" width="420" height="11"/></svg></div>
+    <span class="sl-tag sl-tb" data-bind="TS" data-off="0.8" data-anim="pop" data-d="0.35" data-slot="之前">整理前</span>
+    <span class="sl-tag sl-ta" data-bind="TW" data-off="0.05" data-anim="pop" data-d="0.35" data-slot="之後">整理後</span>
+    <div class="sl-handle"><i></i><div class="sl-knob"><svg viewBox="0 0 44 44"><path d="M17 12 L7 22 L17 32 M27 12 L37 22 L27 32"/></svg></div></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var after = root.querySelector('.sl-after'), handle = root.querySelector('.sl-handle'), W = 1120;
+  MK.chars('.sl-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  // 拉桿位置（0＝最左、1＝最右）：停在左邊 → TW−0.15 往左預備 → TW 快甩到 76% → 回彈落在 70% → TW＋1.4 起 1.6 秒慢慢掃回 40%
+  function pos(t) {
+    var p = 0.05;
+    p = MK.lerp(p, 0.02, MK.ease.out2(MK.prog(t, T.TW - 0.15, 0.15)));
+    p = MK.lerp(p, 0.76, MK.ease.out3(MK.prog(t, T.TW, 0.4)));
+    p = MK.lerp(p, 0.70, MK.ease.inOut2(MK.prog(t, T.TW + 0.4, 0.4)));
+    p = MK.lerp(p, 0.40, MK.ease.inOut2(MK.prog(t, T.TW + 1.4, 1.6)));
+    return p;
+  }
+  MK.frame(function (t) {
+    var x = pos(t) * W;
+    after.style.clipPath = 'inset(0px ' + (W - x).toFixed(2) + 'px 0px 0px)';
+    handle.style.transform = 'translateX(' + x.toFixed(2) + 'px)';
+  });
+  MK.beat(root.querySelector('.sl-knob'), T.TW + 0.4, { scale: 1.15, up: 0.08, dur: 0.35 });
+});
+</script>
+</div>

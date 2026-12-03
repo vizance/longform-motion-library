@@ -1,0 +1,106 @@
+<!--
+{
+ "id": "x-fix",
+ "name": "痛點劃掉換解法",
+ "group": "scene",
+ "family": "對比",
+ "layout": "board",
+ "when": "先講 2–3 個痛點，接著「所以我…」給一個解法，20 秒內講完（打開空白頁發呆、素材散在各處、寫到一半卡住，所以我先建了一個卡片盒）",
+ "avoid": "只有一句「不是 X，而是 Y」改用 t-15-quote；痛點是要小心的事、沒有解法改用 x-warnings；同一件事前後差多少時間改用 x-before-after；痛點和解法隔超過 20 秒改用 t-04b-compare",
+ "limits": ["2–3 個痛點", "標題 ≤ 10 字", "痛點 ≤ 7 字", "解法 ≤ 6 字", "解法副句 ≤ 8 字（可不寫）", "第一個痛點離開頭 ≥ 1.5 秒", "痛點相隔 ≥ 2.5 秒", "最後一個痛點到解法 ≥ 2.9 秒", "解法後 ≥ 5.2 秒"],
+ "binds": [
+  {"key": "P1", "say": "打開空白頁就開始發呆", "t": 1.5},
+  {"key": "P2", "say": "要用的素材散在各處", "t": 4.0},
+  {"key": "P3", "say": "寫到一半就卡住", "t": 6.5},
+  {"key": "FIX", "say": "所以我先建了一個卡片盒", "t": 9.4}
+ ],
+ "duration": 14.6,
+ "slots": {
+  "標題": "每次寫作都卡關",
+  "痛點1": "打開空白頁發呆",
+  "痛點2": "素材散在各處",
+  "痛點3": "寫到一半卡住",
+  "解法": "先建卡片盒",
+  "副句": "素材隨手存進去"
+ },
+ "slot_limits": {"標題": 10, "痛點1": 7, "痛點2": 7, "痛點3": 7, "解法": 6, "副句": 8},
+ "needs": "解法的圖示是示範用（卡片盒），換主題時請 AI 換成相符的圖示；只要 2 個痛點時，請 AI 刪掉第 3 列；不需要副句時請 AI 刪掉那一行",
+ "source": "custom/x-fix",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "解法出現時一聲 shine"
+}
+-->
+<div class="mk-item" data-item="x-fix">
+<style>
+.mk-item[data-item="x-fix"] .xf-lab{left:80px;top:108px}
+.mk-item[data-item="x-fix"] .xf-col{left:0;top:0;width:0;height:0}
+.mk-item[data-item="x-fix"] .xf-row{position:absolute;left:100px;width:620px;height:130px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);display:flex;align-items:center;gap:26px;padding:0 34px}
+.mk-item[data-item="x-fix"] .xf-ic{font-size:60px;color:var(--pt);flex:none}
+.mk-item[data-item="x-fix"] .xf-tw{position:relative;font-size:48px;font-weight:900;white-space:nowrap;line-height:1.2}
+.mk-item[data-item="x-fix"] .xf-strike{position:absolute;left:-8px;top:50%;height:30px;margin-top:-15px;overflow:visible}
+.mk-item[data-item="x-fix"] .xf-strike path{fill:none;stroke:var(--pt);stroke-width:5;stroke-linecap:round}
+.mk-item[data-item="x-fix"] .xf-wire{left:730px;top:505px;width:110px;height:80px}
+.mk-item[data-item="x-fix"] .xf-card{left:850px;top:340px;width:470px;height:410px}
+.mk-item[data-item="x-fix"] .xf-in{position:absolute;inset:0;background:var(--card);box-shadow:inset 0 0 0 2px var(--g);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.mk-item[data-item="x-fix"] .xf-glow{position:absolute;inset:0;box-shadow:inset 0 0 0 4px var(--g),0 0 40px rgba(139,182,252,.4);opacity:0}
+.mk-item[data-item="x-fix"] .xf-sheen{position:absolute;inset:0;background:linear-gradient(100deg,rgba(244,245,247,0) 0%,rgba(244,245,247,.14) 50%,rgba(244,245,247,0) 100%) no-repeat;background-size:35% 100%;background-position:-60% 0;opacity:0}
+.mk-item[data-item="x-fix"] .xf-k{position:absolute;left:30px;top:28px;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:28px;letter-spacing:6px;line-height:1;color:var(--m)}
+.mk-item[data-item="x-fix"] .xf-ib{width:108px;height:108px;display:flex;align-items:center;justify-content:center;background:var(--grad);color:#fff;font-size:60px;flex:none}
+.mk-item[data-item="x-fix"] .xf-sol{display:inline-block;font-size:64px;font-weight:900;white-space:nowrap;line-height:1.2}
+.mk-item[data-item="x-fix"] .xf-sub{font-size:36px;font-weight:700;white-space:nowrap;color:var(--ink2)}
+</style>
+  <div class="label xf-lab" data-off="0" data-anim="up" data-d="0.5"><span class="k">PROBLEM → FIX</span><span class="xf-title" data-slot="標題">每次寫作都卡關</span></div>
+  <div class="mk-abs xf-col">
+    <div class="xf-row" style="top:300px"><svg class="i xf-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 16.5s-1.5-2-4-2-4 2-4 2M9 9h.01M15 9h.01"/></svg><span class="xf-tw"><span class="xf-t" data-slot="痛點1">打開空白頁發呆</span><svg class="xf-strike"><path/></svg></span></div>
+    <div class="xf-row" style="top:470px"><svg class="i xf-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 16.5s-1.5-2-4-2-4 2-4 2M9 9h.01M15 9h.01"/></svg><span class="xf-tw"><span class="xf-t" data-slot="痛點2">素材散在各處</span><svg class="xf-strike"><path/></svg></span></div>
+    <div class="xf-row" style="top:640px"><svg class="i xf-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 16.5s-1.5-2-4-2-4 2-4 2M9 9h.01M15 9h.01"/></svg><span class="xf-tw"><span class="xf-t" data-slot="痛點3">寫到一半卡住</span><svg class="xf-strike"><path/></svg></span></div>
+  </div>
+  <svg class="mk-wire xf-wire" viewBox="730 505 110 80">
+    <path class="mk-link xf-arrow" d="M740 545 H812"/>
+    <polygon class="mk-head xf-hd" points="834,545 812,533 812,557"/>
+  </svg>
+  <div class="mk-abs xf-card" data-bind="FIX" data-off="0" data-anim="pop" data-d="0.45"><div class="xf-in"><div class="xf-sheen" data-overlap="ok"></div><div class="xf-glow"></div>
+    <span class="xf-k">SOLUTION</span>
+    <span class="xf-ib"><svg class="i xf-sic" viewBox="0 0 24 24"><path d="M3 9h18v12H3z"/><path d="M6 9V5h12v4M8.5 5V2.5h7V5"/><path d="M9 14h6"/></svg></span>
+    <span class="xf-sol" data-slot="解法">先建卡片盒</span>
+    <span class="xf-sub" data-slot="副句">素材隨手存進去</span>
+  </div></div>
+<script>
+MK.scene(function (T, root) {
+  var rows = [].slice.call(root.querySelectorAll('.xf-row')), n = rows.length;
+  var keys = ['P1', 'P2', 'P3'], at = rows.map(function (r, i) { return T[keys[i]]; });
+  var col = root.querySelector('.xf-col'), FIX = T.FIX, bal = Math.min(FIX + 2.6, T.END - 1.6);
+  // 痛點只有 2 個時，兩列往下移，跟解法卡垂直置中
+  if (n === 2) rows.forEach(function (r, i) { r.style.top = (385 + i * 170) + 'px'; });
+  MK.chars('.xf-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  rows.forEach(function (r, i) {
+    // 波浪劃線：照字寬畫（載入時量一次）
+    var tw = r.querySelector('.xf-t').offsetWidth + 16, sv = r.querySelector('.xf-strike'), d = 'M0 15';
+    sv.setAttribute('width', tw); sv.setAttribute('height', 30); sv.setAttribute('viewBox', '0 0 ' + tw + ' 30');
+    for (var x = 0; x < tw; x += 24) d += ' q6 -10 12 0 t12 0';
+    sv.querySelector('path').setAttribute('d', d);
+    MK.wipe(r, at[i], { dir: 'right', dur: 0.45 });
+    MK.chars(r.querySelector('.xf-t'), at[i] + 0.12, { mode: 'rise', stagger: 0.04 });
+    MK.draw(r.querySelector('.xf-ic'), at[i] + 0.15, { dur: 0.5 });
+    if (i < n - 1) MK.dim(r, at[i + 1], { to: 0.6, back: FIX - 0.85 });   // 下一條出來時前一條退焦
+    MK.draw(sv, FIX - 0.75 + i * 0.1, { dur: 0.35, ease: 'out2' });       // 講到解法前 0.75 秒全部劃掉
+  });
+  MK.draw('.xf-arrow', FIX - 0.45, { dur: 0.4 });
+  MK.draw('.xf-sic', FIX + 0.15, { dur: 0.6 });
+  MK.chars('.xf-sol', FIX + 0.12, { mode: 'drop', stagger: 0.05 });
+  MK.chars('.xf-sub', FIX + 0.3, { mode: 'rise', stagger: 0.04 });
+  MK.beat('.xf-sol', FIX + 0.6, { scale: 1.1 });
+  MK.mark('.xf-sol', FIX + 0.6);
+  var hd = root.querySelector('.xf-hd'), glow = root.querySelector('.xf-glow'), sheen = root.querySelector('.xf-sheen');
+  MK.frame(function (t) {
+    hd.style.opacity = t >= FIX - 0.1 ? '1' : '0';
+    var k = 1 - 0.5 * MK.ease.inOut2(MK.prog(t, FIX - 0.4, 0.35)) + 0.2 * MK.ease.inOut2(MK.prog(t, bal, 0.35));   // 痛點欄 → 0.5，回均衡 → 0.7
+    col.style.filter = k >= 0.999 ? '' : 'opacity(' + k.toFixed(4) + ')';
+    var sp = MK.prog(t, FIX + 0.6, 0.7);
+    sheen.style.opacity = sp > 0 && sp < 1 ? '1' : '0';
+    sheen.style.backgroundPosition = (-60 + 220 * MK.ease.inOut2(sp)).toFixed(1) + '% 0';   // 光澤掃過
+    glow.style.opacity = (MK.ease.out3(MK.prog(t, FIX + 1.2, 0.35)) * (1 - MK.ease.inOut2(MK.prog(t, bal, 0.35)))).toFixed(3);
+  });
+});
+</script>
+</div>

@@ -1,0 +1,84 @@
+<!--
+{
+ "id": "x-wall",
+ "name": "情緒詞整面牆",
+ "group": "scene",
+ "family": "講者",
+ "layout": "th",
+ "when": "朱騏露臉，反覆強調一個詞、喊口號，或情緒最滿的那一句（例：學習最重要的就是輸出，把它寫下來）：朱騏身後整面換成藍色的牆，那個詞一排一排鋪滿",
+ "avoid": "沒有露臉、已經切到解說板的段落改用 x-wordcut 或 t-15-quote；一集超過 2 次就沒效果；詞超過 5 個字改用 t-15-quote；只是列出幾個重點詞改用 x-tags",
+ "limits": ["一集最多 2 次", "詞 ≤ 5 字", "兩次相隔 ≥ 2 秒", "第二次講完後 ≥ 2.6 秒", "整段 3–8 秒最好"],
+ "binds": [
+  {"key": "HIT", "say": "學習最重要的就是輸出", "t": 1.2},
+  {"key": "AGAIN", "say": "讀完就把它寫下來", "t": 3.6}
+ ],
+ "duration": 7.0,
+ "slots": {"詞": "輸出", "詞2": "寫下來"},
+ "slot_limits": {"詞": 5, "詞2": 5},
+ "needs": "「字在人後面」要一張朱騏的去背圖。預覽用的是一張靜態去背照；正式影片裡朱騏是會動的影片，目前剪輯流程沒有逐格去背，所以套用時只有兩種做法：一、這段朱騏幾乎不動、而且只有 2–3 秒，用同一格畫面截圖去背疊上去；二、朱騏會動或時間比較長，請 AI 把去背那一層拿掉，牆改成只鋪在畫面左右兩側、字在人旁邊。第二個詞不寫就跟第一個詞一樣",
+ "source": "custom/x-wall",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "牆出現那一下一聲 impact"
+}
+-->
+<div class="mk-item" data-item="x-wall">
+<style>
+.mk-item[data-item="x-wall"] .wl-wall{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--grad)}
+.mk-item[data-item="x-wall"] .wl-src{display:none}
+.mk-item[data-item="x-wall"] .wl-row{position:absolute;left:-40px;white-space:nowrap;font-size:132px;line-height:1;font-weight:900;letter-spacing:4px;color:#fff;transform-origin:50% 50%}
+.mk-item[data-item="x-wall"] .wl-b{left:-260px;color:transparent;-webkit-text-stroke:3px #fff}
+.mk-item[data-item="x-wall"] .wl-r1{top:110px}
+.mk-item[data-item="x-wall"] .wl-r2{top:250px}
+.mk-item[data-item="x-wall"] .wl-r3{top:390px}
+.mk-item[data-item="x-wall"] .wl-r4{top:530px}
+.mk-item[data-item="x-wall"] .wl-r5{top:670px}
+.mk-item[data-item="x-wall"] .wl-r6{top:810px}
+.mk-item[data-item="x-wall"] .wl-cut{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+</style>
+  <span class="wl-src wl-s1" data-slot="詞">輸出</span>
+  <span class="wl-src wl-s2" data-slot="詞2">寫下來</span>
+  <div class="wl-wall" data-mk-cutout>
+    <div class="wl-row wl-a wl-r1"></div>
+    <div class="wl-row wl-b wl-r2"></div>
+    <div class="wl-row wl-a wl-r3"></div>
+    <div class="wl-row wl-b wl-r4"></div>
+    <div class="wl-row wl-a wl-r5"></div>
+    <div class="wl-row wl-b wl-r6"></div>
+  </div>
+  <img class="wl-cut" data-mk-cutout src="assets/mk/speaker_cut.png" alt="">
+<script>
+MK.scene(function (T, root) {
+  // 每一排把詞重複鋪滿（載入時做一次）：實心排用第一個詞，空心排用第二個詞（沒寫就用同一個）
+  var w1 = root.querySelector('.wl-s1').textContent.trim(), w2 = root.querySelector('.wl-s2').textContent.trim() || w1;
+  [].slice.call(root.querySelectorAll('.wl-row')).forEach(function (r) {
+    var w = r.classList.contains('wl-b') ? w2 : w1;
+    r.textContent = new Array(14).join(w + '　');
+  });
+  var wall = root.querySelector('.wl-wall'), cut = root.querySelector('.wl-cut');
+  // 去背的朱騏只在牆出現後才疊上去（之前就是原本的畫面）
+  MK.frame(function (t) { cut.style.visibility = t >= T.HIT ? 'visible' : 'hidden'; });
+  // 拍 1 講到那個詞：牆由下往上擦開 → ＋0.1 實心字三排錯拍彈出（從大縮回來）
+  MK.wipe(wall, T.HIT, { dir: 'up', dur: 0.35 });
+  function popRows(sel, t0) {
+    [].slice.call(root.querySelectorAll(sel)).forEach(function (r, i) {
+      var a = t0 + i * 0.06;
+      MK.frame(function (t) {
+        var p = MK.prog(t, a, 0.4), k = MK.ease.out3(p);
+        r.style.opacity = t < a ? '0' : Math.min(1, p * 2.5).toFixed(4);
+        r.style.transform = 'scale(' + (1.2 - 0.2 * k).toFixed(4) + ')';
+      });
+    });
+  }
+  popRows('.wl-a', T.HIT + 0.1);
+  // 拍 2 講到第二次：空心字三排錯拍彈出，實心字跟著重拍一下
+  popRows('.wl-b', T.AGAIN);
+  [].slice.call(root.querySelectorAll('.wl-a')).forEach(function (r) {
+    MK.frame(function (t) {
+      if (t < T.AGAIN + 0.1 || t > T.AGAIN + 0.65) return;
+      var s = t < T.AGAIN + 0.2 ? MK.lerp(1, 1.04, MK.prog(t, T.AGAIN + 0.1, 0.1)) : MK.lerp(1.04, 1, MK.ease.out3(MK.prog(t, T.AGAIN + 0.2, 0.45)));
+      r.style.transform = 'scale(' + s.toFixed(4) + ')';
+    });
+  });
+});
+</script>
+</div>

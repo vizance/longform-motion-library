@@ -1,0 +1,106 @@
+<!--
+{
+ "id": "fx-25",
+ "name": "翻牌看板",
+ "group": "fx",
+ "family": "SWITCH",
+ "layout": "full",
+ "when": "像車站時刻表那樣公布一個答案或結果：每個字一格翻牌，講到時亂翻一陣，由左到右依序停在正確的字（例：今天的目標 → 寫 500 字）",
+ "avoid": "要公布一個數字的成長改用 fx-29；要有抽獎、揭曉的緊張感改用 fx-28；句子超過 7 個字（含數字）改用 fx-30；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["翻牌前、翻牌後各 ≤ 7 格（每個中文字、每個數字各佔一格，空白不算）", "兩句格數不同時，短的那句後面補空格", "建議 3–5 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "今天的目標就是：寫 500 字", "t": 1.0}
+ ],
+ "duration": 4.2,
+ "slots": {"翻牌前": "今天的目標", "翻牌後": "寫 500 字"},
+ "slot_limits": {"翻牌前": 7, "翻牌後": 9},
+ "source": "fx/effects/fx-25-split-flap",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "翻牌時一串細碎的喀啦聲，最後一格停住時一聲 ding"
+}
+-->
+<div class="mk-item" data-item="fx-25">
+<style>
+.mk-item[data-item="fx-25"] .f25-src{display:none}
+.mk-item[data-item="fx-25"] .f25-row{position:absolute;left:960px;top:540px;display:flex;align-items:center;transform:translate(-50%,-50%)}
+.mk-item[data-item="fx-25"] .f25-cell{position:relative;flex:none;perspective:700px}
+.mk-item[data-item="fx-25"] .f25-half{position:absolute;left:0;width:100%;overflow:hidden;background:var(--card);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+.mk-item[data-item="fx-25"] .f25-top{top:0;border-radius:12px 12px 0 0}
+.mk-item[data-item="fx-25"] .f25-bot{bottom:0;border-radius:0 0 12px 12px;background:#1E222A}
+.mk-item[data-item="fx-25"] .f25-flapT{transform-origin:50% 100%}
+.mk-item[data-item="fx-25"] .f25-flapB{transform-origin:50% 0%}
+.mk-item[data-item="fx-25"] .f25-g{position:absolute;left:0;width:100%;text-align:center;color:var(--ink);font-weight:900;white-space:pre}
+.mk-item[data-item="fx-25"] .f25-top .f25-g{top:0}
+.mk-item[data-item="fx-25"] .f25-bot .f25-g{bottom:0}
+.mk-item[data-item="fx-25"] .f25-line{position:absolute;left:0;width:100%;background:#0E1015;z-index:5}
+</style>
+  <span class="f25-src f25-a" data-slot="翻牌前">今天的目標</span>
+  <span class="f25-src f25-b" data-slot="翻牌後">寫 500 字</span>
+  <div class="f25-row" data-overlap="ok"></div>
+<script>
+MK.scene(function (T, root) {
+  // 每個字一格翻牌（上下兩片、中間一條縫）。一開始停在「翻牌前」；講到時每格快速翻過幾個亂字，
+  // 由左到右依序停在「翻牌後」的字（左邊先停、右邊翻比較久），停住的字變成藍色。亂字用固定種子算，每次都一樣
+  var row = root.querySelector('.f25-row');
+  function cells(s) { return Array.from(s.replace(/\s+/g, '')); }
+  var A = cells(root.querySelector('.f25-a').textContent), B = cells(root.querySelector('.f25-b').textContent);
+  var N = Math.max(A.length, B.length, 1);
+  while (A.length < N) A.push(' ');
+  while (B.length < N) B.push(' ');
+  var f = Math.min(210, Math.floor(1700 / (1.04 * N)));
+  var cw = Math.round(f * 0.96), ch = Math.round(f * 1.3), gap = Math.round(f * 0.08);
+  var LATIN = '0123456789ABCDEFGHJKLMNPRSTUVWXYZ';
+  var CJK = '讀寫卡片筆記時間專案課程想法輸出整理字句書頁天週月';
+  function isCJK(c) { return c.codePointAt(0) >= 0x2e80; }
+  function rnd(a, b) { var x = Math.sin(a * 12.9898 + b * 78.233 + 1.7) * 43758.5453; return x - Math.floor(x); }
+  var list = A.map(function (a, i) {
+    var el = document.createElement('div');
+    el.className = 'f25-cell';
+    el.style.cssText = 'width:' + cw + 'px;height:' + ch + 'px;margin:0 ' + gap / 2 + 'px;font-size:' + Math.round(f * 0.82) + 'px';
+    function mk(cls) {
+      var h = document.createElement('div'); h.className = 'f25-half ' + cls; h.style.height = ch / 2 + 'px';
+      var g = document.createElement('div'); g.className = 'f25-g'; g.style.height = ch + 'px'; g.style.lineHeight = ch + 'px';
+      h.appendChild(g); el.appendChild(h); return g;
+    }
+    var sT = mk('f25-top'), sB = mk('f25-bot'), fT = mk('f25-top f25-flapT'), fB = mk('f25-bot f25-flapB');
+    var line = document.createElement('div'); line.className = 'f25-line'; line.style.top = (ch / 2 - 3) + 'px'; line.style.height = '6px';
+    el.appendChild(line); row.appendChild(el);
+    // 這一格的字序列：翻牌前的字 → 幾個亂字 → 翻牌後的字
+    var Smax = Math.min(0.45 + 0.1 * (N - 1), 1.1);
+    var settle = Smax * (0.5 + 0.5 * (i / Math.max(1, N - 1)));
+    var K = Math.max(3, Math.round(settle / 0.09));
+    var seq = [a];
+    var pool = isCJK(B[i]) || (B[i] === ' ' && isCJK(a)) ? CJK : (/[0-9]/.test(B[i]) ? '0123456789' : LATIN);
+    for (var k = 1; k < K; k++) seq.push(pool[Math.floor(rnd(i + 1, k) * pool.length)]);
+    seq.push(B[i]);
+    return { sT: sT, sB: sB, fT: fT, fB: fB, fTh: fT.parentNode, fBh: fB.parentNode, seq: seq, K: K, per: settle / K };
+  });
+  var S0 = T.T1 - 0.25;   // 講到之前一點點開始翻，第一格約在講到時停住
+  MK.frame(function (t) {
+    list.forEach(function (c) {
+      var u = t - S0, cur = null;
+      if (u < 0) cur = c.seq[0];
+      else if (u >= c.K * c.per) cur = c.seq[c.K];
+      if (cur !== null) {
+        c.sT.textContent = c.sB.textContent = cur;
+        c.sT.style.color = c.sB.style.color = u >= c.K * c.per ? 'var(--g)' : '';
+        c.fTh.style.visibility = c.fBh.style.visibility = 'hidden';
+        return;
+      }
+      var k = Math.min(c.K - 1, Math.floor(u / c.per));
+      var old = c.seq[k], nxt = c.seq[k + 1], fr = (u - k * c.per) / c.per;
+      c.sT.textContent = nxt; c.sB.textContent = old;
+      c.sT.style.color = c.sB.style.color = '';
+      c.fT.textContent = old; c.fB.textContent = nxt;
+      if (fr < 0.5) {
+        c.fTh.style.visibility = 'visible'; c.fBh.style.visibility = 'hidden';
+        c.fTh.style.transform = 'rotateX(' + (-fr * 180).toFixed(2) + 'deg)';
+      } else {
+        c.fTh.style.visibility = 'hidden'; c.fBh.style.visibility = 'visible';
+        c.fBh.style.transform = 'rotateX(' + (90 - (fr - 0.5) * 180).toFixed(2) + 'deg)';
+      }
+    });
+  });
+});
+</script>
+</div>

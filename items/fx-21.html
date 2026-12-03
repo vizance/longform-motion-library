@@ -1,0 +1,81 @@
+<!--
+{
+ "id": "fx-21",
+ "name": "環形隧道",
+ "group": "fx",
+ "family": "DEPTH",
+ "layout": "full",
+ "when": "開場或換段時，把一個主題詞排成一圈一圈的文字環，從畫面中心往外飛出來，像鑽進這個詞裡面（例：創造閱讀時間、卡片盒筆記）",
+ "avoid": "要讓觀眾一眼讀清楚一句話時改用 fx-24（文字環會一直轉、適合當氣氛不適合當重點）；要列三四個詞輪流出現改用 fx-23；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["文字 ≤ 8 字（字越少環上重複越多次）", "建議 3–5 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "今天要聊的就是：創造閱讀時間", "t": 0.4}
+ ],
+ "duration": 4.2,
+ "slots": {"文字": "創造閱讀時間"},
+ "slot_limits": {"文字": 8},
+ "source": "fx/effects/fx-21-ring-tunnel",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "不配音效，或整段墊一聲低頻的 whoosh"
+}
+-->
+<div class="mk-item" data-item="fx-21">
+<style>
+.mk-item[data-item="fx-21"] .f21-src{display:none}
+.mk-item[data-item="fx-21"] .f21-field{position:absolute;left:960px;top:540px;width:0;height:0}
+.mk-item[data-item="fx-21"] .f21-c{position:absolute;left:0;top:0;font-weight:900;line-height:1;white-space:nowrap;will-change:transform,opacity}
+</style>
+  <span class="f21-src" data-slot="文字">創造閱讀時間</span>
+  <div class="f21-field" data-overlap="ok"></div>
+<script>
+MK.scene(function (T, root) {
+  // 五個同心文字環（字＋「・」沿圓排一圈），相位錯開，從中心以等比放大逼近、轉一點角度，到外圈淡掉；一直循環生成。
+  // 靠近畫面邊緣的字壓暗並交給畫面裁切（像隧道口的暗角）
+  var field = root.querySelector('.f21-field');
+  var txt = root.querySelector('.f21-src').textContent.replace(/\s+/g, '');
+  var tok = Array.from(txt + '・');
+  var M = tok.length * Math.ceil(22 / tok.length);
+  var NR = 5, R = 330, SMIN = 0.05, SMAX = 3.6, P = 4;
+  var fs = Math.max(30, Math.min(100, Math.floor(2 * Math.PI * R / (M * 1.15))));
+  var rings = [];
+  for (var k = 0; k < NR; k++) {
+    var chars = [];
+    for (var i = 0; i < M; i++) {
+      var c = document.createElement('div');
+      c.className = 'f21-c';
+      c.textContent = tok[i % tok.length];
+      c.style.fontSize = fs + 'px';
+      c.style.color = k % 2 ? 'var(--g)' : 'var(--ink)';
+      field.appendChild(c);
+      chars.push({ e: c, a: i / M * Math.PI * 2 });
+    }
+    rings.push({ chars: chars, dir: k % 2 ? -1 : 1 });
+  }
+  function edge(X, Y, half) {
+    var m = Math.min(X - 40, 1880 - X, Y - 40, 1040 - Y) - half;
+    return m >= 0 ? 0.45 + 0.55 * MK.clamp(m / 90) : 0.45 * MK.clamp(1 + m / 160);
+  }
+  MK.frame(function (t) {
+    var u = Math.max(0, t - T.T0);
+    rings.forEach(function (g, k) {
+      // 一開始只有中間三環，外圈的還沒生出來；之後每 0.8 秒從中心冒出一環
+      var raw = u / P + 0.5 - k / NR;
+      var born = raw >= 0;
+      var p = ((raw % 1) + 1) % 1;
+      var s = SMIN * Math.pow(SMAX / SMIN, p);
+      var op = born ? Math.min(p / 0.1, 1) * Math.max(0, Math.min((1 - p) / 0.25, 1)) : 0;
+      var rot = g.dir * p * 70 * Math.PI / 180;
+      var z = Math.round(p * 100);
+      g.chars.forEach(function (c) {
+        var a = c.a + rot;
+        var x = R * s * Math.sin(a), y = -R * s * Math.cos(a);
+        var f = op > 0 ? edge(960 + x, 540 + y, fs * s * 0.72) : 0;
+        c.e.style.opacity = (op * f).toFixed(4);
+        c.e.style.zIndex = z;
+        c.e.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) translate(-50%,-50%) rotate(' + (a * 180 / Math.PI).toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')';
+      });
+    });
+  });
+});
+</script>
+</div>

@@ -1,0 +1,70 @@
+<!--
+{
+ "id": "fx-40",
+ "name": "殘影軌跡",
+ "group": "fx",
+ "family": "STYLE",
+ "layout": "full",
+ "when": "輕盈、漂浮、有點夢幻的氣氛：一個詞沿著橫躺的 8 字形路線慢慢飄，後面拖著一串由白漸藍、越來越淡的殘影（例：心流、慢慢讀、放空）",
+ "avoid": "要觀眾讀清楚、記住的重點改用 fx-24（這支字一直在動）；要表達衝擊、出錯改用 fx-34；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["文字 ≤ 4 字", "建議 3–5 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "讀到一半，進入心流", "t": 0.5}
+ ],
+ "duration": 4.0,
+ "slots": {"文字": "心流"},
+ "slot_limits": {"文字": 4},
+ "source": "fx/effects/fx-40-text-echo",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "不配音效，或墊一層柔和的 shimmer"
+}
+-->
+<div class="mk-item" data-item="fx-40">
+<style>
+.mk-item[data-item="fx-40"] .f40-src{display:none}
+.mk-item[data-item="fx-40"] .f40-f{position:absolute;left:0;top:0;width:0;height:0}
+.mk-item[data-item="fx-40"] .f40-c{position:absolute;left:960px;top:540px;white-space:nowrap;font-size:220px;font-weight:900;line-height:1}
+.mk-item[data-item="fx-40"] .f40-main{color:var(--ink);text-shadow:0 0 18px rgba(27,100,217,.9)}
+</style>
+  <span class="f40-src" data-slot="文字">心流</span>
+  <div class="f40-f" data-overlap="ok"></div>
+<script>
+MK.scene(function (T, root) {
+  // 主字沿橫躺的 8 字形（x＝A·sin θ、y＝B·sin 2θ）4 秒走一圈；後面 4 個殘影走同一條路、各晚 0.2 秒（拉開間距），
+  // 顏色偏藍、越後面越淡，主字清楚、殘影只是乾淨的拖尾。位置全部由時間算出
+  var field = root.querySelector('.f40-f');
+  var txt = root.querySelector('.f40-src').textContent.trim();
+  var N = 4, els = [];
+  for (var k = N; k >= 0; k--) {
+    var e = document.createElement('div');
+    e.className = 'f40-c' + (k === 0 ? ' f40-main' : '');
+    e.textContent = txt;
+    var f = k / (N + 1);
+    if (k > 0) {
+      e.style.color = 'color-mix(in srgb, #F4F5F7 ' + Math.round((1 - f) * 40) + '%, #8BB6FC)';
+      e.style.opacity = (Math.pow(1 - f, 2) * 0.32).toFixed(3);
+    }
+    field.appendChild(e);
+    els[k] = e;
+  }
+  var w = els[0].offsetWidth, h = els[0].offsetHeight;
+  if (w > 900) {
+    var fs = Math.floor(220 * 900 / w);
+    els.forEach(function (e) { e.style.fontSize = fs + 'px'; });
+    w = els[0].offsetWidth; h = els[0].offsetHeight;
+  }
+  var A = Math.max(40, Math.min(560, (1840 - w) / 2 - 20));
+  var B = Math.max(30, Math.min(230, (1000 - h) / 2 - 20));
+  var P = 4, DT = 0.2;
+  // 一開始在中心點、往右上起飛；講到時剛好在畫面中間附近
+  var start = T.T1 - 0.1;
+  MK.frame(function (t) {
+    els.forEach(function (e, k) {
+      var th = ((t - start - k * DT) / P) * Math.PI * 2;
+      var x = A * Math.sin(th), y = -B * Math.sin(2 * th);
+      e.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)';
+    });
+  });
+});
+</script>
+</div>

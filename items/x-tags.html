@@ -1,0 +1,83 @@
+<!--
+{
+ "id": "x-tags",
+ "name": "重點詞浮標",
+ "group": "scene",
+ "family": "講者",
+ "layout": "th",
+ "when": "朱騏露臉講一句話，句子裡連續點到 2–4 個重點詞（例：我每天只做四件事，讀一章、寫卡片、發短文、做回顧）：講到哪個詞，那個詞就變成小標籤從頭的旁邊彈出來",
+ "avoid": "沒有露臉、已經切到解說板的段落改用 t-12-keywords 或 x-checklist；詞超過 5 個字改用 t-13-title-list；只有一個詞要強調改用 x-wall",
+ "limits": ["2–4 個詞", "每個詞 ≤ 5 字", "每個詞相隔 ≥ 2 秒", "最後一個詞講完後 ≥ 3 秒"],
+ "binds": [
+  {"key": "T1", "say": "我每天只做四件事：先讀一章書", "t": 1.0},
+  {"key": "T2", "say": "讀完寫一張卡片", "t": 3.2},
+  {"key": "T3", "say": "把卡片改成一則短文發出去", "t": 5.4},
+  {"key": "T4", "say": "睡前花五分鐘做回顧", "t": 7.6}
+ ],
+ "duration": 11.0,
+ "slots": {"詞1": "讀一章", "詞2": "寫卡片", "詞3": "發短文", "詞4": "做回顧"},
+ "slot_limits": {"詞1": 5, "詞2": 5, "詞3": 5, "詞4": 5},
+ "needs": "不用另外準備圖片。標籤排在臉的左右兩側（單數在左、雙數在右），預設朱騏坐在畫面正中間；只要 2 或 3 個詞時，請 AI 刪掉多的標籤",
+ "source": "custom/x-tags",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "不配音效"
+}
+-->
+<div class="mk-item" data-item="x-tags">
+<style>
+.mk-item[data-item="x-tags"] .tg-tag{position:absolute;height:96px;display:flex;align-items:center;gap:0;white-space:nowrap;background:rgba(22,25,31,.95);box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08);border-radius:2px}
+.mk-item[data-item="x-tags"] .tg-in{display:flex;align-items:center;height:96px}
+.mk-item[data-item="x-tags"] .tg-no{width:96px;height:96px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--grad);color:#fff;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:48px;padding-top:6px}
+.mk-item[data-item="x-tags"] .tg-tx{padding:0 32px 0 26px;font-size:46px;font-weight:900;color:var(--ink);letter-spacing:2px}
+.mk-item[data-item="x-tags"] .tg-l{right:1264px}
+.mk-item[data-item="x-tags"] .tg-r{left:1264px}
+.mk-item[data-item="x-tags"] .tg-r .tg-in{flex-direction:row-reverse}
+.mk-item[data-item="x-tags"] .tg-r .tg-tx{padding:0 26px 0 32px}
+.mk-item[data-item="x-tags"] .tg-1{top:300px}
+.mk-item[data-item="x-tags"] .tg-2{top:372px}
+.mk-item[data-item="x-tags"] .tg-3{top:484px}
+.mk-item[data-item="x-tags"] .tg-4{top:556px}
+.mk-item[data-item="x-tags"] .tg-wire{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.mk-item[data-item="x-tags"] .tg-wire line{stroke:#F4F5F7;stroke-width:4;stroke-linecap:square}
+.mk-item[data-item="x-tags"] .tg-wire .tg-sh{stroke:rgba(11,13,18,.55);stroke-width:8}
+.mk-item[data-item="x-tags"] .tg-dot{fill:var(--mark);stroke:#F4F5F7;stroke-width:4}
+</style>
+  <svg class="tg-wire" viewBox="0 0 1920 1080" data-mk-cutout>
+    <g class="tg-w1"><line class="tg-sh" x1="664" y1="348" x2="760" y2="386"/><line x1="664" y1="348" x2="760" y2="386"/><circle class="tg-dot" cx="760" cy="386" r="11"/></g>
+    <g class="tg-w2"><line class="tg-sh" x1="1256" y1="420" x2="1160" y2="458"/><line x1="1256" y1="420" x2="1160" y2="458"/><circle class="tg-dot" cx="1160" cy="458" r="11"/></g>
+    <g class="tg-w3"><line class="tg-sh" x1="664" y1="532" x2="770" y2="504"/><line x1="664" y1="532" x2="770" y2="504"/><circle class="tg-dot" cx="770" cy="504" r="11"/></g>
+    <g class="tg-w4"><line class="tg-sh" x1="1256" y1="604" x2="1150" y2="576"/><line x1="1256" y1="604" x2="1150" y2="576"/><circle class="tg-dot" cx="1150" cy="576" r="11"/></g>
+  </svg>
+  <div class="tg-tag tg-l tg-1" data-bind="T1" data-off="0" data-anim="pop" data-d="0.4"><div class="tg-in"><b class="tg-no">01</b><span class="tg-tx" data-slot="詞1">讀一章</span></div></div>
+  <div class="tg-tag tg-r tg-2" data-bind="T2" data-off="0" data-anim="pop" data-d="0.4"><div class="tg-in"><b class="tg-no">02</b><span class="tg-tx" data-slot="詞2">寫卡片</span></div></div>
+  <div class="tg-tag tg-l tg-3" data-bind="T3" data-off="0" data-anim="pop" data-d="0.4"><div class="tg-in"><b class="tg-no">03</b><span class="tg-tx" data-slot="詞3">發短文</span></div></div>
+  <div class="tg-tag tg-r tg-4" data-bind="T4" data-off="0" data-anim="pop" data-d="0.4"><div class="tg-in"><b class="tg-no">04</b><span class="tg-tx" data-slot="詞4">做回顧</span></div></div>
+<script>
+MK.scene(function (T, root) {
+  var keys = ['T1', 'T2', 'T3', 'T4'].filter(function (k) { return T[k] !== undefined; });
+  var tags = [].slice.call(root.querySelectorAll('.tg-tag'));
+  var n = Math.min(tags.length, keys.length);
+  // 最後一個詞講完 2 秒（不晚於結尾前 1.6 秒）全部亮回來
+  var back = Math.min(T[keys[n - 1]] + 2.0, T.END - 1.6);
+  for (var i = 0; i < n; i++) {
+    var t = T[keys[i]], w = root.querySelector('.tg-w' + (i + 1));
+    // 講到這個詞：標籤彈出（外層）→ 編號重拍 → ＋0.15 細線從標籤描向頭邊 → ＋0.4 線尾藍點落定
+    MK.chars(tags[i].querySelector('.tg-tx'), t + 0.08, { mode: 'rise', stagger: 0.035 });
+    MK.beat(tags[i].querySelector('.tg-no'), t + 0.12, { scale: 1.18 });
+    MK.draw(w.querySelectorAll('line'), t + 0.15, { dur: 0.3 });
+    MK.wipe(w.querySelector('circle'), t + 0.42, { dir: 'right', dur: 0.12 });
+    // 一拍一個焦點：講到下一個詞時，這一張退焦（線一起）
+    if (i < n - 1) { MK.dim(tags[i], T[keys[i + 1]], { to: 0.55, back: back }); MK.dim(w, T[keys[i + 1]], { to: 0.55, back: back }); }
+  }
+  // 沒用到的標籤（只講 2、3 個詞時）不出現
+  for (var j = n; j < tags.length; j++) { tags[j].style.display = 'none'; root.querySelector('.tg-w' + (j + 1)).style.display = 'none'; }
+  // 線尾藍點：彈出用縮放（以點的中心）
+  [].slice.call(root.querySelectorAll('.tg-dot')).forEach(function (c, i) {
+    if (i >= n) return;
+    var t0 = T[keys[i]] + 0.42;
+    c.style.transformBox = 'fill-box'; c.style.transformOrigin = '50% 50%';
+    MK.frame(function (t) { var k = MK.ease.back(MK.prog(t, t0, 0.3)); c.style.transform = 'scale(' + Math.max(0, k).toFixed(4) + ')'; });
+  });
+});
+</script>
+</div>

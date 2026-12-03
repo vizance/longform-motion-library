@@ -1,0 +1,83 @@
+<!--
+{
+ "id": "t-09-qa",
+ "name": "問答字卡",
+ "group": "template",
+ "family": "下方字卡",
+ "layout": "th",
+ "when": "朱騏對鏡頭先拋一個問題，停一拍再揭曉答案：問題先出現，講到答案時下方再出現答案（字卡在人頭畫面左下）",
+ "avoid": "問題和答案同一句講完改用 t-07-key-point；這段沒有朱騏的畫面（只有聲音）改用 t-09-qa-full",
+ "limits": ["問題 ≤ 18 字", "答案 ≤ 16 字", "標籤 ≤ 4 字", "問題到答案至少隔 1.5 秒", "答案出現後至少停 2.5 秒", "建議 7 秒，最短 5 秒"],
+ "binds": [
+  {"key": "Q", "say": "很多人問我，筆記一定要每天寫嗎？", "t": 0.3},
+  {"key": "A", "say": "其實不用，有想法的時候再寫一張就好", "t": 2.4}
+ ],
+ "duration": 7.0,
+ "slots": {
+  "標籤": "問答",
+  "問題": "筆記一定要每天寫嗎？",
+  "答案": "不用，有想法時再寫一張"
+ },
+ "slot_limits": {"標籤": 4, "問題": 18, "答案": 16},
+ "source": "scenes/09-qa",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "答案出現時一聲 ding（小聲一點）"
+}
+-->
+<div class="mk-item" data-item="t-09-qa">
+<style>
+.mk-item[data-item="t-09-qa"] .q9-wrap{position:absolute;left:80px;bottom:180px;width:580px;display:flex;flex-direction:column;align-items:flex-start}
+.mk-item[data-item="t-09-qa"] .q9-tag{position:relative;height:52px;padding:0 22px;background:var(--mark);color:#fff;font-size:28px;font-weight:900;letter-spacing:2px;display:flex;align-items:center;white-space:nowrap}
+.mk-item[data-item="t-09-qa"] .q9-card{position:relative;width:580px;padding:26px 32px 28px;background:rgba(22,25,31,.95);box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08)}
+.mk-item[data-item="t-09-qa"] .q9-row{position:relative;display:flex;align-items:flex-start;gap:22px}
+.mk-item[data-item="t-09-qa"] .q9-mk{position:relative;width:64px;height:64px;flex:none;display:flex;align-items:center;justify-content:center;font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;font-size:44px;padding-top:6px}
+.mk-item[data-item="t-09-qa"] .q9-mq{color:var(--m);box-shadow:inset 0 0 0 3px var(--g)}
+.mk-item[data-item="t-09-qa"] .q9-ma{background:var(--grad);color:#fff}
+.mk-item[data-item="t-09-qa"] .q9-tx{padding-top:3px;font-size:40px;font-weight:700;line-height:1.4;color:var(--ink)}
+.mk-item[data-item="t-09-qa"] .q9-an{padding-top:1px;font-size:44px;font-weight:900;line-height:1.36;color:var(--g)}
+.mk-item[data-item="t-09-qa"] .q9-seg{display:inline-block;max-width:100%}
+.mk-item[data-item="t-09-qa"] .q9-rule{height:2px;margin:20px 0 20px 86px;background:var(--rule)}
+.mk-item[data-item="t-09-qa"] .q9-ans{position:relative;overflow:hidden}
+</style>
+  <div class="q9-wrap">
+    <div class="q9-tag" data-off="0.12" data-anim="up" data-d="0.35"><span data-slot="標籤">問答</span></div>
+    <div class="q9-card" data-off="0" data-anim="left" data-d="0.55">
+      <div class="q9-row q9-rq">
+        <div class="q9-mk q9-mq" data-off="0.18" data-anim="pop" data-d="0.3">Q</div>
+        <div class="q9-tx" data-slot="問題">筆記一定要每天寫嗎？</div>
+      </div>
+      <div class="q9-ans">
+      <div class="q9-rule"></div>
+      <div class="q9-row q9-ra">
+        <div class="q9-mk q9-ma" data-bind="A" data-off="0" data-anim="pop" data-d="0.3">A</div>
+        <div class="q9-an" data-slot="答案">不用，有想法時再寫一張</div>
+      </div>
+      </div>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 問句、答案都只在標點後面斷行
+  ['.q9-tx', '.q9-an'].forEach(function (sel) {
+    var el = root.querySelector(sel), parts = el.textContent.match(/[^，、；：。！？]+[，、；：。！？]?/g) || [el.textContent];
+    el.textContent = '';
+    parts.forEach(function (x) { var s = document.createElement('span'); s.className = 'q9-seg'; s.textContent = x; el.appendChild(s); });
+  });
+  // 答案出現前卡片只有問題那一列；講到答案前 0.1 秒起，答案那一段 0.4 秒長出來（卡片往上長高，底邊不動），不留一塊空白
+  var ans = root.querySelector('.q9-ans'), AH = ans.offsetHeight;
+  MK.frame(function (t) {
+    var k = MK.ease.inOut2(MK.prog(t, T.A - 0.1, 0.4));
+    ans.style.height = (AH * k).toFixed(1) + 'px';
+    ans.style.visibility = k > 0 ? 'visible' : 'hidden';
+  });
+  // 外殼：卡片由左往右擦開 → 0.12 標籤浮上 → 0.18 Q 徽章彈入 → 講到問題時問句逐字上浮
+  MK.wipe('.q9-card', T.T0, { dir: 'right', dur: 0.55 });
+  MK.chars('.q9-tx', T.Q, { mode: 'rise', stagger: 0.035 });
+  // 停一拍，講到答案：問句退焦 → A 徽章彈入 → 答案逐字彈出
+  MK.dim('.q9-rq', T.A, { to: 0.62 });
+  MK.chars('.q9-an', T.A + 0.12, { mode: 'pop', stagger: 0.035 });
+  // 段尾：整張卡向左擦掉
+  MK.wipe('.q9-wrap', T.T0 - 1, { dir: 'right', dur: 0.01, out: T.END - 0.65, outDur: 0.3 });
+});
+</script>
+</div>

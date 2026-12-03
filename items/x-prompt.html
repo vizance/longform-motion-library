@@ -1,0 +1,86 @@
+<!--
+{
+ "id": "x-prompt",
+ "name": "提示詞打字",
+ "group": "scene",
+ "family": "介面",
+ "layout": "board",
+ "when": "要讓觀眾看清楚你對 AI 下的那句提示詞：提示詞一字一字打出來，講到關鍵詞時那個詞變藍、畫底線，最後補一句提醒（「我是這樣問 AI 的：……」）",
+ "avoid": "提示詞超過 3 行（大約 50 字）就只上字幕，畫面改用螢幕錄影；要演出 AI 怎麼回答改用 x-prompt-chat；要演一行指令跑完的過程改用 x-terminal；已經有打字的螢幕錄影就直接用錄影",
+ "limits": ["提示詞 1–3 行，每行 ≤ 18 字", "兩個關鍵詞各 ≤ 6 字", "提醒 ≤ 10 字", "開始唸提示詞到講第一個關鍵詞 ≥（字數 ÷ 8.5 ＋ 1.7）秒", "兩個關鍵詞、提醒之間各相隔 ≥ 2.5 秒", "提醒後 ≥ 5 秒"],
+ "binds": [
+  {"key": "TYPE", "say": "我是這樣請 AI 幫我整理讀書筆記的", "t": 1.5},
+  {"key": "K1", "say": "重點是要它整理成三個重點", "t": 7.2},
+  {"key": "K2", "say": "而且每一點都要附上原文頁碼", "t": 9.8},
+  {"key": "NOTE", "say": "記得先把筆記貼上去，再下這句指令", "t": 12.4}
+ ],
+ "duration": 17.6,
+ "slots": {
+  "標題": "我的提示詞",
+  "第一行": "幫我把這篇讀書筆記",
+  "詞前": "整理成",
+  "關鍵詞1": "三個重點",
+  "詞間": "，附上",
+  "關鍵詞2": "原文頁碼",
+  "詞後": "。",
+  "第三行": "每個重點舉一個例子。",
+  "提醒": "先貼筆記，再下指令"
+ },
+ "slot_limits": {"標題": 10, "第一行": 18, "詞前": 12, "關鍵詞1": 6, "詞間": 12, "關鍵詞2": 6, "詞後": 12, "第三行": 18, "提醒": 10},
+ "needs": "第二行由「詞前＋關鍵詞1＋詞間＋關鍵詞2＋詞後」組成，五段加起來 ≤ 18 字；不需要的那段請 AI 留空",
+ "source": "custom/x-prompt",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "提醒彈出那一拍一顆 ding"
+}
+-->
+<div class="mk-item" data-item="x-prompt">
+<style>
+.mk-item[data-item="x-prompt"] .xp-lab{left:80px;top:108px}
+.mk-item[data-item="x-prompt"] .xp-box{left:80px;top:260px;width:1260px;height:410px}
+.mk-item[data-item="x-prompt"] .xp-bar{position:absolute;left:0;right:0;top:0;height:84px;display:flex;align-items:center;gap:16px;padding:0 36px;background:var(--row);font-size:30px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.mk-item[data-item="x-prompt"] .xp-bar .i{font-size:36px;color:var(--g)}
+.mk-item[data-item="x-prompt"] .xp-text{position:absolute;left:60px;right:180px;top:122px;font-size:58px;font-weight:700;line-height:1.5;white-space:nowrap;color:var(--ink)}
+.mk-item[data-item="x-prompt"] .xp-k{position:relative;display:inline-block}
+.mk-item[data-item="x-prompt"] .xp-ul{position:absolute;left:0;right:0;bottom:4px;height:6px;background:var(--g);transform-origin:left center;transform:scaleX(0)}
+.mk-item[data-item="x-prompt"] .xp-send{position:absolute;right:40px;bottom:40px;width:100px;height:100px;background:var(--mark);color:#fff;display:flex;align-items:center;justify-content:center;font-size:50px}
+.mk-item[data-item="x-prompt"] .xp-note{left:80px;top:722px;height:80px;padding:0 36px;border-radius:40px;font-size:40px;gap:16px}
+.mk-item[data-item="x-prompt"] .xp-note .i{font-size:40px}
+</style>
+  <div class="label xp-lab" data-off="0.15" data-anim="left"><span class="k">PROMPT</span><span data-slot="標題">我的提示詞</span></div>
+  <div class="card xp-box">
+    <div class="xp-bar"><svg class="i"><use href="#spark"/></svg><span>對 AI 說</span></div>
+    <div class="xp-text">
+      <div><span data-slot="第一行">幫我把這篇讀書筆記</span></div>
+      <div><span data-slot="詞前">整理成</span><span class="xp-k xp-k1"><b class="xp-ul"></b><span data-slot="關鍵詞1">三個重點</span></span><span data-slot="詞間">，附上</span><span class="xp-k xp-k2"><b class="xp-ul"></b><span data-slot="關鍵詞2">原文頁碼</span></span><span data-slot="詞後">。</span></div>
+      <div><span data-slot="第三行">每個重點舉一個例子。</span></div>
+    </div>
+    <div class="xp-send" data-off="0.9" data-anim="pop" data-d="0.4"><svg class="i"><use href="#mk-send"/></svg></div>
+  </div>
+  <div class="mk-cap mk-g xp-note" data-bind="NOTE" data-off="0" data-anim="pop" data-d="0.4"><svg class="i"><use href="#bulb"/></svg><span class="xp-nt" data-slot="提醒">先貼筆記，再下指令</span></div>
+<script>
+MK.scene(function (T, root) {
+  // 開場：提示詞框由左擦開、標題列字逐字上浮
+  MK.wipe('.xp-box', T.T0 + 0.4, { dir: 'right', dur: 0.55 });
+  MK.chars('.xp-bar span', T.T0 + 0.7, { mode: 'rise', stagger: 0.03 });
+  // 開始唸提示詞 0.45 秒後逐字打出（每秒 8.5 字）
+  MK.type('.xp-text', T.TYPE + 0.45, { cps: 8.5 });
+  // 講到關鍵詞：那個詞變藍、底線畫出；講到第二個時第一個先變回白，最後一起亮回
+  var back = Math.min(T.NOTE + 2.6, T.END - 1.6);
+  var A = [244, 245, 247], B = [139, 182, 252];
+  function paint(el, k) {
+    el.style.color = 'rgb(' + A.map(function (a, i) { return Math.round(MK.lerp(a, B[i], k)); }).join(',') + ')';
+    var ul = el.querySelector('.xp-ul');
+    ul.style.transform = 'scaleX(' + MK.ease.out3(k).toFixed(4) + ')';
+  }
+  var k1 = root.querySelector('.xp-k1'), k2 = root.querySelector('.xp-k2');
+  MK.frame(function (t) {
+    var a = MK.prog(t, T.K1, 0.3) * (1 - MK.prog(t, T.K2, 0.3));
+    paint(k1, Math.max(a, MK.prog(t, back, 0.3)));
+    paint(k2, MK.prog(t, T.K2, 0.3));
+  });
+  // 提醒：膠囊彈出、字逐字浮出；0.6 秒後提示詞框退焦，讓提醒當唯一焦點
+  MK.chars('.xp-nt', T.NOTE + 0.14, { mode: 'rise', stagger: 0.035 });
+  MK.dim('.xp-box', T.NOTE + 0.6, { to: 0.55, back: back });
+});
+</script>
+</div>

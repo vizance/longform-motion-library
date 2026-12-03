@@ -1,0 +1,201 @@
+<!--
+{
+ "id": "x-scroll-brake",
+ "name": "長清單急剎",
+ "group": "scene",
+ "family": "數字",
+ "layout": "board",
+ "when": "先講數量很多、再點名只留下一個（「這五年我試了二十種筆記方法，大部分用幾週就放棄，最後留下來的只有卡片盒筆記」）：左邊數字滾到項數，右邊長清單越捲越快，講到「這一個」時急剎停住、框住留下的那一項",
+ "avoid": "只有 3–5 項改用 x-rank 或 t-04a-list；留下的不只一個改用 x-checklist；清單的名字要一個一個讀到改用 t-04a-list 或拆段；講的數字和列得出來的項數不一樣改用 x-numbers",
+ "limits": [
+  "12–30 項，每項 ≤ 6 字",
+  "項數要等於講的數量（數字會自動滾到項數）",
+  "留下的那一項排在第 8 項到倒數第 4 項之間",
+  "講數量到講「這一個」≥ 4.4 秒",
+  "急剎後 ≥ 3 秒"
+ ],
+ "binds": [
+  {
+   "key": "TC",
+   "say": "這五年我試過二十種筆記方法",
+   "t": 2.0
+  },
+  {
+   "key": "TB",
+   "say": "最後真的留下來的，只有這一個：卡片盒筆記",
+   "t": 6.8
+  }
+ ],
+ "duration": 10.0,
+ "slots": {
+  "標題": "試過的筆記方法",
+  "小標": "這五年",
+  "單位": "種筆記方法",
+  "留下標籤": "留下的",
+  "急剎小標": "最後留下",
+  "項目1": "康乃爾筆記",
+  "項目2": "子彈筆記",
+  "項目3": "心智圖",
+  "項目4": "晨間日記",
+  "項目5": "九宮格日記",
+  "項目6": "大綱筆記",
+  "項目7": "便利貼",
+  "項目8": "手寫日誌",
+  "項目9": "語音筆記",
+  "項目10": "剪貼簿",
+  "項目11": "閱讀日誌",
+  "項目12": "時間日誌",
+  "項目13": "一行日記",
+  "項目14": "三行日記",
+  "項目15": "感恩日記",
+  "項目16": "抄書筆記",
+  "項目17": "卡片盒筆記",
+  "項目18": "標籤分類",
+  "項目19": "雙鏈筆記",
+  "項目20": "白板筆記"
+ },
+ "slot_limits": {
+  "標題": 10,
+  "小標": 6,
+  "單位": 7,
+  "留下標籤": 4,
+  "急剎小標": 6,
+  "項目1": 6,
+  "項目2": 6,
+  "項目3": 6,
+  "項目4": 6,
+  "項目5": 6,
+  "項目6": 6,
+  "項目7": 6,
+  "項目8": 6,
+  "項目9": 6,
+  "項目10": 6,
+  "項目11": 6,
+  "項目12": 6,
+  "項目13": 6,
+  "項目14": 6,
+  "項目15": 6,
+  "項目16": 6,
+  "項目17": 6,
+  "項目18": 6,
+  "項目19": 6,
+  "項目20": 6
+ },
+ "needs": "要加減項目時請 AI 照樣增刪；留下的是第幾項要告訴 AI（現在是第 17 項）",
+ "source": "custom/x-scroll-brake",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "急剎停住那一格一顆 impact"
+}
+-->
+<div class="mk-item" data-item="x-scroll-brake">
+<style>
+.mk-item[data-item="x-scroll-brake"] .xs-lab{left:80px;top:108px}
+.mk-item[data-item="x-scroll-brake"] .xs-left{position:absolute;left:80px;top:330px;width:460px;height:470px}
+.mk-item[data-item="x-scroll-brake"] .xs-eb{position:absolute;left:0;top:0;font-size:40px;font-weight:900;color:var(--ink2);white-space:nowrap}
+.mk-item[data-item="x-scroll-brake"] .xs-eb2{color:var(--g)}
+.mk-item[data-item="x-scroll-brake"] .xs-num{position:absolute;left:0;top:60px;font-size:280px;line-height:.9;padding-top:20px}
+.mk-item[data-item="x-scroll-brake"] .xs-one{position:absolute;left:0;top:60px;font-size:280px;line-height:.9;padding-top:20px;color:var(--g);transform-origin:20% 60%}
+.mk-item[data-item="x-scroll-brake"] .xs-unit{position:absolute;left:0;top:360px;font-size:44px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-scroll-brake"] .xs-win{left:600px;top:216px;width:740px;height:696px}
+.mk-item[data-item="x-scroll-brake"] .xs-wt{margin-left:14px;font-weight:700;color:var(--ink)}
+.mk-item[data-item="x-scroll-brake"] .xs-vp{position:absolute;left:0;right:0;top:68px;height:616px;overflow:hidden}
+.mk-item[data-item="x-scroll-brake"] .xs-list{position:absolute;left:0;right:0;top:0}
+.mk-item[data-item="x-scroll-brake"] .xs-r{position:absolute;left:0;right:0;height:88px;display:flex;align-items:center;gap:30px;padding:0 44px;font-size:40px;font-weight:700;white-space:nowrap}
+.mk-item[data-item="x-scroll-brake"] .xs-no{width:56px;font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-size:36px;color:var(--mute);padding-top:6px}
+.mk-item[data-item="x-scroll-brake"] .xs-hit{position:absolute;left:16px;right:16px;top:264px;height:88px;background:var(--gt);box-shadow:inset 0 0 0 3px var(--g);opacity:0}
+.mk-item[data-item="x-scroll-brake"] .xs-cn{position:absolute;width:30px;height:30px;border:0 solid var(--g);opacity:0}
+.mk-item[data-item="x-scroll-brake"] .xs-keep{right:40px;top:280px;height:56px;font-size:28px;opacity:0}
+</style>
+  <div class="label xs-lab" data-off="0.15" data-anim="left"><span class="k">ONLY ONE</span><span>最後留下的</span></div>
+  <div class="xs-left" data-overlap="ok">
+    <div class="xs-eb xs-eb1" data-slot="小標">這五年</div>
+    <div class="xs-eb xs-eb2" data-slot="急剎小標">最後留下</div>
+    <div class="mk-bignum xs-num">0</div>
+    <div class="mk-din xs-one">1</div>
+    <div class="xs-unit" data-slot="單位">種筆記方法</div>
+  </div>
+  <div class="mk-win xs-win" data-pick="17">
+    <div class="mk-win-bar"><i></i><i></i><i></i><b class="xs-wt" data-slot="標題">試過的筆記方法</b></div>
+    <div class="xs-vp">
+      <i class="xs-hit"></i>
+    <div class="xs-list">
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目1">康乃爾筆記</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目2">子彈筆記</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目3">心智圖</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目4">晨間日記</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目5">九宮格日記</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目6">大綱筆記</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目7">便利貼</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目8">手寫日誌</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目9">語音筆記</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目10">剪貼簿</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目11">閱讀日誌</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目12">時間日誌</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目13">一行日記</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目14">三行日記</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目15">感恩日記</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目16">抄書筆記</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目17">卡片盒筆記</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目18">標籤分類</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目19">雙鏈筆記</span></div>
+      <div class="xs-r"><b class="xs-no"></b><span data-slot="項目20">白板筆記</span></div>
+    </div>
+      <i class="xs-cn" style="left:6px;top:254px;border-left-width:5px;border-top-width:5px"></i>
+      <i class="xs-cn" style="right:6px;top:254px;border-right-width:5px;border-top-width:5px"></i>
+      <i class="xs-cn" style="left:6px;top:332px;border-left-width:5px;border-bottom-width:5px"></i>
+      <i class="xs-cn" style="right:6px;top:332px;border-right-width:5px;border-bottom-width:5px"></i>
+      <span class="mk-cap mk-g xs-keep" data-overlap="ok" data-slot="留下標籤">留下的</span>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var rows = [].slice.call(root.querySelectorAll('.xs-r')), n = rows.length, RH = 88, VIS = 7, MID = 3;
+  var pick = Math.min(Math.max(+root.querySelector('.xs-win').getAttribute('data-pick') || 8, 1), n) - 1;
+  rows.forEach(function (r, i) { r.style.top = (i * RH) + 'px'; r.querySelector('.xs-no').textContent = (i < 9 ? '0' : '') + (i + 1); });
+  var list = root.querySelector('.xs-list'), hit = root.querySelector('.xs-hit'), keep = root.querySelector('.xs-keep');
+  var cns = [].slice.call(root.querySelectorAll('.xs-cn')), dirs = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+  var num = root.querySelector('.xs-num'), one = root.querySelector('.xs-one');
+  var eb1 = root.querySelector('.xs-eb1'), eb2 = root.querySelector('.xs-eb2');
+  // 停點：留下的那一項停在正中間（第 4 格）
+  var F = (pick - MID) * RH, S = Math.max(T.TC + 1.9, T.TB - 3.6), OV = 24;
+  MK.wipe('.xs-win', T.T0 + 0.3, { dir: 'down', dur: 0.5 });
+  MK.chars('.xs-wt', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  MK.wipe('.xs-left', T.T0 + 0.5, { dir: 'right', dur: 0.5 });
+  // 講到數量：數字提早 1.2 秒從 0 滾到項數
+  MK.count(num, T.TC - 1.2, { from: 0, to: n, dur: 1.2 });
+  var back = T.TB + 0.45;
+  MK.frame(function (t) {
+    // 清單捲動：越捲越快，講到「這一個」急剎、衝過頭 24px，0.4 秒回正
+    var off = t < T.TB ? (F + OV) * MK.ease.in4(MK.prog(t, S, T.TB - S)) : MK.lerp(F + OV, F, MK.ease.out2(MK.prog(t, T.TB, 0.4)));
+    list.style.transform = 'translateY(' + (-off).toFixed(1) + 'px)';
+    var dimK = MK.prog(t, T.TB + 0.12, 0.3);
+    rows.forEach(function (r, i) {
+      var y = i * RH - off, over = Math.max(-y, y - (VIS - 1) * RH), edge = MK.clamp(1 - over / 24);
+      var pop = i < VIS ? MK.prog(t, T.TC - 0.4 + i * 0.12, 0.35) : 1;
+      var o = edge * pop;
+      r.style.visibility = o <= 0.001 ? 'hidden' : 'visible';
+      r.style.opacity = o.toFixed(3);
+      r.style.transform = i < VIS ? 'scale(' + (0.92 + 0.08 * MK.ease.out3(pop)).toFixed(4) + ')' : '';
+      r.style.filter = i === pick || dimK <= 0 ? '' : 'opacity(' + MK.lerp(1, 0.38, dimK).toFixed(3) + ')';
+    });
+    // 四角準星從外圍收攏、主色框淡入、膠囊彈出
+    var c = MK.ease.out3(MK.prog(t, T.TB, 0.3));
+    cns.forEach(function (e, i) {
+      e.style.opacity = (t < T.TB ? 0 : Math.min(1, MK.prog(t, T.TB, 0.15))).toFixed(3);
+      e.style.transform = 'translate(' + (dirs[i][0] * 34 * (1 - c)).toFixed(1) + 'px,' + (dirs[i][1] * 34 * (1 - c)).toFixed(1) + 'px)';
+    });
+    hit.style.opacity = MK.prog(t, T.TB + 0.12, 0.3).toFixed(3);
+    var kp = MK.prog(t, T.TB + 0.3, 0.35);
+    keep.style.opacity = MK.clamp(kp * 2).toFixed(3);
+    keep.style.transform = 'scale(' + (0.9 + 0.1 * MK.ease.back(kp)).toFixed(4) + ')';
+    // 左邊：數字換成主色的 1、小標換成「最後留下」
+    var sw = MK.prog(t, back, 0.25), q = MK.prog(t, back + 0.05, 0.35);
+    num.style.opacity = (1 - sw).toFixed(3);
+    one.style.opacity = MK.clamp(q * 2).toFixed(3);
+    one.style.transform = 'scale(' + (0.6 + 0.4 * MK.ease.back(q)).toFixed(4) + ')';
+    eb1.style.opacity = (1 - sw).toFixed(3);
+    eb2.style.opacity = sw.toFixed(3);
+  });
+});
+</script>
+</div>

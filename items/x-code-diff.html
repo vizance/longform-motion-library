@@ -1,0 +1,99 @@
+<!--
+{
+ "id": "x-code-diff",
+ "name": "程式碼改前改後",
+ "group": "scene",
+ "family": "對比",
+ "layout": "board",
+ "when": "講程式、設定檔或指令「原本這樣寫、改成這樣」：原本那幾行亮起刪除標示、變淡，新的寫法亮起並打出來，最後印出改完的結果（「原本新筆記都丟在桌面，改成收件匣之後就不會亂了」）",
+ "avoid": "只是介紹一段程式在做什麼改用 x-terminal-code；不是程式的前後對比改用 x-before-after；改動超過 3 行、要觀眾逐字看懂的長程式請改用螢幕錄影",
+ "limits": ["改前、改後各 1–3 行", "每行 ≤ 34 個字母（中文最好 ≤ 17 字）", "結果 ≤ 16 字（可省略）", "講問題到講改法 ≥ 2.6 秒", "改法到結果 ≥ 2.6 秒", "結果後 ≥ 3 秒"],
+ "binds": [
+  {"key": "DEL", "say": "原本新筆記都直接丟在桌面", "t": 1.8},
+  {"key": "ADD", "say": "我把它改成先進卡片盒的收件匣，還套上讀書筆記模板", "t": 4.6},
+  {"key": "RUN", "say": "改完之後，新筆記自動就進收件匣了", "t": 7.6}
+ ],
+ "duration": 10.8,
+ "slots": {
+  "檔名": "daily.yml",
+  "改前1": "folder: 桌面",
+  "改前2": "template: 無",
+  "改後1": "folder: 卡片盒/0 收件匣",
+  "改後2": "template: 讀書筆記模板",
+  "結果": "新筆記自動進收件匣"
+ },
+ "slot_limits": {"檔名": 16, "改前1": 34, "改前2": 34, "改後1": 34, "改後2": 34, "結果": 16},
+ "needs": "改前或改後只有 1 行時請 AI 刪掉多的那一行，要 3 行時請 AI 照樣多加一行；不需要結果時請 AI 刪掉結果列",
+ "source": "custom/x-code-diff",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "新寫法亮起時一顆 ding；結果印出時一顆 success"
+}
+-->
+<div class="mk-item" data-item="x-code-diff">
+<style>
+.mk-item[data-item="x-code-diff"] .xd-lab{left:80px;top:108px}
+.mk-item[data-item="x-code-diff"] .xd-file{margin-left:14px;font-weight:700}
+.mk-item[data-item="x-code-diff"] .xd-win{left:80px;top:240px;width:1260px;height:600px;background:#0B0D12}
+.mk-item[data-item="x-code-diff"] .xd-win .mk-win-bar .i{font-size:30px;color:var(--g);margin-left:12px}
+.mk-item[data-item="x-code-diff"] .xd-blk{position:absolute;left:0;right:0}
+.mk-item[data-item="x-code-diff"] .xd-b{top:96px}
+.mk-item[data-item="x-code-diff"] .xd-a{top:280px}
+.mk-item[data-item="x-code-diff"] .xd-band{position:absolute;left:0;right:0;top:0;bottom:0}
+.mk-item[data-item="x-code-diff"] .xd-b .xd-band{background:color-mix(in srgb,var(--r) 7%,var(--row));box-shadow:inset 6px 0 0 var(--pt)}
+.mk-item[data-item="x-code-diff"] .xd-a .xd-band{background:var(--gt);box-shadow:inset 8px 0 0 var(--g)}
+.mk-item[data-item="x-code-diff"] .xd-sign{position:absolute;left:30px;top:0;font-size:40px;line-height:72px;font-weight:900}
+.mk-item[data-item="x-code-diff"] .xd-b .xd-sign{color:var(--pt)}
+.mk-item[data-item="x-code-diff"] .xd-a .xd-sign{color:var(--g)}
+.mk-item[data-item="x-code-diff"] .xd-code{position:relative;padding-left:90px;font-family:"SF Mono",Menlo,Monaco,Consolas,"Noto Sans Mono CJK TC",monospace;font-size:38px;line-height:72px;color:var(--ink)}
+.mk-item[data-item="x-code-diff"] .xd-code>div{height:72px;white-space:pre}
+.mk-item[data-item="x-code-diff"] .xd-key{color:var(--g)}
+.mk-item[data-item="x-code-diff"] .xd-res{position:absolute;left:0;right:0;bottom:0;height:100px;background:var(--row);display:flex;align-items:center;gap:20px;padding:0 40px;font-size:40px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-code-diff"] .xd-res .i{font-size:44px;color:var(--g)}
+.mk-item[data-item="x-code-diff"] .xd-rt{display:inline-block;transform-origin:left center}
+</style>
+  <div class="label xd-lab" data-off="0.15" data-anim="left"><span class="k">BEFORE / AFTER</span><span>改一個地方就好</span></div>
+  <div class="mk-win xd-win">
+    <div class="mk-win-bar"><i></i><i></i><i></i><svg class="i"><use href="#mk-code"/></svg><b class="xd-file" data-slot="檔名">daily.yml</b></div>
+    <div class="xd-blk xd-b">
+      <div class="xd-band"><span class="xd-sign">−</span></div>
+      <div class="xd-code xd-bc">
+        <div data-slot="改前1">folder: 桌面</div>
+        <div data-slot="改前2">template: 無</div>
+      </div>
+    </div>
+    <div class="xd-blk xd-a">
+      <div class="xd-band"><span class="xd-sign">+</span></div>
+      <div class="xd-code xd-ac">
+        <div data-slot="改後1">folder: 卡片盒/0 收件匣</div>
+        <div data-slot="改後2">template: 讀書筆記模板</div>
+      </div>
+    </div>
+    <div class="xd-res"><svg class="i"><use href="#check"/></svg><span class="xd-rt" data-slot="結果">新筆記自動進收件匣</span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 上色：冒號前的設定名稱用藍色
+  [].slice.call(root.querySelectorAll('.xd-code>div')).forEach(function (ln) {
+    var s = ln.textContent, m = s.match(/^(\s*[\w.\-]+)(\s*[:=])([\s\S]*)$/);
+    if (!m) return;
+    function esc(x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    ln.innerHTML = '<span class="xd-key">' + esc(m[1]) + '</span>' + esc(m[2] + m[3]);
+  });
+  // 改後的區塊高度照行數；改前區塊之後留一段空
+  var b = root.querySelector('.xd-b'), a = root.querySelector('.xd-a');
+  a.style.top = (b.offsetTop + b.offsetHeight + 48) + 'px';
+  // 開場：視窗展開、檔名逐字；原本的寫法已經在
+  MK.wipe('.xd-win', T.T0 + 0.3, { dir: 'down', dur: 0.5 });
+  MK.chars('.xd-file', T.T0 + 0.6, { mode: 'rise', stagger: 0.03 });
+  // 講到問題：刪除帶由左亮起、原本的字變淡
+  MK.wipe('.xd-b .xd-band', T.DEL, { dir: 'right', dur: 0.4 });
+  MK.dim('.xd-bc', T.DEL + 0.2, { to: 0.55 });
+  // 講到改法：新增帶亮起、新的寫法 1 秒打完
+  MK.wipe('.xd-a .xd-band', T.ADD, { dir: 'right', dur: 0.4 });
+  MK.type('.xd-ac', T.ADD + 0.2, { dur: 1.0 });
+  // 結果：結果列由左印出、重拍
+  MK.wipe('.xd-res', T.RUN, { dir: 'right', dur: 0.45 });
+  MK.beat('.xd-rt', T.RUN + 0.4, { scale: 1.08 });
+});
+</script>
+</div>

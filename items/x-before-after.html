@@ -1,0 +1,118 @@
+<!--
+{
+ "id": "x-before-after",
+ "name": "前後對比",
+ "group": "scene",
+ "family": "對比",
+ "layout": "board",
+ "when": "同一件事換個做法，時間或成本差很多（以前從空白頁寫要 6 小時，改從卡片組稿只要 2 小時）",
+ "avoid": "只是兩個選項並排、沒有「變」的過程改用 t-04b-compare；兩個選項要比好幾個面向改用 x-versus；好幾個痛點換一個解法改用 x-fix",
+ "limits": ["標題 ≤ 10 字", "兩邊名稱各 ≤ 5 字", "數字 ≤ 3 位、單位 ≤ 2 字（兩邊單位要一樣，量條才比得準）", "缺點與好處各 ≤ 8 字", "省下多少 ≤ 4 字（可不寫）", "舊做法離開頭 ≥ 1.5 秒", "相鄰兩拍相隔 ≥ 2.5 秒", "最後一拍後 ≥ 5 秒"],
+ "binds": [
+  {"key": "BEFORE", "say": "以前我都從空白頁開始寫", "t": 1.5},
+  {"key": "PAIN", "say": "每次都要先想半天要寫什麼", "t": 4.0},
+  {"key": "AFTER", "say": "現在改成從卡片組稿", "t": 6.6},
+  {"key": "SAVE", "say": "一篇省下三分之二的時間", "t": 9.1}
+ ],
+ "duration": 14.3,
+ "slots": {
+  "標題": "寫一篇要多久",
+  "舊名稱": "從空白頁寫",
+  "舊數字": "6",
+  "舊單位": "小時",
+  "缺點": "先想半天寫什麼",
+  "新名稱": "從卡片組稿",
+  "新數字": "2",
+  "新單位": "小時",
+  "好處": "素材早就備好",
+  "省下": "−67%"
+ },
+ "slot_limits": {"標題": 10, "舊名稱": 5, "舊數字": 3, "舊單位": 2, "缺點": 8, "新名稱": 5, "新數字": 3, "新單位": 2, "好處": 8, "省下": 4},
+ "needs": "量條長度會照兩個數字自動算；「省下多少」不需要時請 AI 刪掉右上角那個標籤",
+ "source": "custom/x-before-after",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "講到缺點一聲短警示音，講到省下多少一聲成功音"
+}
+-->
+<div class="mk-item" data-item="x-before-after">
+<style>
+.mk-item[data-item="x-before-after"] .xb-lab{left:80px;top:108px}
+.mk-item[data-item="x-before-after"] .xb-card{position:absolute;top:250px;width:500px;height:600px}
+.mk-item[data-item="x-before-after"] .xb-in{position:absolute;inset:0;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.mk-item[data-item="x-before-after"] .xb-glow{position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--g),0 0 34px rgba(139,182,252,.35);opacity:0}
+.mk-item[data-item="x-before-after"] .xb-k{position:absolute;left:36px;top:34px;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:28px;letter-spacing:6px;line-height:1;color:var(--ink2)}
+.mk-item[data-item="x-before-after"] .xb-R .xb-k{color:var(--m)}
+.mk-item[data-item="x-before-after"] .xb-head{position:absolute;left:36px;top:86px;display:flex;align-items:center;gap:20px;font-size:48px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-before-after"] .xb-ib{width:76px;height:76px;display:flex;align-items:center;justify-content:center;background:var(--n);color:var(--ink2);font-size:44px;flex:none}
+.mk-item[data-item="x-before-after"] .xb-R .xb-ib{background:var(--grad);color:#fff}
+.mk-item[data-item="x-before-after"] .xb-numrow{position:absolute;left:36px;top:210px;display:flex;align-items:baseline;gap:16px;white-space:nowrap}
+.mk-item[data-item="x-before-after"] .xb-num{display:inline-block;font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;font-size:170px;line-height:.9;padding-top:14px;transform-origin:50% 70%}
+.mk-item[data-item="x-before-after"] .xb-L .xb-num{color:var(--ink2)}
+.mk-item[data-item="x-before-after"] .xb-R .xb-num{color:var(--ink)}
+.mk-item[data-item="x-before-after"] .xb-numrow>.mk-hl{left:-14px;right:-14px;bottom:30px;height:28px}
+.mk-item[data-item="x-before-after"] .xb-unit{font-size:48px;font-weight:700;color:var(--ink2)}
+.mk-item[data-item="x-before-after"] .xb-bar{left:36px;top:440px;width:428px;height:36px}
+.mk-item[data-item="x-before-after"] .xb-note{position:absolute;left:36px;top:516px;font-size:40px;font-weight:700;white-space:nowrap;color:var(--ink2)}
+.mk-item[data-item="x-before-after"] .xb-R .xb-note{color:var(--ink)}
+.mk-item[data-item="x-before-after"] .xb-strike{position:absolute;left:-6px;right:-6px;top:52%;height:5px;background:var(--pt);transform:scaleX(0)}
+.mk-item[data-item="x-before-after"] .xb-delta{left:auto;right:28px;top:20px;font-family:"DIN Condensed","Noto Sans TC",sans-serif;font-size:36px;height:54px;padding:5px 24px 0}
+.mk-item[data-item="x-before-after"] .xb-wire{left:610px;top:510px;width:200px;height:80px}
+</style>
+  <div class="label xb-lab" data-off="0" data-anim="up" data-d="0.5"><span class="k">BEFORE / AFTER</span><span class="xb-title" data-slot="標題">寫一篇要多久</span></div>
+  <div class="xb-card xb-L" style="left:100px"><div class="xb-in">
+    <span class="xb-k">BEFORE</span>
+    <div class="xb-head"><span class="xb-ib"><svg class="i xb-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span class="xb-name" data-slot="舊名稱">從空白頁寫</span></div>
+    <div class="xb-numrow"><span class="xb-num" data-slot="舊數字">6</span><span class="xb-unit" data-slot="舊單位">小時</span></div>
+    <div class="mk-bar xb-bar"><div class="mk-bar-fill mk-n"></div></div>
+    <div class="xb-note"><span data-slot="缺點">先想半天寫什麼</span><i class="xb-strike"></i></div>
+  </div></div>
+  <svg class="mk-wire xb-wire" viewBox="610 510 200 80">
+    <path class="mk-link xb-arrow" d="M630 550 H772"/>
+    <polygon class="mk-head xb-hd" points="796,550 772,538 772,562"/>
+  </svg>
+  <div class="xb-card xb-R" style="left:820px" data-bind="AFTER" data-off="0" data-anim="pop" data-d="0.45"><div class="xb-in"><div class="xb-glow"></div>
+    <span class="xb-k">AFTER</span>
+    <div class="xb-head"><span class="xb-ib"><svg class="i xb-ic" viewBox="0 0 24 24"><path d="M3 9h18v12H3z"/><path d="M6 9V5h12v4M8.5 5V2.5h7V5"/><path d="M9 14h6"/></svg></span><span class="xb-name" data-slot="新名稱">從卡片組稿</span></div>
+    <div class="xb-numrow"><span class="xb-num" data-slot="新數字">2</span><span class="xb-unit" data-slot="新單位">小時</span></div>
+    <div class="mk-bar xb-bar"><div class="mk-bar-fill"></div></div>
+    <div class="xb-note"><span data-slot="好處">素材早就備好</span></div>
+    <span class="mk-cap mk-g xb-delta" data-bind="SAVE" data-off="0.35" data-anim="pop" data-d="0.35" data-slot="省下">−67%</span>
+  </div></div>
+<script>
+MK.scene(function (T, root) {
+  var L = root.querySelector('.xb-L'), R = root.querySelector('.xb-R');
+  var a = parseFloat(L.querySelector('.xb-num').textContent) || 1, b = parseFloat(R.querySelector('.xb-num').textContent) || 0;
+  var ratio = Math.max(0.04, Math.min(1, b / a));   // 兩邊用同一把尺
+  var bal = Math.min(T.SAVE + 2.6, T.END - 1.6);
+  MK.chars('.xb-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  // 舊做法：由左擦開、名稱與數字逐字浮出、圖示描線、量條長滿
+  MK.wipe(L, T.BEFORE, { dir: 'right', dur: 0.55 });
+  MK.chars([L.querySelector('.xb-name'), L.querySelector('.xb-num'), L.querySelector('.xb-unit')], T.BEFORE + 0.1, { mode: 'rise', stagger: 0.05 });
+  MK.draw(L.querySelector('.xb-ic'), T.BEFORE + 0.15, { dur: 0.6 });
+  MK.grow(L.querySelector('.mk-bar-fill'), T.BEFORE + 0.3, { to: 1, dur: 0.8 });
+  MK.chars(L.querySelector('.xb-note span'), T.BEFORE + 0.5, { mode: 'rise', stagger: 0.04 });
+  // 缺點：劃掉，0.35 秒後左欄退焦
+  MK.grow(L.querySelector('.xb-strike'), T.PAIN, { dur: 0.35 });
+  // 新做法：箭頭提早 0.6 秒描過來，右欄彈出、數字落下、量條長到比例
+  MK.draw('.xb-arrow', T.AFTER - 0.6, { dur: 0.55 });
+  MK.chars(R.querySelector('.xb-name'), T.AFTER + 0.12, { mode: 'rise', stagger: 0.05 });
+  MK.chars(R.querySelector('.xb-num'), T.AFTER + 0.15, { mode: 'drop', stagger: 0.06 });
+  MK.draw(R.querySelector('.xb-ic'), T.AFTER + 0.15, { dur: 0.6 });
+  MK.grow(R.querySelector('.mk-bar-fill'), T.AFTER + 0.3, { to: ratio, dur: 0.8 });
+  MK.chars(R.querySelector('.xb-note span'), T.AFTER + 0.5, { mode: 'rise', stagger: 0.04 });
+  // 省下：數字那一排螢光筆＋重拍，漲跌標彈出，0.6 秒後右欄抬起發光
+  MK.mark(R.querySelector('.xb-numrow'), T.SAVE);   // 螢光筆畫在「數字＋單位」整排底下：一位數時也是一道筆劃，不會變成一塊方塊
+  MK.beat(R.querySelector('.xb-num'), T.SAVE + 0.1, { scale: 1.12 });
+  var hd = root.querySelector('.xb-hd'), Lin = L.querySelector('.xb-in'), Rin = R.querySelector('.xb-in'), glow = R.querySelector('.xb-glow');
+  MK.frame(function (t) {
+    hd.style.opacity = t >= T.AFTER - 0.1 ? '1' : '0';
+    // 左欄：缺點後退到 0.5，回均衡時亮到 0.7
+    var k = 1 - 0.5 * MK.ease.inOut2(MK.prog(t, T.PAIN + 0.35, 0.35)) + 0.2 * MK.ease.inOut2(MK.prog(t, bal, 0.35));
+    Lin.style.filter = k >= 0.999 ? '' : 'opacity(' + k.toFixed(4) + ')';
+    var f = MK.ease.out3(MK.prog(t, T.SAVE + 0.6, 0.4)) * (1 - MK.ease.inOut2(MK.prog(t, bal, 0.4)));
+    Rin.style.transform = 'translateY(' + (-10 * f).toFixed(2) + 'px) scale(' + (1 + 0.02 * f).toFixed(4) + ')';
+    glow.style.opacity = f.toFixed(3);
+  });
+});
+</script>
+</div>

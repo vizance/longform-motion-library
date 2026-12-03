@@ -1,0 +1,292 @@
+<!doctype html>
+<html class="mk-th"><head><meta charset="utf-8">
+<style>
+/* v5 色彩規則（全部用 WCAG 2.1 驗算，見 audit.py）
+   藍：BRUTUS #00307C 的色相，深底上分成「色塊」#1B64D9（白字 5.4:1）與「文字線條」#8BB6FC（對底 9.2:1）
+   桃紅：只給問題與否定，色塊 #CB2765（白字 5.2:1）、文字 #FC89B5（7.5:1）
+   文字 ≥ 4.5:1、圖示線條色塊 ≥ 3:1、字級最小 26px */
+:root{--card:#1A1D24;--rule:#2E3440;--row:#252934;--sk:#6E7589;
+  --ink:#F4F5F7;--ink2:#B9BECA;--mute:#8D93A3;
+  --g:#8BB6FC;--gt:#1F2B45;--mark:#1B64D9;
+  --r:#CB2765;--pt:#FC89B5;--rt:rgba(203,39,101,.20);--n:#2C313C;--m:#8BB6FC;
+  --grad:linear-gradient(100deg,#1A5FCE 0%,#1D6AE3 100%);
+  --gradt:linear-gradient(100deg,#8BB6FC 0%,#C4D9FF 100%)}
+html,body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hidden;font-family:"Noto Sans TC","PingFang TC",sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+.a{position:absolute}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:square;stroke-linejoin:miter;flex:none}
+svg.i.thin{stroke-width:1.1}
+.card{position:absolute;background:var(--card);border-radius:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.card.fl{background:rgba(22,25,31,.95);box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08)}
+.hd{position:absolute;left:24px;right:24px;top:0;height:76px;display:flex;align-items:center;gap:14px;font-size:32px;font-weight:900;border-bottom:2px solid rgba(244,245,247,.85)}
+.hd .ic{font-size:32px;display:flex;color:var(--m)}
+.hd.g{left:0;right:0;padding:0 24px;background:var(--grad);color:#fff;border:none;border-radius:2px 2px 0 0}
+.hd.g .ic{color:#fff}
+.hd.n{left:0;right:0;padding:0 24px;background:var(--n);color:var(--ink2);border:none;border-radius:2px 2px 0 0}
+.hd.n .ic{color:var(--ink2)}
+.row{position:absolute;left:24px;right:24px;height:50px;border-radius:2px;background:var(--row);display:flex;align-items:center;gap:16px;padding:0 18px}
+.row .bx{width:24px;height:24px;border:2.5px solid #9AA0AE;border-radius:0;flex:none}
+.row .sk{height:12px;border-radius:0;background:var(--sk)}
+.row .ok{margin-left:auto;color:var(--m);font-size:30px;display:flex}
+.row .tg{margin-left:auto;font-size:26px;font-weight:700;padding:0 12px;border-radius:0;white-space:nowrap;background:var(--n);color:var(--ink2);line-height:38px}
+.row.add{background:var(--row);box-shadow:inset 6px 0 0 var(--pt)}
+.row.add .sk{background:var(--sk)}
+.row.add .tg{background:var(--r);color:#fff}
+.label{position:absolute;display:flex;flex-direction:column;gap:4px;font-size:34px;font-weight:900;white-space:nowrap;line-height:1.15}
+.label .k{font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:26px;letter-spacing:5px;line-height:1;color:var(--m)}
+.chip{position:absolute;display:flex;align-items:center;gap:16px;padding:0 26px 0 0;height:64px;border-radius:2px;background:var(--card);font-size:30px;font-weight:700;white-space:nowrap;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.chip.fl{background:rgba(22,25,31,.95);box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08)}
+.bd{width:64px;height:64px;border-radius:0;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+.bd.r{background:var(--r);color:#fff}
+.bd.lg{width:120px;height:120px;font-size:60px}
+.hl{outline:3px solid var(--m)!important;outline-offset:0}
+.pill{position:absolute;display:inline-flex;align-items:center;gap:10px;padding:6px 18px;border-radius:0;font-size:28px;font-weight:700;white-space:nowrap}
+.pill.g{background:var(--grad);color:#fff}
+.pill.gt{background:var(--gt);color:var(--m)}
+.pill.r{background:var(--r);color:#fff}
+.pill.n{background:var(--n);color:var(--ink2)}
+.stamp{position:absolute;font-weight:900;font-size:60px;letter-spacing:4px;color:#fff;background:var(--r);padding:8px 30px;border-radius:0;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.big{font-family:"DIN Condensed","Avenir Next Condensed","Noto Sans TC",sans-serif;font-weight:700;background:var(--gradt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.line{position:absolute;height:6px;border-radius:0;background:var(--gradt);transform-origin:left center}
+.cap{position:absolute;left:0;right:0;text-align:center;font-size:32px;font-weight:700}
+.tb{position:absolute;left:0;top:0;width:1920px;height:100px}
+.tb .l,.tb .rr{position:absolute;top:26px;display:flex;align-items:center;gap:12px;font-size:34px;font-weight:700}
+.tb .l{left:40px}.tb .rr{right:40px}
+#tbw{color:#fff}
+#tbw .scrim{position:absolute;left:0;right:0;top:0;height:180px;background:linear-gradient(rgba(0,0,0,.5) 0,rgba(0,0,0,.5) 84px,rgba(0,0,0,0) 180px)}
+#tbi{color:var(--ink)}
+#tbi .rule{position:absolute;left:40px;right:40px;top:92px;height:1px;background:rgba(244,245,247,.35)}
+#sub{position:absolute;left:0;right:0;bottom:44px;height:90px;text-align:center}
+#sub span{position:absolute;left:0;right:0;font-size:60px;font-weight:500;letter-spacing:2px;line-height:90px;white-space:nowrap}
+#sub .stk{-webkit-text-stroke:9px #0B0C10;color:#0B0C10}
+#sub .fg{color:#FFFFFF}
+.chap{position:absolute;left:0;top:0;width:1920px;height:1080px;display:flex;align-items:center;justify-content:center;gap:70px}
+.chap .cn{font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:420px;line-height:.78;letter-spacing:-6px;padding-top:40px;background:linear-gradient(160deg,#77AAFC 10%,#C4D9FF 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chap .col{display:flex;flex-direction:column;align-items:flex-start}
+.chap .k{font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:44px;letter-spacing:8px;color:var(--m)}
+.chap .t{margin-top:6px;font-weight:900;font-size:112px;letter-spacing:4px;color:var(--ink);line-height:1.1}
+.chap .rl{width:100%;height:4px;background:var(--gradt);margin-top:26px;transform-origin:left center}
+.sub-card{position:absolute;background:rgba(22,25,31,.96);color:var(--ink);border-radius:2px;display:flex;align-items:center;gap:22px;padding:14px;box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08)}
+.toc{position:absolute;left:80px;width:1260px;height:150px;border-bottom:1px solid rgba(244,245,247,.35);display:flex;align-items:center;gap:40px}
+.toc .no{position:relative;width:150px;height:130px;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:140px;line-height:150px;color:var(--ink)}
+.toc .no span{position:absolute;left:0;top:0}
+.toc .tt{position:relative;flex:1;height:80px}
+
+.rt{font-size:28px;font-weight:700;white-space:nowrap}
+.row .num{font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:34px;color:var(--m);width:28px;flex:none}
+.wk{display:flex;gap:2px;font-size:28px;font-weight:700;color:var(--ink2)}
+.wk span{width:102px;text-align:center}
+.wk.din{color:var(--ink);font-family:"DIN Condensed",sans-serif;font-weight:700}
+.wkb{display:flex;gap:2px}
+.wkb .col{width:102px;display:flex;flex-direction:column;gap:22px;align-items:center}
+.wkb .col i{display:block;height:10px;background:var(--sk)}
+.paper{position:absolute;background:#F4F5F7;border-radius:2px;box-shadow:0 14px 34px rgba(0,0,0,.35);color:#1A1D24}
+.prow{position:absolute;left:36px;right:36px;height:44px;display:flex;align-items:center;gap:14px}
+.pbx{width:22px;height:22px;border:2.5px solid #4A505E;flex:none}
+.psk{height:10px;background:#6E7589}
+.pmk{width:6px;height:36px;background:#CB2765;margin-left:-20px;margin-right:-8px;flex:none}
+.pdate{font-size:34px;font-weight:700;color:#1A1D24;white-space:nowrap}
+.cap2{position:absolute;text-align:center;font-size:30px;font-weight:700}
+.opt{position:absolute;width:600px;height:170px;background:var(--card);display:flex;align-items:center;gap:30px;padding:0 36px;font-size:48px;font-weight:900;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.bd.lg2{width:96px;height:96px;font-size:48px}
+.bd{font-family:"DIN Condensed","Noto Sans TC",sans-serif;font-weight:700}
+.ptxt{font-size:34px;font-weight:700;color:#1A1D24;line-height:1.35}
+.ptxt b{display:block;font-family:"DIN Condensed",sans-serif;font-size:60px;color:#1A1D24}
+/* 章節卡：左邊編號＋標題，右邊全部章節目錄，目前這章用藍色塊標出 */
+/* 版面容器：.body＝卡片內容區上下左右置中（單句卡片用）；.stack＝物件下方的說明、標籤沿物件中線排 */
+.body{position:absolute;left:24px;right:24px;top:76px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.body.full{top:0}
+.body>*,.stack>*{position:relative!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important}
+.stack{position:absolute;display:flex;flex-direction:column;align-items:center;gap:14px}
+.stack>.cap2{width:auto}
+.chap2{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.chap2 .cl{position:absolute;left:150px;top:0;height:1080px;width:880px;display:flex;flex-direction:column;justify-content:center}
+.chap2 .cn{font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:300px;line-height:.8;letter-spacing:-4px;padding-top:30px;background:linear-gradient(160deg,#77AAFC 10%,#C4D9FF 90%);-webkit-background-clip:text;background-clip:text;color:transparent;align-self:flex-start}
+.chap2 .k{font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:40px;letter-spacing:8px;color:var(--m);margin-top:22px}
+.chap2 .t{font-weight:900;font-size:92px;letter-spacing:3px;line-height:1.18;margin-top:6px}
+.chap2 .rl{width:160px;height:6px;background:var(--gradt);margin-top:30px;transform-origin:left center}
+.chap2 .cr{position:absolute;left:1120px;width:660px}
+.chap2 .ch{display:flex;justify-content:space-between;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:28px;letter-spacing:5px;color:var(--ink2);padding-bottom:14px;border-bottom:1px solid rgba(244,245,247,.35)}
+.chap2 .ch b{color:var(--m);font-weight:700}
+.chap2 .ci{position:relative;height:80px;display:flex;align-items:center;gap:22px;padding:0 20px;font-size:30px;font-weight:700;border-bottom:1px solid rgba(244,245,247,.12);white-space:nowrap}
+.chap2 .ci span,.chap2 .ci svg{position:relative;z-index:1}
+.chap2 .ci .n{font-family:"DIN Condensed",sans-serif;font-size:36px;width:44px}
+.chap2 .ci.past{color:#8D93A3}
+.chap2 .ci.fut{color:#B9BECA}
+.chap2 .ci.cur{color:#fff}
+.chap2 .ci .bar{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--grad);transform-origin:left center;z-index:0}
+</style><link rel="stylesheet" href="../kit/motion_kit.css">
+<style>
+/* 解說板底：底色 #0E1015，左上與右下各一團藍色光暈（同 composite.py 的 make_board） */
+html{background:radial-gradient(1150px circle at 30% 28%,#172031 0%,rgba(23,32,49,0) 100%),radial-gradient(900px circle at 82% 86%,#141B29 0%,rgba(20,27,41,0) 100%),#0E1015!important}
+html.mk-th{background:#C9CBC7 url(assets/mk/speaker.jpg) 0 0/1920px 1080px no-repeat!important}
+#mk-pip{position:absolute;left:1430px;top:585px;width:450px;height:440px;object-fit:cover;box-shadow:0 0 0 3px #8BB6FC}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-.5A5.5 5.5 0 0 1 8 14h2a5.5 5.5 0 0 1 5.5 5.5v.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17.5 14a4.5 4.5 0 0 1 4 4.5v.5"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-7"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+<symbol id="xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m9 7 8 5-8 5z" fill="currentColor"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V3M4 4h13l-2.5 4.5L17 13H4"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="frown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 16.5s-1.5-2-4-2-4 2-4 2M9 9h.01M15 9h.01"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+<symbol id="hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></symbol>
+<symbol id="bm" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+<symbol id="arrowr" viewBox="0 0 48 24"><path d="M2 12h42M34 4l10 8-10 8"/></symbol>
+<symbol id="arrowl" viewBox="0 0 48 24"><path d="M46 12H4M14 4 4 12l10 8"/></symbol>
+<symbol id="fb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none"/><path d="M13.3 19v-6h2l.3-2.3h-2.3V9.3c0-.7.2-1.1 1.1-1.1h1.2V6.1a16 16 0 0 0-1.8-.1c-1.8 0-3 1.1-3 3.1v1.6H8.8V13h2v6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="yt" viewBox="0 0 28 20"><rect x="1" y="1" width="26" height="18" rx="5" fill="none"/><path d="m11.5 6 6.5 4-6.5 4z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="arrowd" viewBox="0 0 24 48"><path d="M12 2v42M4 34l8 10 8-10"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></symbol>
+</defs></svg>
+
+<!-- ===== 頂部列 ===== -->
+<div class="tb" id="tbw"><div class="scrim"></div><div class="l"><svg width="34" height="34" viewBox="0 0 24 24" style="opacity:.7;flex:none"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M13.4 19.5v-6.2h2.1l.3-2.4h-2.4V9.4c0-.7.2-1.2 1.2-1.2h1.3V6.1c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.7H8.7v2.4h2.1v6.2z" fill="#fff"/></svg>朱騏</div><div class="rr">知識型一人公司<svg width="44" height="31" viewBox="0 0 28 20" style="opacity:.7;flex:none"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="m11 5.5 7 4.5-7 4.5z" fill="#fff"/></svg></div></div>
+<div class="tb" id="tbi"><div class="rule"></div><div class="l"><svg width="34" height="34" viewBox="0 0 24 24" style="opacity:.7;flex:none"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M13.4 19.5v-6.2h2.1l.3-2.4h-2.4V9.4c0-.7.2-1.2 1.2-1.2h1.3V6.1c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.7H8.7v2.4h2.1v6.2z" fill="#fff"/></svg>朱騏</div><div class="rr">知識型一人公司<svg width="44" height="31" viewBox="0 0 28 20" style="opacity:.7;flex:none"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="m11 5.5 7 4.5-7 4.5z" fill="#fff"/></svg></div></div>
+
+<script src="../kit/motion_kit.js"></script>
+<!-- 動畫庫 t-05-two-sides：兩側四卡，0.000–9.600 秒 -->
+<div data-in="0.000" data-out="9.600" data-od="0.3" data-anim="fade" data-d="0.15" class="mk-item" data-item="t-05-two-sides" data-mk-t='{"T0":0.000,"T1":0.600,"T2":2.400,"T3":4.200,"T4":6.000,"END":9.600}' data-inst="t-05-two-sides@0.000">
+<style>
+.mk-item[data-item="t-05-two-sides"] .ts-c{width:460px;height:150px;display:flex;align-items:center;gap:24px;padding:0 24px;font-size:42px;font-weight:900;white-space:nowrap;color:var(--ink)}
+.mk-item[data-item="t-05-two-sides"] .ts-l{left:80px}
+.mk-item[data-item="t-05-two-sides"] .ts-r{left:1380px}
+.mk-item[data-item="t-05-two-sides"] .ts-t{top:300px}
+.mk-item[data-item="t-05-two-sides"] .ts-b{top:490px}
+.mk-item[data-item="t-05-two-sides"] .ts-ic{width:96px;height:96px;flex:none;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center}
+.mk-item[data-item="t-05-two-sides"] .ts-ic svg{width:54px;height:54px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:square;stroke-linejoin:miter}
+</style>
+  <div data-in="0.600" data-hl="0.900" data-hlout="2.400" class="card fl ts-c ts-l ts-t" data-anim="left" data-d="0.5">
+    <span class="ts-ic"><svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></svg></span><span data-slot="卡1">讀一章書</span></div>
+  <div data-in="2.400" data-hl="2.700" data-hlout="4.200" class="card fl ts-c ts-l ts-b" data-anim="left" data-d="0.5">
+    <span class="ts-ic"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4z" /><path d="M8 8h8M8 12h8M8 16h5" /></svg></span><span data-slot="卡2">寫一張卡片</span></div>
+  <div data-in="4.200" data-hl="4.500" data-hlout="6.000" class="card fl ts-c ts-r ts-t" data-anim="right" data-d="0.5">
+    <span class="ts-ic"><svg viewBox="0 0 24 24"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></svg></span><span data-slot="卡3">寫一篇短文</span></div>
+  <div data-in="6.000" data-hl="6.300" data-hlout="8.000" class="card fl ts-c ts-r ts-b" data-anim="right" data-d="0.5">
+    <span class="ts-ic"><svg viewBox="0 0 24 24"><path d="M2.5 6h13v12h-13z" /><path d="M15.5 10l6-3.5v11l-6-3.5" /></svg></span><span data-slot="卡4">錄一支影片</span></div>
+<script>
+MK.scene(function (T, root) {
+  // 每張卡從自己貼的那一側滑進來，接著圖示描出來；講到的那張加藍框，最後一張講完 2 秒拿掉
+  var keys = ['T1', 'T2', 'T3', 'T4'];
+  [].slice.call(root.querySelectorAll('.ts-c')).forEach(function (c, i) {
+    MK.draw(c.querySelector('svg'), T[keys[i]] + 0.15, { dur: 0.7 });
+  });
+});
+</script>
+</div>
+
+
+<!-- ===== 品牌片頭（長 2.966 秒，跟原剪映片頭音效同節拍；時間相對品牌片段開始）===== -->
+<div data-bin="0.00" data-bout="2.70" data-od="0.25" data-anim="fade" data-d="0.01">
+  <div class="line" data-bin="0.07" data-bout="0.50" data-od="0.2" data-d="0.4" data-anim="drawc" style="left:560px;top:539px;width:800px;height:2px;transform-origin:center"></div>
+  <div class="a" data-bin="0.20" data-d="0.4" data-anim="brandav" style="left:357px;top:410px;width:260px;height:260px;border-radius:50%;box-shadow:0 16px 40px rgba(0,0,0,.45)">
+    <img src="assets/avatar_lg.jpg" style="width:260px;height:260px;object-fit:cover;display:block;border-radius:50%;transform:scale(1.04)">
+    <div class="a" style="inset:-2px;border-radius:50%;box-shadow:inset 0 0 0 5px #8BB6FC"></div>
+  </div>
+  <div class="a" data-bin="0.95" data-d="0.45" data-anim="left" style="left:667px;top:426px;font-size:64px;font-weight:900;white-space:nowrap;line-height:1.2">跟朱騏一起打造知識型一人公司</div>
+  <div class="line" data-bin="1.10" data-d="0.5" data-anim="draw" style="left:667px;top:528px;width:120px"></div>
+  <div class="a" data-bin="1.20" data-anim="up" style="left:667px;top:556px;font-size:30px;color:var(--ink2);white-space:nowrap">幫助你把腦袋裡的專業知識，輸出成能帶來影響力與收入的知識內容</div>
+</div>
+
+<!-- ===== 字幕 ===== -->
+<div id="sub"><span class="stk" id="s1"></span><span class="fg" id="s2"></span></div>
+
+<script>
+const MODES=[[0, "th"], [14.6, "end"]];
+const SUBS=[[0.6, 2.35, "我每天固定做四件事：讀書"], [2.4, 4.15, "寫卡片"], [4.2, 5.95, "寫文章"], [6.0, 9.549999999999999, "最後是錄影片"]];
+function cl(x){return Math.max(0,Math.min(1,x))}
+function eo(x){return 1-Math.pow(1-x,3)}
+function mode(t){let m=MODES[0][1];for(const [s,k] of MODES){if(t>=s)m=k}return m}
+function mix(t,tab){let op=0;for(let i=0;i<MODES.length;i++){const [s,k]=MODES[i];if(t>=s){const v=tab[k];const pv=i?tab[MODES[i-1][1]]:v;op=pv+(v-pv)*eo(cl((t-s)/0.3))}}return op}
+const BT=(MODES.find(m=>m[1]==='brand')||[null])[0];
+document.querySelectorAll('[data-bin],[data-bout]').forEach(el=>{if(BT===null){el.remove();return}
+ if(el.dataset.bin!==undefined)el.dataset.in=(BT+ +el.dataset.bin).toFixed(3);if(el.dataset.bout!==undefined)el.dataset.out=(BT+ +el.dataset.bout).toFixed(3)});
+const CHAPTERS=[];
+(function(){const N=CHAPTERS.length;const pad=n=>String(n).padStart(2,'0');
+CHAPTERS.forEach((c,i)=>{const d=document.createElement('div');d.className='chap2';
+d.dataset.in=(c.t+0.08).toFixed(3);d.dataset.out=(c.e-0.3).toFixed(3);d.dataset.od='0.25';d.dataset.anim='fade';d.dataset.d='0.2';
+let rows='';CHAPTERS.forEach((x,j)=>{const st=j<i?'past':(j===i?'cur':'fut');
+ rows+=`<div class="ci ${st}" data-in="${(c.t+0.18+j*0.05).toFixed(3)}" data-anim="left">`+(j===i?`<div class="bar" data-in="${(c.t+0.55).toFixed(3)}" data-d="0.45" data-anim="draw"></div>`:'')+
+ `<span class="n">${pad(j+1)}</span><span>${x.list}</span>`+(j<i?`<svg class="i" style="margin-left:auto;font-size:26px"><use href="#tick"/></svg>`:'')+`</div>`});
+const top=(1080-(N*80+56))/2;
+d.innerHTML=`<div class="cl" data-in="${(c.t+0.12).toFixed(3)}" data-anim="up"><div class="cn">${pad(i+1)}</div><div class="k">${c.k}</div><div class="t">${c.title}</div><div class="rl" data-in="${(c.t+0.7).toFixed(3)}" data-d="0.5" data-anim="drawc"></div></div>`+
+ `<div class="cr" style="top:${top}px"><div class="ch"><span>CONTENTS</span><span><b>${pad(i+1)}</b> / ${pad(N)}</span></div>${rows}</div>`;
+document.body.insertBefore(d,document.getElementById('sub'));});
+document.querySelectorAll('.wkb').forEach(w=>{for(let k=0;k<7;k++){const col=document.createElement('div');col.className='col';
+ for(let r=0;r<4;r++){const b=document.createElement('i');b.style.width=(40+((k*37+r*53)%46))+'px';col.appendChild(b)}w.appendChild(col)}});
+})();
+const ELS=[...document.querySelectorAll('[data-in],[data-out]')];
+window.seek=function(t){
+  document.getElementById('tbw').style.opacity=mix(t,{th:1,board:0,brand:0,card:0,end:0,broll:1});
+  document.getElementById('tbi').style.opacity=mix(t,{th:0,board:.85,brand:0,card:0,end:0,broll:0});
+  for(const el of ELS){
+    const tin=el.dataset.in!==undefined?+el.dataset.in:-1, tout=el.dataset.out?+el.dataset.out:1e9;
+    const d=+(el.dataset.d||0.35), od=+(el.dataset.od||0.25), an=el.dataset.anim||'pop';
+    let a,p;
+    if(t<tin){a=0;p=0}else{p=d>0?eo(cl((t-tin)/d)):1;a=p}
+    if(t>=tout){a*=1-cl((t-tout)/od)}
+    let tr='';
+    if(an==='pop')tr=`scale(${0.9+0.1*p})`;
+    else if(an==='up')tr=`translateY(${(1-p)*24}px)`;
+    else if(an==='left')tr=`translateX(${(1-p)*-36}px)`;
+    else if(an==='right')tr=`translateX(${(1-p)*36}px)`;
+    else if(an==='draw'){tr=`scaleX(${p})`;a=t<tin?0:(t>=tout?a:1)}
+    else if(an==='drawv'){tr=`scaleY(${p})`;a=t<tin?0:(t>=tout?a:1)}
+    else if(an==='drawc'){tr=`scaleX(${p})`;a=t<tin?0:1;if(t>=tout)a=1-cl((t-tout)/od)}
+    else if(an==='brandav'){const q=cl((t-tin)/d);const mv=eo(cl((t-(BT+0.85))/0.5));tr=`translateX(${(1-mv)*473}px) scale(${0.6+0.4*eo(q)})`;a=t<tin?0:Math.min(1,q*2)}
+    else if(an==='stamp'){const q=cl((t-tin)/0.25);tr=`rotate(${el.dataset.rot||0}deg) scale(${1.5-0.5*eo(q)})`;a=t<tin?0:Math.min(a,q*1.4)}
+    else if(an==='float'){const q=cl((t-tin)/d);tr=`translateY(${-44*eo(q)}px) scale(${0.7+0.3*eo(cl(q*3))})`;a=t<tin?0:(q<0.6?cl(q*5):1-(q-0.6)/0.4)}
+    else if(an==='cursor'){const q=eo(cl((t-tin)/0.8));tr=`translate(${(1-q)*160}px,${(1-q)*120}px)`;const c=t-(tin+0.85);if(c>0&&c<0.25)tr+=` scale(${1-0.25*Math.sin(c/0.25*Math.PI)})`;a=t<tin?0:1;if(t>=tout)a=0}
+    if(el.dataset.fall){const f=+el.dataset.fall;if(t>=f){const q=cl((t-f)/0.55);tr+=` translateY(${(+el.dataset.dy)*q*q}px) scale(${1-0.45*q})`;a*=1-cl((q-0.6)/0.4)}}
+    if(el.dataset.hl){const h=+el.dataset.hl,ho=el.dataset.hlout?+el.dataset.hlout:1e9;el.classList.toggle('hl',t>=h&&t<ho)}
+    el.style.opacity=a;el.style.transform=tr;
+  }
+  // 概念動畫（2026-11-11）：scenes.html 可以用 window.FX.push(t=>{...}) 掛逐格動畫（畫線、移動、數值變化），每一格只由 t 決定
+  if(window.FX)for(const f of window.FX)f(t);
+  let s='';for(const [a,b,x] of SUBS){if(t>=a&&t<b){s=x;break}}
+  document.getElementById('s1').textContent=s;document.getElementById('s2').textContent=s;
+  const m=mode(t);document.getElementById('sub').style.visibility=(m==='brand'||m==='card')?'hidden':'visible';
+};
+window.seek(0);
+</script>
+<script>
+/* 預覽舞台：播完停 1 秒重來；首頁與播放頁用 postMessage 控制（play／pause／seek），這一頁回報目前秒數 */
+(function(){
+  var D=9.6, L=D+1, ID="t-05-two-sides", playing=false, started=false, t=7.6, base=0;
+  function post(){try{parent.postMessage({mk:'time',id:ID,t:t,d:D,playing:playing},'*')}catch(e){}}
+  function tick(now){if(!playing)return;t=((now-base)/1000)%L;window.seek(Math.min(t,D));post();requestAnimationFrame(tick)}
+  function play(){if(playing)return;if(!started){started=true;t=0}playing=true;base=performance.now()-t*1000;requestAnimationFrame(tick)}
+  window.addEventListener('message',function(e){var m=e.data||{};
+    if(m.mk==='play')play();
+    else if(m.mk==='pause'){playing=false;post()}
+    else if(m.mk==='seek'){playing=false;started=true;t=Math.max(0,Math.min(D,+m.t||0));window.seek(t);post()}});
+  window.MK_STAGE={D:D,seek:function(x){playing=false;started=true;t=x;window.seek(x)}};
+  window.seek(t);
+  if(document.fonts)document.fonts.ready.then(function(){if(!playing)window.seek(t)});
+  if(/[?&]autoplay=1/.test(location.search))play();
+  post();
+})();
+</script>
+</body></html>

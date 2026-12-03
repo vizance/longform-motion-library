@@ -1,0 +1,113 @@
+<!--
+{
+ "id": "x-numbers",
+ "name": "數值變化",
+ "group": "scene",
+ "family": "數字",
+ "layout": "board",
+ "when": "一個數量超過上限，接著處理掉大部分（稍後讀堆了 60 篇，遠超過 40 篇的上限，我直接刪掉 52 篇）",
+ "avoid": "只有一個數字改用 t-07-key-point；一筆一筆加總改用 x-receipt；同一個量在好幾個時間點的變化改用 x-trend；三組以上數字改用 t-04d-table",
+ "limits": ["標題 ≤ 10 字", "兩張卡名稱各 ≤ 4 字", "單位 ≤ 2 字", "數字 ≤ 4 位", "第一個數字最多是上限的 1.7 倍", "主題離開頭 ≥ 1.5 秒", "主題到第一個數字 ≥ 3.3 秒", "兩個數字相隔 ≥ 2.5 秒", "最後一拍後 ≥ 4.6 秒"],
+ "binds": [
+  {"key": "TOPIC", "say": "我的稍後讀清單", "t": 1.5},
+  {"key": "A", "say": "一不小心堆了 60 篇", "t": 4.8},
+  {"key": "B", "say": "後來我直接刪掉 52 篇", "t": 7.3}
+ ],
+ "duration": 11.9,
+ "slots": {
+  "標題": "稍後讀清理",
+  "名稱A": "稍後讀",
+  "數字A": "60",
+  "單位A": "篇",
+  "上限": "40",
+  "名稱B": "直接刪掉",
+  "數字B": "52",
+  "單位B": "篇"
+ },
+ "slot_limits": {"標題": 10, "名稱A": 4, "數字A": 4, "單位A": 2, "上限": 4, "名稱B": 4, "數字B": 4, "單位B": 2},
+ "needs": "兩根量條用同一把尺，長度會照數字自動算；第一個數字超過上限的那一刻量條撐破、變成桃紅",
+ "source": "custom/x-numbers",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "兩個數字落定時各一聲 impact"
+}
+-->
+<div class="mk-item" data-item="x-numbers">
+<style>
+.mk-item[data-item="x-numbers"] .xn-lab{left:80px;top:108px}
+.mk-item[data-item="x-numbers"] .xn-card{position:absolute;left:100px;width:1220px;height:290px}
+.mk-item[data-item="x-numbers"] .xn-in{position:absolute;inset:0;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.mk-item[data-item="x-numbers"] .xn-glow{position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--g);opacity:0}
+.mk-item[data-item="x-numbers"] .xn-head{position:absolute;left:36px;top:40px;display:flex;align-items:center;gap:22px;font-size:52px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-numbers"] .xn-ib{position:relative;width:84px;height:84px;display:flex;align-items:center;justify-content:center;background:var(--n);color:var(--m);font-size:48px;flex:none}
+.mk-item[data-item="x-numbers"] .xn-rip{position:absolute;inset:0;box-shadow:0 0 0 3px var(--g);opacity:0}
+.mk-item[data-item="x-numbers"] .xn-val{position:absolute;right:44px;top:22px;display:flex;align-items:baseline;gap:14px;white-space:nowrap}
+.mk-item[data-item="x-numbers"] .xn-num{display:inline-block;font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;font-size:132px;line-height:.9;padding-top:12px;transform-origin:50% 70%}
+.mk-item[data-item="x-numbers"] .xn-unit{display:inline-block;font-size:44px;font-weight:700;color:var(--ink2)}
+.mk-item[data-item="x-numbers"] .xn-track{position:absolute;left:36px;top:178px;height:44px;background:var(--row)}
+.mk-item[data-item="x-numbers"] .xn-fill{position:absolute;left:0;top:0;bottom:0;background:var(--grad)}
+.mk-item[data-item="x-numbers"] .xn-fill i{position:absolute;inset:0;background:var(--r);opacity:0}
+.mk-item[data-item="x-numbers"] .xn-cap{position:absolute;top:166px;width:0;height:68px;border-left:4px dashed var(--ink2)}
+.mk-item[data-item="x-numbers"] .xn-limt{position:absolute;top:236px;font-size:26px;font-weight:700;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.mk-item[data-item="x-numbers"] .xn-boom{position:absolute;top:200px}
+</style>
+  <div class="label xn-lab" data-off="0" data-anim="up" data-d="0.5"><span class="k">NUMBERS</span><span class="xn-title" data-slot="標題">稍後讀清理</span></div>
+  <div class="xn-card xn-A" style="top:250px" data-bind="TOPIC" data-off="0" data-anim="pop" data-d="0.45"><div class="xn-in"><div class="xn-glow"></div>
+    <div class="xn-head"><span class="xn-ib"><div class="xn-rip"></div><svg class="i xn-ic" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span data-slot="名稱A">稍後讀</span></div>
+    <div class="xn-val"><span class="xn-num xn-numA" data-slot="數字A">60</span><span class="xn-unit" data-slot="單位A">篇</span></div>
+    <div class="xn-track" data-bind="TOPIC" data-off="0.2" data-anim="fade" data-d="0.4"><div class="xn-fill"><i></i></div></div>
+    <div class="xn-cap" data-bind="TOPIC" data-off="0.2" data-anim="fade" data-d="0.4"></div>
+    <div class="xn-limt" data-bind="TOPIC" data-off="0.3" data-anim="fade" data-d="0.4"><span>上限 </span><span class="xn-lim" data-slot="上限">40</span></div>
+    <div class="mk-anchor xn-boom"></div>
+  </div></div>
+  <div class="xn-card xn-B" style="top:590px" data-bind="B" data-off="-1.2" data-anim="pop" data-d="0.45"><div class="xn-in"><div class="xn-glow"></div>
+    <div class="xn-head"><span class="xn-ib"><div class="xn-rip"></div><svg class="i xn-ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></svg></span><span data-slot="名稱B">直接刪掉</span></div>
+    <div class="xn-val"><span class="xn-num xn-numB" data-slot="數字B">52</span><span class="xn-unit" data-slot="單位B">篇</span></div>
+    <div class="xn-track"><div class="xn-fill"></div></div>
+  </div></div>
+<script>
+MK.scene(function (T, root) {
+  var A = root.querySelector('.xn-A'), B = root.querySelector('.xn-B');
+  var nA = parseFloat(A.querySelector('.xn-num').textContent) || 0, nB = parseFloat(B.querySelector('.xn-num').textContent) || 0;
+  var lim = parseFloat(A.querySelector('.xn-lim').textContent) || nA;
+  // 同一把尺：上限＝600px，最長不超過 1064px
+  var ppu = Math.min(600 / lim, 1064 / Math.max(nA, nB, lim));
+  var tA = A.querySelector('.xn-track'), fA = A.querySelector('.xn-fill'), tB = B.querySelector('.xn-track'), fB = B.querySelector('.xn-fill');
+  tA.style.width = (lim * ppu) + 'px'; fA.style.width = (nA * ppu) + 'px';
+  tB.style.width = (nB * ppu) + 'px'; fB.style.width = (nB * ppu) + 'px';
+  var capX = 36 + lim * ppu;
+  A.querySelector('.xn-cap').style.left = (capX - 2) + 'px'; A.querySelector('.xn-limt').style.left = capX + 'px'; A.querySelector('.xn-boom').style.left = capX + 'px';
+  // 撐破的那一刻（數字用 out3 數上去，算出越過上限的時間）
+  var sA = T.A - 1.2, over = nA > lim, tc = over ? sA + 1.2 * (1 - Math.cbrt(1 - lim / nA)) : 1e9;
+  MK.chars('.xn-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  MK.draw(A.querySelector('.xn-ic'), T.TOPIC + 0.15, { dur: 0.6 });
+  MK.chars(A.querySelector('.xn-unit'), T.TOPIC + 0.25, { mode: 'drop' });
+  MK.count(A.querySelector('.xn-num'), sA, { from: 0, to: nA, dur: 1.2 });
+  MK.grow(fA, sA, { dur: 1.2, ease: 'out3' });
+  MK.beat(A.querySelector('.xn-num'), T.A, { scale: 1.12 });
+  MK.mark(A.querySelector('.xn-unit'), T.A + 0.1);
+  if (over) MK.burst(A.querySelector('.xn-boom'), tc, { n: 12, rx: 18, ry: 30, spread: 34, size: 10, tone: 'pink', seed: 3 });
+  // 第二張：提早 1.2 秒彈出開始數，講到時落定；第一張退焦
+  MK.draw(B.querySelector('.xn-ic'), T.B - 1.05, { dur: 0.6 });
+  MK.chars(B.querySelector('.xn-unit'), T.B - 0.95, { mode: 'drop' });
+  MK.count(B.querySelector('.xn-num'), T.B - 1.2, { from: 0, to: nB, dur: 1.2 });
+  MK.grow(fB, T.B - 1.2, { dur: 1.2, ease: 'out3' });
+  MK.beat(B.querySelector('.xn-num'), T.B, { scale: 1.12 });
+  var bal = Math.min(T.B + 2.0, T.END - 1.6);
+  MK.dim(A, T.B, { to: 0.6, back: bal });
+  var pinkA = fA.querySelector('i'), numA = A.querySelector('.xn-num'), cap = A.querySelector('.xn-cap'), glowB = B.querySelector('.xn-glow');
+  var rips = [[A.querySelector('.xn-rip'), T.A], [B.querySelector('.xn-rip'), T.B]];
+  MK.frame(function (t) {
+    var k = over ? MK.prog(t, tc, 0.15) : 0;                       // 超量：量條變桃紅、數字變桃紅、上限線變桃紅
+    pinkA.style.opacity = k.toFixed(3);
+    numA.style.color = k > 0.5 ? 'var(--pt)' : '';
+    cap.style.borderLeftColor = k > 0.5 ? 'var(--pt)' : '';
+    glowB.style.opacity = (MK.ease.out3(MK.prog(t, T.B + 0.6, 0.35)) * (1 - MK.ease.inOut2(MK.prog(t, bal, 0.35)))).toFixed(3);
+    rips.forEach(function (r) {
+      var p = MK.prog(t, r[1], 0.6);
+      r[0].style.opacity = (t >= r[1] && p < 1 ? 0.8 * (1 - p) : 0).toFixed(3);
+      r[0].style.transform = 'scale(' + (1 + 0.35 * MK.ease.out3(p)).toFixed(4) + ')';
+    });
+  });
+});
+</script>
+</div>

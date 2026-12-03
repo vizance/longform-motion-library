@@ -1,0 +1,122 @@
+<!--
+{
+ "id": "t-01-chapter-map",
+ "name": "章節轉場：本集地圖",
+ "group": "template",
+ "family": "版面",
+ "layout": "full",
+ "when": "長片有 3–8 章，想讓觀眾知道現在走到第幾章、還剩幾章：整集的章排成一條路線，鏡頭從上一章推到這一章，前面的章打勾",
+ "avoid": "少於 3 章或超過 8 章、想列出副標時改用 t-01-chapter；章裡面換小節改用 t-02-chapter-tag；同一部影片請固定用同一種章節轉場，不要地圖版和一般版混著用",
+ "limits": ["固定約 2.5 秒，放在講者的停頓裡", "3–8 章", "章名 ≤ 9 字", "路線上每章名稱 ≤ 8 字", "不放副標、圖示"],
+ "binds": [
+  {"key": "T1", "say": "好，第二章，一張卡片只寫一件事", "t": 1.0}
+ ],
+ "duration": 2.6,
+ "slots": {
+  "章號": "02",
+  "章名": "一張卡只寫一件事",
+  "章1": "讀完就忘",
+  "章2": "一卡一事",
+  "章3": "卡片連結",
+  "章4": "長出文章"
+ },
+ "slot_limits": {"章號": 2, "章名": 9, "章1": 8, "章2": 8, "章3": 8, "章4": 8},
+ "needs": "正式影片的章節卡由專案的章節清單自動產生，這支是樣式參考與特殊需求用。整集有幾章就請 AI 增減路線上的章（3–8 章），章號填幾，鏡頭就停在第幾章、前面的章自動打勾；章多的時候鏡頭只看得到這一章附近，遠的章會淡出",
+ "source": "preview/01-chapter-map",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "這一章的站彈出時一聲章節音效"
+}
+-->
+<div class="mk-item" data-item="t-01-chapter-map">
+<style>
+.mk-item[data-item="t-01-chapter-map"] .cm-map{position:absolute;left:40px;top:40px;width:1840px;height:620px;overflow:hidden}
+.mk-item[data-item="t-01-chapter-map"] .cm-map path{fill:none;stroke-linecap:round}
+.mk-item[data-item="t-01-chapter-map"] .cm-all{stroke:var(--sk);stroke-width:8;stroke-dasharray:0.01 24}
+.mk-item[data-item="t-01-chapter-map"] .cm-done,.mk-item[data-item="t-01-chapter-map"] .cm-new{stroke:var(--g);stroke-width:8}
+.mk-item[data-item="t-01-chapter-map"] .cm-st{position:absolute;width:0;height:0}
+.mk-item[data-item="t-01-chapter-map"] .cm-dot{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:56px;padding-top:6px;background:var(--n);color:var(--ink2);box-shadow:inset 0 0 0 3px var(--rule)}
+.mk-item[data-item="t-01-chapter-map"] .cm-past .cm-dot{background:var(--card);color:var(--g);box-shadow:inset 0 0 0 3px var(--g);padding-top:0}
+.mk-item[data-item="t-01-chapter-map"] .cm-past .cm-dot svg{font-size:56px}
+.mk-item[data-item="t-01-chapter-map"] .cm-cur .cm-dot{background:var(--mark);color:#fff;box-shadow:0 0 0 10px #0E1015,0 0 0 13px var(--g),0 14px 34px rgba(0,0,0,.45)}
+.mk-item[data-item="t-01-chapter-map"] .cm-cur .cm-dot.cm-ph{background:var(--n);color:var(--ink2);box-shadow:inset 0 0 0 3px var(--rule)}
+.mk-item[data-item="t-01-chapter-map"] .cm-nm{position:absolute;left:-200px;top:84px;width:400px;text-align:center;font-size:30px;font-weight:700;line-height:44px;white-space:nowrap;color:var(--ink2)}
+.mk-item[data-item="t-01-chapter-map"] .cm-past .cm-nm{color:var(--mute)}
+.mk-item[data-item="t-01-chapter-map"] .cm-cur .cm-nm{visibility:hidden}
+.mk-item[data-item="t-01-chapter-map"] .cm-head{position:absolute;left:160px;top:690px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.mk-item[data-item="t-01-chapter-map"] .cm-tag{position:relative;display:flex;align-items:center;gap:10px;height:56px;padding:0 22px;background:var(--gt);color:var(--m);font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:34px;letter-spacing:5px;padding-top:4px;white-space:nowrap}
+.mk-item[data-item="t-01-chapter-map"] .cm-tag .cm-of{color:var(--ink2)}
+.mk-item[data-item="t-01-chapter-map"] .cm-mask{position:relative;overflow:hidden;padding-bottom:8px}
+.mk-item[data-item="t-01-chapter-map"] .cm-t{display:block;font-weight:900;font-size:112px;letter-spacing:4px;line-height:1.18;white-space:nowrap;color:var(--ink)}
+.mk-item[data-item="t-01-chapter-map"] .cm-burst{position:absolute;left:0;top:0}
+</style>
+  <svg class="cm-map" viewBox="0 0 1840 620"><g class="cm-cam"><path class="cm-all"/><path class="cm-done"/><path class="cm-new"/></g></svg>
+  <div class="cm-sts">
+    <div class="cm-st"><span class="cm-dot">01</span><span class="cm-nm" data-slot="章1">讀完就忘</span></div>
+    <div class="cm-st"><span class="cm-dot">02</span><span class="cm-nm" data-slot="章2">一卡一事</span></div>
+    <div class="cm-st"><span class="cm-dot">03</span><span class="cm-nm" data-slot="章3">卡片連結</span></div>
+    <div class="cm-st"><span class="cm-dot">04</span><span class="cm-nm" data-slot="章4">長出文章</span></div>
+  </div>
+  <div class="mk-anchor cm-burst" data-overlap="ok"></div>
+  <div class="cm-head">
+    <div class="cm-tag" data-off="1.05" data-anim="up" data-d="0.4">CHAPTER <span data-slot="章號">02</span><span class="cm-of">/ <span class="cm-n">04</span></span></div>
+    <div class="cm-mask"><span class="cm-t" data-slot="章名">一張卡只寫一件事</span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var sts = [].slice.call(root.querySelectorAll('.cm-st')), N = sts.length;
+  var cur = Math.max(1, Math.min(N, parseInt(root.querySelector('[data-slot="章號"]').textContent, 10) || 1)) - 1;
+  root.querySelector('.cm-n').textContent = pad(N);
+  // 路線：每站相隔 S，上下交錯；畫面上地圖的中線在 y 400
+  var S = 420, CY = 400, W = [];
+  sts.forEach(function (st, i) {
+    W.push({ x: i * S, y: i % 2 ? 55 : -55 });
+    var dot = st.querySelector('.cm-dot');
+    if (i < cur) { st.classList.add('cm-past'); dot.innerHTML = '<svg class="i"><use href="#tick"/></svg>'; }
+    else {
+      dot.textContent = pad(i + 1);
+      // 這一章：先放一個灰色的站（跟後面的章一樣），藍色的站之後彈出來蓋上去
+      if (i === cur) { st.classList.add('cm-cur'); st.setAttribute('data-overlap', 'ok'); dot.insertAdjacentHTML('beforebegin', '<span class="cm-dot cm-ph">' + pad(i + 1) + '</span>'); }
+    }
+  });
+  function seg(a, b) { return ' C ' + (a.x + S / 2) + ' ' + a.y + ', ' + (b.x - S / 2) + ' ' + b.y + ', ' + b.x + ' ' + b.y; }
+  function route(i0, i1) { var d = 'M ' + W[i0].x + ' ' + W[i0].y; for (var i = i0; i < i1; i++) d += seg(W[i], W[i + 1]); return d; }
+  root.querySelector('.cm-all').setAttribute('d', route(0, N - 1));
+  var done = root.querySelector('.cm-done'), nw = root.querySelector('.cm-new');
+  if (cur > 1) done.setAttribute('d', route(0, cur - 1)); else done.remove();
+  if (cur > 0) nw.setAttribute('d', route(cur - 1, cur)); else nw.remove();
+  // 鏡頭：從上一章（放大一點）推到這一章；整條路線放得下時停在整張地圖的中間，放不下時停在這一章附近
+  var span = (N - 1) * S, fit = span <= 1440;
+  var endC = fit ? span / 2 : Math.max(700, Math.min(span - 700, W[cur].x));
+  var startC = cur > 0 ? W[cur - 1].x : endC, s0 = cur > 0 ? 1.15 : 0.85;
+  var cam = root.querySelector('.cm-cam'), t0 = T.T0 + 0.1;
+  function camAt(t) { var k = MK.ease.inOut3(MK.prog(t, t0, 1.0)); return { c: MK.lerp(startC, endC, k), s: MK.lerp(s0, 1, k) }; }
+  MK.frame(function (t) {
+    var v = camAt(t);
+    cam.setAttribute('transform', 'translate(' + (920 - v.c * v.s).toFixed(2) + ' ' + (CY - 40).toFixed(2) + ') scale(' + v.s.toFixed(4) + ')');
+    sts.forEach(function (st, i) {
+      var x = 960 + (W[i].x - v.c) * v.s, y = CY + W[i].y * v.s;
+      st.style.left = x.toFixed(2) + 'px'; st.style.top = y.toFixed(2) + 'px';
+      // 畫面邊緣的站淡出（名字最寬 400，左右各留安全距離）
+      var e = Math.min(MK.clamp((x - 130) / 120), MK.clamp((1790 - x) / 120));
+      st.style.opacity = (i === cur ? 1 : e).toFixed(4);
+    });
+  });
+  // 上一章到這一章的路線描過去 → 這一章的站彈出＋一圈小點
+  if (cur > 0) MK.draw(nw, T.T0 + 0.25, { dur: 0.8 });
+  var cd = sts[cur].querySelector('.cm-dot:not(.cm-ph)');
+  MK.frame(function (t) {
+    var p = MK.prog(t, T.T0 + 0.95, 0.35), k = MK.ease.back(p);
+    cd.style.opacity = MK.clamp(p * 3).toFixed(4);
+    cd.style.transform = 'scale(' + (0.4 + 0.6 * k).toFixed(4) + ')';
+  });
+  var bu = root.querySelector('.cm-burst');
+  var ex = 960 + (W[cur].x - endC), ey = CY + W[cur].y;
+  bu.style.left = ex + 'px'; bu.style.top = ey + 'px';
+  MK.burst(bu, T.T0 + 1.05, { n: 14, rx: 84, spread: 30, size: 12, seed: 3 });
+  // 章名從下緣浮出
+  var tt = root.querySelector('.cm-t');
+  MK.frame(function (t) { tt.style.transform = 'translateY(' + ((1 - MK.ease.out3(MK.prog(t, T.T1, 0.6))) * 110).toFixed(2) + '%)'; });
+});
+</script>
+</div>

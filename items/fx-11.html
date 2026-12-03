@@ -1,0 +1,69 @@
+<!--
+{
+ "id": "fx-11",
+ "name": "重複波紋",
+ "group": "fx",
+ "family": "FLOW",
+ "layout": "full",
+ "when": "要反覆強調同一個詞、讓它像口頭禪一樣洗腦時：同一個詞排滿整個畫面，一道亮藍色的波沿著對角線一直掃過去（例：每天 15 分鐘）",
+ "avoid": "只要強調一次、要觀眾記住一句結論改用 fx-01 或 fx-03；要表達很多不同的情緒詞改用 x-wall；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["詞 ≤ 8 字（含數字與空格）", "整段 3–4 秒（每 4 秒波掃一輪，可以更長）", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "我只要求自己一件事：每天 15 分鐘", "t": 0.3}
+ ],
+ "duration": 4.0,
+ "slots": {"詞": "每天 15 分鐘"},
+ "slot_limits": {"詞": 8},
+ "source": "fx/effects/fx-11-repeating-text-wave",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="fx-11">
+<style>
+.mk-item[data-item="fx-11"] .f11-src{display:none}
+.mk-item[data-item="fx-11"] .f11-cell{position:absolute;white-space:nowrap;text-align:center;line-height:1;font-weight:900}
+.mk-item[data-item="fx-11"] .f11-cell > span{position:absolute;left:0;top:0;width:100%}
+.mk-item[data-item="fx-11"] .f11-base{color:var(--n)}
+.mk-item[data-item="fx-11"] .f11-wave{color:var(--g)}
+</style>
+  <span class="f11-src" data-slot="詞">每天 15 分鐘</span>
+  <div class="f11-flow" data-mk-flow><div class="f11-dimlayer" data-mk-dim="滿版暗灰底字是波的底紋，刻意壓暗，亮藍那一層才是要讀的字"></div><div class="f11-lit"></div></div>
+<script>
+MK.scene(function (T, root) {
+  // 同一個詞排成滿版格子（奇數列錯開半格）。每格疊兩層：暗灰底字＋亮藍字，亮藍字的透明度依格子在對角線上的位置錯開，
+  // 看起來像一道波從左上往右下一直掃。每 4 秒掃一輪，示範重播時頭尾一樣。
+  var txt = root.querySelector('.f11-src').textContent.trim();
+  var flow = root.querySelector('.f11-flow'), dimL = root.querySelector('.f11-dimlayer'), litL = root.querySelector('.f11-lit');
+  var P = 4;
+  var probe = document.createElement('div'); probe.className = 'f11-cell'; probe.style.fontSize = '100px'; probe.textContent = txt;
+  flow.appendChild(probe); var em = probe.offsetWidth / 100; flow.removeChild(probe);
+  var cols = em <= 4.2 ? 4 : em <= 7 ? 3 : 2;
+  var fs = Math.max(40, Math.min(120, Math.floor(1920 / cols / (em + 0.8))));
+  var cw = 1920 / cols, rh = Math.round(fs * 1.45);
+  var rows = Math.ceil(1080 / rh) + 1;
+  var y0 = Math.round((1080 - (rows - 1) * rh) / 2);
+  var waves = [];
+  for (var r = 0; r < rows; r++) {
+    var shift = r % 2 ? cw / 2 : 0;
+    for (var c = -1; c <= cols; c++) {
+      var x = c * cw + shift, y = y0 + r * rh - fs / 2;
+      if (x + cw < 0 || x > 1920) continue;
+      var css = 'left:' + x + 'px;top:' + y + 'px;width:' + cw + 'px;height:' + fs + 'px;font-size:' + fs + 'px';
+      var cb = document.createElement('div'); cb.className = 'f11-cell'; cb.style.cssText = css;
+      var cw2 = document.createElement('div'); cw2.className = 'f11-cell'; cw2.style.cssText = css;
+      var b = document.createElement('span'); b.className = 'f11-base'; b.textContent = txt;
+      var w = document.createElement('span'); w.className = 'f11-wave'; w.textContent = txt;
+      cb.appendChild(b); cw2.appendChild(w); dimL.appendChild(cb); litL.appendChild(cw2);
+      waves.push({ el: w, d: 1.5 * ((x + cw / 2) / 1920 + (y + fs / 2) / 1080) / 2 });
+    }
+  }
+  MK.frame(function (t) {
+    var u = (t - T.T0) / P;
+    waves.forEach(function (w) {
+      var g = 0.5 - 0.5 * Math.cos(2 * Math.PI * (u - w.d));
+      w.el.style.opacity = Math.pow(g, 1.6).toFixed(3);
+    });
+  });
+});
+</script>
+</div>

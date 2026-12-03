@@ -1,0 +1,108 @@
+<!--
+{
+ "id": "x-desk",
+ "name": "地台上的裝置接力",
+ "group": "scene",
+ "family": "架構",
+ "layout": "board",
+ "when": "一個東西從這台裝置到那台裝置，三站接力（例：通勤時用手機記靈感，自動同步到雲端，回家打開電腦接著寫）",
+ "avoid": "站不是看得見的裝置改用 x-process；一個東西傳給好幾個人改用 x-architecture-send；只講有沒有經過中間那站改用 x-architecture；超過 3 站不適合這支",
+ "limits": ["固定 3 站：手機、雲端、電腦", "標題 ≤ 10 字", "站名 ≤ 3 字", "第 1 站離開頭 ≥ 3.0 秒", "第 1 到第 2 站 ≥ 2.4 秒", "第 2 到第 3 站 ≥ 2.6 秒", "最後一站後 ≥ 5.4 秒"],
+ "binds": [
+  {"key": "T1", "say": "通勤的時候，用手機記下靈感", "t": 3.0},
+  {"key": "T2", "say": "它會自動同步到雲端", "t": 5.4},
+  {"key": "T3", "say": "回家打開電腦，就能接著寫", "t": 8.0}
+ ],
+ "duration": 13.4,
+ "slots": {"標題": "靈感怎麼變文章", "站1": "手機", "站2": "雲端", "站3": "電腦"},
+ "slot_limits": {"標題": 10, "站1": 3, "站2": 3, "站3": 3},
+ "needs": "三台裝置是畫好的線條圖（手機、雲端、電腦）；換成別的裝置時，請 AI 重畫那一台的線條",
+ "source": "custom/x-desk",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "檔案到最後一站時一聲 success"
+}
+-->
+<div class="mk-item" data-item="x-desk">
+<style>
+.mk-item[data-item="x-desk"] .xd-lab{left:80px;top:108px}
+.mk-item[data-item="x-desk"] .xd-card{left:80px;top:200px;width:1260px;height:700px;overflow:hidden}
+.mk-item[data-item="x-desk"] .xd-cam{position:absolute;left:60px;top:0;width:1140px;height:640px}
+.mk-item[data-item="x-desk"] .xd-zoom{position:absolute;left:0;top:0;width:0;height:0;transform:translate(0,21px) scale(1.1);transform-origin:570px 328px}
+.mk-item[data-item="x-desk"] .xd-svg{position:absolute;left:20px;top:10px;width:1100px;height:620px;overflow:visible}
+.mk-item[data-item="x-desk"] .xd-plat path{fill:none;stroke:var(--g);stroke-width:4}
+.mk-item[data-item="x-desk"] .xd-face{fill:var(--gt);stroke:none}
+.mk-item[data-item="x-desk"] .xd-top{fill:var(--row);stroke:none}
+.mk-item[data-item="x-desk"] .xd-dev{fill:none;stroke:var(--ink);stroke-width:4}
+.mk-item[data-item="x-desk"] .xd-shadow{fill:rgba(0,0,0,.35);stroke:none}
+.mk-item[data-item="x-desk"] .xd-road{fill:none;stroke:var(--g);stroke-width:4}
+.mk-item[data-item="x-desk"] .xd-state{fill:none;stroke:var(--g);stroke-width:5}
+.mk-item[data-item="x-desk"] .xd-roadg{fill:none;stroke:var(--sk);stroke-width:3;stroke-dasharray:10 10}
+.mk-item[data-item="x-desk"] .xd-nm{position:absolute;top:485px;width:200px;margin-left:-100px;text-align:center;font-size:40px;font-weight:900;white-space:nowrap;color:var(--ink)}
+.mk-item[data-item="x-desk"] .xd-file{position:absolute;left:220px;top:410px;width:66px;height:66px;background:var(--mark);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0}
+.mk-item[data-item="x-desk"] .xd-file svg.i{font-size:40px}
+</style>
+  <div class="label xd-lab" data-off="0.2" data-anim="up"><span class="k">RELAY</span><span class="xd-title" data-slot="標題">靈感怎麼變文章</span></div>
+  <div class="card xd-card" data-off="0" data-anim="up" data-d="0.5" data-overlap="ok">
+    <div class="xd-cam"><div class="xd-zoom">
+      <svg class="xd-svg" viewBox="80 70 1100 620">
+        <path class="xd-top" d="M200 440 H1060 L1170 520 H90 Z" style="opacity:0"/>
+        <path class="xd-face" d="M90 520 H1170 V610 H90 Z" style="opacity:0"/>
+        <g class="xd-plat"><path d="M200 440 H1060 L1170 520 H90 Z"/><path d="M90 520 V610 H1170 V520"/></g>
+        <path class="xd-roadg" d="M310 500 H950"/>
+        <path class="xd-road" d="M310 500 H630"/>
+        <path class="xd-road" d="M630 500 H950"/>
+        <ellipse class="xd-shadow" cx="310" cy="478" rx="70" ry="12" style="opacity:0"/>
+        <ellipse class="xd-shadow" cx="630" cy="478" rx="90" ry="12" style="opacity:0"/>
+        <ellipse class="xd-shadow" cx="950" cy="478" rx="120" ry="12" style="opacity:0"/>
+        <g class="xd-dev xd-d1" transform="translate(310 470) scale(1.3) translate(-310 -470)"><rect x="255" y="280" width="110" height="190" rx="14"/><path d="M295 450 H325"/></g>
+        <g class="xd-dev xd-d2" transform="translate(630 470) scale(1.3) translate(-630 -470)"><path d="M560 340 H700 a52 52 0 0 0 8 -103 A76 76 0 0 0 562 250 a46 46 0 0 0 -2 90 z"/></g>
+        <g class="xd-dev xd-d3" transform="translate(950 470) scale(1.3) translate(-950 -470)"><path d="M850 300 H1050 V430 H850 Z"/><path d="M820 470 H1080 L1050 430 H850 Z"/></g>
+        <path class="xd-state xd-s1" transform="translate(310 470) scale(1.3) translate(-310 -470)" d="m285 375 18 18 34 -38"/>
+        <path class="xd-state xd-s2" transform="translate(630 470) scale(1.3) translate(-630 -470)" d="M630 325 V260 M605 285 L630 260 L655 285"/>
+        <path class="xd-state xd-s3" transform="translate(950 470) scale(1.3) translate(-950 -470)" d="M880 330 H1010 M880 360 H990 M880 390 H960"/>
+      </svg>
+      <span class="xd-nm" style="left:250px" data-off="1.6" data-anim="up" data-slot="站1">手機</span>
+      <span class="xd-nm" style="left:570px" data-off="1.72" data-anim="up" data-slot="站2">雲端</span>
+      <span class="xd-nm" style="left:890px" data-off="1.84" data-anim="up" data-slot="站3">電腦</span>
+      </div>
+      <div class="xd-file"><svg class="i"><use href="#note"/></svg></div>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  function lvl(t, st) { var v = st[0][1]; for (var i = 1; i < st.length; i++) v += (st[i][1] - v) * MK.ease.inOut3(MK.prog(t, st[i][0], 0.8)); return v; }
+  var q = function (s) { return root.querySelector(s); };
+  var cam = q('.xd-cam'), file = q('.xd-file'), roads = root.querySelectorAll('.xd-road'), nms = root.querySelectorAll('.xd-nm');
+  var BACK = T.T3 + 2.6;
+  MK.chars('.xd-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  // 開場：地台描出來 → 三台裝置描出來、站名錯拍上浮 → 地上的虛線路與影子
+  MK.draw('.xd-plat', T.T0 + 1.0, { dur: 0.6, stagger: 0.1 });
+  MK.draw('.xd-d1', T.T0 + 1.6, { dur: 0.6 });
+  MK.draw('.xd-d2', T.T0 + 1.72, { dur: 0.6 });
+  MK.draw('.xd-d3', T.T0 + 1.84, { dur: 0.6, stagger: 0.1 });
+  MK.draw('.xd-roadg', T.T0 + 2.2, { dur: 0.5 });
+  MK.frame(function (t) {
+    var k = MK.prog(t, T.T0 + 1.3, 0.5).toFixed(3);
+    q('.xd-top').style.opacity = k; q('.xd-face').style.opacity = k;
+    root.querySelectorAll('.xd-shadow').forEach(function (s) { s.style.opacity = MK.prog(t, T.T0 + 2.2, 0.4).toFixed(3); });
+    // 鏡頭：講到哪一站就往那一站帶一點（最多 20px，主體放大後不出卡片），最後一站講完 2.6 秒回正
+    cam.style.transform = 'translateX(' + lvl(t, [[0, 0], [T.T1, 20], [T.T2, 0], [T.T3, -20], [BACK, 0]]).toFixed(2) + 'px)';
+  });
+  // T1：手機螢幕打勾，0.4 秒後檔案冒出來
+  MK.draw('.xd-s1', T.T1 + 0.2, { dur: 0.35 });
+  // T2、T3：檔案沿地上的路走 1.2 秒到那一站（路描成藍色），到站換狀態（雲端上傳箭頭、電腦出現文字）
+  MK.draw(roads[0], T.T2, { dur: 1.2, ease: 'inOut2' });
+  MK.draw(roads[1], T.T3, { dur: 1.2, ease: 'inOut2' });
+  MK.along(file, '.xd-roadg', T.T2, { dur: 1.2, from: 0, to: 0.5, ease: 'inOut2' });
+  MK.along(file, '.xd-roadg', T.T3, { dur: 1.2, from: 0.5, to: 1, ease: 'inOut2' });
+  MK.draw('.xd-s2', T.T2 + 1.2, { dur: 0.35, stagger: 0.1 });
+  MK.draw('.xd-s3', T.T3 + 1.2, { dur: 0.45 });
+  MK.frame(function (t) {
+    var a = T.T1 + 0.4;
+    file.style.opacity = t < a ? '0' : MK.prog(t, a, 0.2).toFixed(3);
+    file.style.scale = (0.6 + 0.4 * MK.ease.back(MK.prog(t, a, 0.35))).toFixed(4);
+  });
+  [[1, T.T2 + 1.2], [2, T.T3 + 1.2]].forEach(function (x) { MK.beat(nms[x[0]], x[1], { scale: 1.12 }); });
+});
+</script>
+</div>

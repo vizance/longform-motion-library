@@ -1,0 +1,49 @@
+<!--
+{
+ "id": "t-12-keywords",
+ "name": "關鍵詞條列",
+ "group": "template",
+ "family": "條列",
+ "layout": "th",
+ "when": "朱騏對鏡頭連續點名 2–3 個短關鍵詞：在人頭畫面左側由上往下直排，講到哪個詞那一條就滑進來",
+ "avoid": "四個以上的詞請拆兩段；每個詞還要附一句說明改用 t-13-title-list；只有一個名詞要解釋改用 t-06-concept",
+ "limits": ["2–3 條", "每個詞 ≤ 5 字", "每條綁講到那個詞的時候，相隔 ≥ 0.5 秒", "建議 6 秒，最短 3.5 秒"],
+ "binds": [
+  {"key": "K1", "say": "好的筆記要做到三件事：讀得懂", "t": 0.3},
+  {"key": "K2", "say": "找得到", "t": 1.5},
+  {"key": "K3", "say": "還有用得上", "t": 2.7}
+ ],
+ "duration": 6.0,
+ "slots": {
+  "詞1": "讀得懂",
+  "詞2": "找得到",
+  "詞3": "用得上"
+ },
+ "slot_limits": {"詞1": 5, "詞2": 5, "詞3": 5},
+ "needs": "只要 2 個詞時，請 AI 刪掉第 3 條；三個圖示是眼睛、放大鏡、靶心，要換圖示請 AI 改",
+ "source": "scenes/12-keywords",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="t-12-keywords">
+<style>
+.mk-item[data-item="t-12-keywords"] .k12-col{position:absolute;left:80px;top:400px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.mk-item[data-item="t-12-keywords"] .k12-chip{position:relative;display:flex;align-items:center;gap:28px;height:88px;padding-right:34px;background:rgba(22,25,31,.95);box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08);white-space:nowrap}
+.mk-item[data-item="t-12-keywords"] .k12-bd{width:88px;height:88px;flex:none;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:48px}
+.mk-item[data-item="t-12-keywords"] .k12-w{font-size:46px;font-weight:900;line-height:1;letter-spacing:2px;color:var(--ink)}
+</style>
+  <div class="k12-col">
+    <div class="k12-chip" data-bind="K1" data-off="0" data-anim="left" data-d="0.5" data-bind-out="END" data-off-out="-0.55" data-od="0.3"><div class="k12-bd"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="k12-w" data-slot="詞1">讀得懂</span></div>
+    <div class="k12-chip" data-bind="K2" data-off="0" data-anim="left" data-d="0.5" data-bind-out="END" data-off-out="-0.55" data-od="0.3"><div class="k12-bd"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg></div><span class="k12-w" data-slot="詞2">找得到</span></div>
+    <div class="k12-chip" data-bind="K3" data-off="0" data-anim="left" data-d="0.5" data-bind-out="END" data-off-out="-0.55" data-od="0.3"><div class="k12-bd"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></div><span class="k12-w" data-slot="詞3">用得上</span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 講到哪個詞，那一條從左側滑進來停住，0.15 秒後膠囊裡的圖示描出來；段尾一起淡出
+  var keys = ['K1', 'K2', 'K3'];
+  [].slice.call(root.querySelectorAll('.k12-chip')).forEach(function (c, i) {
+    MK.draw(c.querySelector('svg'), T[keys[i]] + 0.15, { dur: 0.7, stagger: 0.12 });
+  });
+});
+</script>
+</div>

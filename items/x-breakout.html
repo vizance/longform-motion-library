@@ -1,0 +1,72 @@
+<!--
+{
+ "id": "x-breakout",
+ "name": "破框而出",
+ "group": "scene",
+ "family": "講者",
+ "layout": "th",
+ "when": "朱騏露臉，開場第一句或整支影片情緒最高的那一下（例：以前我讀完書就放著，直到開始寫卡片，才真的跳出來）：朱騏先被裝進一個相框，講到那個詞，相框往下縮、頭從框上面冒出來",
+ "avoid": "沒有露臉、或朱騏偏在畫面一側改用 x-wall；一集超過 1 次就沒效果；只是要強調一個詞改用 x-tags；要整句話當結論改用 t-15-quote",
+ "limits": ["一集最多 1 次", "標籤 ≤ 8 字", "引子到那個詞相隔 ≥ 2 秒", "講完那個詞後 ≥ 2.8 秒", "整段 3–6 秒最好"],
+ "binds": [
+  {"key": "OPEN", "say": "以前我讀完一本書，就放著", "t": 1.0},
+  {"key": "HIT", "say": "直到開始寫卡片，我才真的跳出來", "t": 3.4}
+ ],
+ "duration": 7.0,
+ "slots": {"標籤": "讀完就寫一張卡"},
+ "slot_limits": {"標籤": 8},
+ "needs": "頭冒出相框要一張朱騏的去背圖。預覽用的是一張靜態去背照；正式影片裡朱騏是會動的影片，目前剪輯流程沒有逐格去背，所以套用時只有兩種做法：一、朱騏在這段幾乎不動，講到那個詞之後只停 2–3 秒，用那一格畫面截圖去背疊上去；二、朱騏會動，請 AI 把去背那一層拿掉，改成相框不往下縮、只在相框外彈出標籤。相框位置預設朱騏坐在畫面正中間",
+ "source": "custom/x-breakout",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "頭冒出來那一下一聲 impact"
+}
+-->
+<div class="mk-item" data-item="x-breakout">
+<style>
+.mk-item[data-item="x-breakout"] .bk-all{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.mk-item[data-item="x-breakout"] .bk-bg,.mk-item[data-item="x-breakout"] .bk-lid{position:absolute;background-color:var(--gt);background-image:radial-gradient(rgba(139,182,252,.16) 2px,rgba(139,182,252,0) 2.5px);background-size:40px 40px;background-position:0 0}
+.mk-item[data-item="x-breakout"] .bk-b1{left:0;top:0;width:300px;height:1080px}
+.mk-item[data-item="x-breakout"] .bk-b2{left:1560px;top:0;width:360px;height:1080px}
+.mk-item[data-item="x-breakout"] .bk-b3{left:300px;top:0;width:1260px;height:110px}
+.mk-item[data-item="x-breakout"] .bk-b4{left:300px;top:880px;width:1260px;height:200px}
+.mk-item[data-item="x-breakout"] .bk-lid{left:300px;top:110px;width:1260px;height:595px}
+.mk-item[data-item="x-breakout"] .bk-frame{position:absolute;left:284px;top:94px;width:1292px;height:802px;border:16px solid #F4F5F7;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.mk-item[data-item="x-breakout"] .bk-cut{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block;clip-path:inset(0px 360px 200px 300px)}
+.mk-item[data-item="x-breakout"] .bk-pow{position:absolute;overflow:visible}
+.mk-item[data-item="x-breakout"] .bk-pow path{fill:none;stroke:var(--g);stroke-width:8;stroke-linecap:square}
+.mk-item[data-item="x-breakout"] .bk-pl{left:590px;top:230px;width:110px;height:130px}
+.mk-item[data-item="x-breakout"] .bk-pr{left:1225px;top:230px;width:110px;height:130px}
+.mk-item[data-item="x-breakout"] .bk-tag{position:absolute;left:284px;top:581px;height:92px;display:flex;align-items:center;padding:0 28px;background:var(--grad);color:#fff;font-size:44px;font-weight:900;white-space:nowrap;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+</style>
+  <div class="bk-all" data-mk-cutout>
+    <div class="bk-bgs" data-bind="OPEN" data-off="0" data-anim="fade" data-d="0.3">
+      <div class="bk-bg bk-b1"></div><div class="bk-bg bk-b2"></div><div class="bk-bg bk-b3"></div><div class="bk-bg bk-b4"></div>
+    </div>
+    <div class="bk-lid"></div>
+    <div class="bk-frame" data-bind="OPEN" data-off="0.15" data-anim="pop" data-d="0.5"></div>
+    <img class="bk-cut" src="assets/mk/speaker_cut.png" alt="">
+  </div>
+  <svg class="bk-pow bk-pl" viewBox="0 0 110 130"><path d="M100 120 40 70"/><path d="M96 70 10 50"/><path d="M104 30 50 6"/></svg>
+  <svg class="bk-pow bk-pr" viewBox="0 0 110 130"><path d="M10 120 70 70"/><path d="M14 70 100 50"/><path d="M6 30 60 6"/></svg>
+  <div class="bk-tag" data-overlap="ok"><span data-slot="標籤">讀完就寫一張卡</span></div>
+<script>
+MK.scene(function (T, root) {
+  // 相框開口：左右 300–1560、下緣 880（在字幕帶上面）；上緣一開始在頭頂上面（110），講到那個詞縮到下巴（705）
+  var WT0 = 110, WT1 = 705, WB = 880, B = 16;
+  var frame = root.querySelector('.bk-frame'), cut = root.querySelector('.bk-cut');
+  // 拍 1 講到引子：四周換成深藍底（外層淡入）→ ＋0.15 白邊相框彈出，朱騏整個人在框裡
+  // 拍 2 講到那個詞：相框上緣往下縮到下巴，深藍底跟著由上往下蓋住開口上半 → 頭留在相框上面
+  MK.wipe('.bk-lid', T.HIT, { dir: 'down', dur: 0.35, ease: 'in2' });
+  MK.frame(function (t) {
+    var k = MK.ease.in2(MK.prog(t, T.HIT, 0.35)), top = MK.lerp(WT0, WT1, k);
+    frame.style.top = (top - B).toFixed(2) + 'px';
+    frame.style.height = (WB - top + 2 * B).toFixed(2) + 'px';
+    cut.style.visibility = t >= T.HIT ? 'visible' : 'hidden';   // 去背的朱騏只在頭冒出來之後疊上去
+  });
+  MK.beat(frame, T.HIT + 0.35, { scale: 1.015, up: 0.08, dur: 0.3 });
+  // 頭的兩側冒出三條速度線 → ＋0.3 標籤像貼紙一樣蓋上相框左上角外面
+  MK.draw(root.querySelectorAll('.bk-pow'), T.HIT + 0.3, { dur: 0.3, stagger: 0.05 });
+  MK.press('.bk-tag', T.HIT + 0.3, { from: 1.6, dur: 0.22, rot: -3 });
+});
+</script>
+</div>

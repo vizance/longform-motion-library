@@ -1,0 +1,100 @@
+<!--
+{
+ "id": "t-04a-list-wide",
+ "name": "全畫面清單（全寬）",
+ "group": "template",
+ "family": "版面",
+ "layout": "wide",
+ "when": "只有聲音、沒有朱騏小窗的段落，講 3–4 項清單、一項一句話：左邊清單一項一項出來，右邊放一張線條主視覺，講到每一項主視覺輕輕重拍一下",
+ "avoid": "畫面右下要放朱騏小窗改用 t-04a-list；只有關鍵詞沒有句子改用 t-12-keywords；要比較兩邊改用 t-04b-compare-wide；有先後步驟改用 t-04c-flow-wide",
+ "limits": ["3–4 項", "標題 ≤ 16 字", "每項 ≤ 18 字", "每項相隔 ≥ 2 秒"],
+ "binds": [
+  {"key": "T1", "say": "第一，用一句話說出這本書在講什麼", "t": 1.6},
+  {"key": "T2", "say": "第二，記下三個讓你停下來的段落", "t": 4.2},
+  {"key": "T3", "say": "第三，挑一個這週就能試的做法", "t": 6.8},
+  {"key": "T4", "say": "最後，寫下一個你想問作者的問題", "t": 9.4}
+ ],
+ "duration": 13.6,
+ "slots": {
+  "標題": "讀完一本書，只留這四件事",
+  "項目1": "一句話說出這本書在講什麼",
+  "項目2": "三個讓你停下來的段落",
+  "項目3": "一個這週就能試的做法",
+  "項目4": "一個想問作者的問題"
+ },
+ "slot_limits": {"標題": 16, "項目1": 18, "項目2": 18, "項目3": 18, "項目4": 18},
+ "needs": "右邊的主視覺是一張「書本長出一張卡片」的線條插圖，換主題時可以請 AI 照同樣的線條風格重畫一張（只用藍色與灰色線條）。只要 3 項時跟 AI 說「只要 3 項」，套用時會自動拿掉第 4 項",
+ "rows": {"min": 3, "max": 4, "binds": ["T1", "T2", "T3", "T4"]},
+ "source": "scenes/04a-fs-list",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="t-04a-list-wide">
+<style>
+.mk-item[data-item="t-04a-list-wide"] .lw-card{left:80px;top:200px;width:1760px;height:700px}
+.mk-item[data-item="t-04a-list-wide"] .lw-bar{position:absolute;left:0;right:0;top:0;height:124px;background:var(--grad);color:#fff;display:flex;align-items:center;padding:0 56px;font-size:56px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="t-04a-list-wide"] .lw-body{position:absolute;left:56px;width:980px;top:124px;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:58px}
+.mk-item[data-item="t-04a-list-wide"] .lw-row{position:relative;display:flex;align-items:center;gap:30px;font-size:48px;font-weight:700;line-height:1.25;white-space:nowrap}
+.mk-item[data-item="t-04a-list-wide"] .lw-row .mk-li-dot{width:20px;height:20px}
+.mk-item[data-item="t-04a-list-wide"] .lw-vis{position:absolute;left:1100px;top:164px;width:600px;height:500px}
+.mk-item[data-item="t-04a-list-wide"] .lw-vis svg{position:absolute;left:0;top:0;width:600px;height:500px;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mk-item[data-item="t-04a-list-wide"] .lw-g{stroke:var(--g);stroke-width:4}
+.mk-item[data-item="t-04a-list-wide"] .lw-s{stroke:var(--ink2);stroke-width:3.5}
+.mk-item[data-item="t-04a-list-wide"] .lw-d{stroke:var(--sk);stroke-width:3;stroke-dasharray:4 12}
+</style>
+  <div class="card lw-card" data-off="0" data-anim="up" data-d="0.5">
+    <div class="lw-bar"><span class="lw-title" data-slot="標題">讀完一本書，只留這四件事</span></div>
+    <div class="lw-body">
+      <div class="lw-row" data-bind="T1" data-off="0" data-anim="up" data-d="0.45" data-row="1"><i class="mk-li-dot"></i><span data-slot="項目1">一句話說出這本書在講什麼</span></div>
+      <div class="lw-row" data-bind="T2" data-off="0" data-anim="up" data-d="0.45" data-row="2"><i class="mk-li-dot"></i><span data-slot="項目2">三個讓你停下來的段落</span></div>
+      <div class="lw-row" data-bind="T3" data-off="0" data-anim="up" data-d="0.45" data-row="3"><i class="mk-li-dot"></i><span data-slot="項目3">一個這週就能試的做法</span></div>
+      <div class="lw-row" data-bind="T4" data-off="0" data-anim="up" data-d="0.45" data-row="4"><i class="mk-li-dot"></i><span data-slot="項目4">一個想問作者的問題</span></div>
+    </div>
+    <div class="lw-vis">
+      <svg viewBox="0 0 600 500">
+        <g class="lw-book">
+          <path class="lw-s" d="M300 360 C230 330 140 330 70 352 L70 470 C140 448 230 448 300 478 Z"/>
+          <path class="lw-s" d="M300 360 C370 330 460 330 530 352 L530 470 C460 448 370 448 300 478 Z"/>
+          <path class="lw-s" d="M110 382 C160 370 220 370 262 384 M110 412 C160 400 220 400 262 414 M110 442 C150 432 200 432 240 442"/>
+          <path class="lw-s" d="M338 384 C380 370 440 370 490 382 M338 414 C380 400 440 400 490 412"/>
+          <path class="lw-g" d="M452 451 L452 498 L465 486 L478 498 L478 450"/>
+        </g>
+        <g class="lw-link" data-off="0.95" data-anim="fade" data-d="0.4">
+          <path class="lw-d" d="M300 352 C300 320 300 300 300 278"/>
+        </g>
+        <g class="lw-note">
+          <path class="lw-g" d="M168 70 L432 70 L432 262 L168 262 Z"/>
+          <path class="lw-g" d="M204 116 L330 116"/>
+          <path class="lw-s" d="M204 160 L396 160 M204 196 L396 196 M204 232 L320 232"/>
+          <path class="lw-g" d="M372 104 L384 116 L408 92"/>
+        </g>
+        <g class="lw-pen">
+          <path class="lw-g" d="M470 250 L544 176 L566 198 L492 272 L462 280 Z M530 190 L552 212"/>
+        </g>
+        <g class="lw-spark">
+          <path class="lw-g" d="M120 120 L120 150 M105 135 L135 135 M520 70 L520 92 M509 81 L531 81"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var rows = [].slice.call(root.querySelectorAll('.lw-row'));
+  var keys = ['T1', 'T2', 'T3', 'T4'];
+  MK.chars('.lw-title', T.T0 + 0.35, { mode: 'rise', stagger: 0.03 });
+  // 主視覺：先描書本，虛線淡入，再描卡片，最後筆和小星星
+  MK.draw('.lw-book', T.T0 + 0.5, { dur: 0.6, stagger: 0.08 });
+  MK.draw('.lw-note', T.T0 + 1.1, { dur: 0.55, stagger: 0.08 });
+  MK.draw('.lw-pen', T.T0 + 1.45, { dur: 0.45 });
+  MK.draw('.lw-spark', T.T0 + 1.6, { dur: 0.35 });
+  var vis = root.querySelector('.lw-vis');
+  var back = Math.min(T[keys[rows.length - 1]] + 2.0, T.END - 1.6);
+  rows.forEach(function (r, i) {
+    var t = T[keys[i]];
+    MK.beat(r.querySelector('.mk-li-dot'), t + 0.2, { scale: 1.5 });
+    MK.beat(vis, t + 0.2, { scale: 1.035, dur: 0.5 });                      // 講到每一項，主視覺輕輕重拍
+    if (i < rows.length - 1) MK.dim(r, T[keys[i + 1]], { to: 0.5, back: back });
+  });
+});
+</script>
+</div>

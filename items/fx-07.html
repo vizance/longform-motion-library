@@ -1,0 +1,54 @@
+<!--
+{
+ "id": "fx-07",
+ "name": "穿越縮放",
+ "group": "fx",
+ "family": "IMPACT",
+ "layout": "full",
+ "when": "講「從 A 變成 B」的轉變時：第一個詞放大衝過鏡頭消失，第二個詞同時從畫面深處浮上來停住（例：被動閱讀 → 主動筆記）",
+ "avoid": "兩邊要並排比較細節改用 x-before-after 或 t-04b-compare；舊做法要被否定、劃掉改用 x-fix；只有一個詞改用 fx-04；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["前後兩個詞各 ≤ 6 字", "第一個詞至少先停 0.8 秒再穿越", "整段約 3 秒", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "從被動閱讀，換成主動筆記", "t": 1.0}
+ ],
+ "duration": 3.2,
+ "slots": {"前一個詞": "被動閱讀", "後一個詞": "主動筆記"},
+ "slot_limits": {"前一個詞": 6, "後一個詞": 6},
+ "source": "fx/effects/fx-07-text-zoom-through",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "第二個詞浮到定位時一聲 shine"
+}
+-->
+<div class="mk-item" data-item="fx-07">
+<style>
+.mk-item[data-item="fx-07"] .f7-box{position:absolute;left:120px;top:190px;width:1680px;height:700px}
+.mk-item[data-item="fx-07"] .f7-w{position:absolute;left:0;top:0;width:1680px;height:700px;display:flex;align-items:center;justify-content:center}
+.mk-item[data-item="fx-07"] .f7-t{font-weight:900;font-size:260px;line-height:1;white-space:nowrap;letter-spacing:.03em}
+.mk-item[data-item="fx-07"] .f7-a .f7-t{color:var(--ink)}
+.mk-item[data-item="fx-07"] .f7-b .f7-t{color:var(--g)}
+</style>
+  <div class="f7-box" data-overlap="ok">
+    <div class="f7-w f7-b"><span class="f7-t" data-slot="後一個詞">主動筆記</span></div>
+    <div class="f7-w f7-a"><span class="f7-t" data-slot="前一個詞">被動閱讀</span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 開頭先停在第一個詞（白）；講到轉變那一刻，第一個詞加速放大到 10 倍穿過鏡頭並淡掉，
+  // 第二個詞（藍）同時從 0.3 倍、透明的深處浮上來，到 1 倍停住，一直停到結尾。
+  var a = root.querySelector('.f7-a'), b = root.querySelector('.f7-b');
+  [].slice.call(root.querySelectorAll('.f7-t')).forEach(function (s) {
+    if (s.offsetWidth > 1460) s.style.fontSize = Math.floor(260 * 1460 / s.offsetWidth) + 'px';
+  });
+  var Z = 0.6;
+  MK.frame(function (t) {
+    var p = MK.prog(t, T.T1, Z);
+    var sa = 1 + 9 * Math.pow(p, 3);
+    a.style.transform = 'scale(' + sa.toFixed(4) + ')';
+    a.style.opacity = (1 - MK.ease.in2(MK.prog(t, T.T1 + Z * 0.3, Z * 0.6))).toFixed(3);
+    var q = MK.ease.out2(p);
+    b.style.transform = 'scale(' + (0.3 + 0.7 * q).toFixed(4) + ')';
+    b.style.opacity = q.toFixed(3);
+  });
+});
+</script>
+</div>

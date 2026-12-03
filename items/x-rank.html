@@ -1,0 +1,97 @@
+<!--
+{
+ "id": "x-rank",
+ "name": "排名長條圖",
+ "group": "scene",
+ "family": "數字",
+ "layout": "board",
+ "when": "在比誰最多：3–5 個項目各有一個數字，要看出名次（寫一篇文章最花時間的是寫初稿 90 分鐘，再來找題目 60 分鐘、修稿 50 分鐘）",
+ "avoid": "同一個量在不同時間點的變化改用 x-trend；項目要加總出一個合計改用 x-receipt；只有兩個數字改用 x-before-after 或 x-numbers；數字越小越好的排名改用 t-04d-table",
+ "limits": ["3–5 項", "標題 ≤ 12 字", "項目名稱 ≤ 6 字", "數字 0–99999", "單位 ≤ 4 字（可不寫）", "照講的順序寫，畫面會照數字自動排名次", "第一項離開頭 ≥ 1.5 秒", "每項相隔 ≥ 2 秒", "結論在最後一項後 ≥ 2 秒（可不寫）", "最後一拍後 ≥ 3 秒"],
+ "binds": [
+  {"key": "T1", "say": "排版大概 20 分鐘", "t": 1.5},
+  {"key": "T2", "say": "找配圖 35 分鐘", "t": 3.5},
+  {"key": "T3", "say": "修稿 50 分鐘", "t": 5.5},
+  {"key": "T4", "say": "找題目要 60 分鐘", "t": 7.5},
+  {"key": "T5", "say": "寫初稿最久，要 90 分鐘", "t": 9.5},
+  {"key": "TOP", "say": "光是初稿就佔了快三分之一", "t": 11.5}
+ ],
+ "duration": 14.5,
+ "slots": {
+  "標題": "寫文章最花時間的步驟",
+  "單位": "分鐘",
+  "項目1": "排版", "數字1": "20",
+  "項目2": "找配圖", "數字2": "35",
+  "項目3": "修稿", "數字3": "50",
+  "項目4": "找題目", "數字4": "60",
+  "項目5": "寫初稿", "數字5": "90"
+ },
+ "slot_limits": {"標題": 12, "單位": 4, "項目1": 6, "數字1": 5, "項目2": 6, "數字2": 5, "項目3": 6, "數字3": 5, "項目4": 6, "數字4": 5, "項目5": 6, "數字5": 5},
+ "needs": "只要 3 或 4 項時，跟 AI 說「只要幾項」，套用時會自動拿掉多的列，名次與長條會照剩下的數字重算；沒有結論句時請 AI 拿掉結論那一拍",
+ "rows": {"min": 3, "max": 5, "binds": ["T1", "T2", "T3", "T4", "T5"]},
+ "source": "custom/x-rank",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "結論一聲 impact"
+}
+-->
+<div class="mk-item" data-item="x-rank">
+<style>
+.mk-item[data-item="x-rank"] .xk-lab{left:80px;top:108px}
+.mk-item[data-item="x-rank"] .xk-slot{position:absolute;left:100px;width:1220px;height:104px}
+.mk-item[data-item="x-rank"] .xk-slot .mk-no{left:0;top:16px}
+.mk-item[data-item="x-rank"] .xk-slot .xk-trk{position:absolute;left:390px;top:30px;width:620px;height:44px;background:var(--row)}
+.mk-item[data-item="x-rank"] .xk-row{position:absolute;left:100px;width:1220px;height:104px}
+.mk-item[data-item="x-rank"] .xk-name{position:absolute;left:100px;top:0;height:104px;display:flex;align-items:center;font-size:46px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-rank"] .xk-fill{position:absolute;left:390px;top:30px;height:44px;background:var(--sk)}
+.mk-item[data-item="x-rank"] .xk-row.xk-1 .xk-fill{background:var(--grad)}
+.mk-item[data-item="x-rank"] .xk-val{position:absolute;left:1030px;top:0;height:104px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mk-item[data-item="x-rank"] .xk-num{display:inline-block;font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;font-size:72px;line-height:1;padding-top:10px;transform-origin:50% 70%}
+.mk-item[data-item="x-rank"] .xk-name>.mk-hl{bottom:28px;height:24px}
+.mk-item[data-item="x-rank"] .xk-unit{font-size:30px;font-weight:700;color:var(--ink2)}
+</style>
+  <div class="label xk-lab" data-off="0" data-anim="up" data-d="0.5"><span class="k">RANKING</span><span class="xk-title" data-slot="標題">寫文章最花時間的步驟</span></div>
+  <div class="xk-slots" data-overlap="ok"></div>
+  <div class="xk-row" data-row="1"><span class="xk-name" data-slot="項目1">排版</span><div class="xk-fill"></div><span class="xk-val"><span class="xk-num" data-slot="數字1">20</span><span class="xk-unit" data-slot="單位">分鐘</span></span></div>
+  <div class="xk-row" data-row="2"><span class="xk-name" data-slot="項目2">找配圖</span><div class="xk-fill"></div><span class="xk-val"><span class="xk-num" data-slot="數字2">35</span><span class="xk-unit" data-slot="單位">分鐘</span></span></div>
+  <div class="xk-row" data-row="3"><span class="xk-name" data-slot="項目3">修稿</span><div class="xk-fill"></div><span class="xk-val"><span class="xk-num" data-slot="數字3">50</span><span class="xk-unit" data-slot="單位">分鐘</span></span></div>
+  <div class="xk-row" data-row="4"><span class="xk-name" data-slot="項目4">找題目</span><div class="xk-fill"></div><span class="xk-val"><span class="xk-num" data-slot="數字4">60</span><span class="xk-unit" data-slot="單位">分鐘</span></span></div>
+  <div class="xk-row" data-row="5"><span class="xk-name" data-slot="項目5">寫初稿</span><div class="xk-fill"></div><span class="xk-val"><span class="xk-num" data-slot="數字5">90</span><span class="xk-unit" data-slot="單位">分鐘</span></span></div>
+<script>
+MK.scene(function (T, root) {
+  var rows = [].slice.call(root.querySelectorAll('.xk-row')), n = rows.length;
+  var keys = ['T1', 'T2', 'T3', 'T4', 'T5'], at = rows.map(function (r, i) { return T[keys[i]]; });
+  var vals = rows.map(function (r) { return parseFloat(r.querySelector('.xk-num').textContent) || 0; });
+  var max = Math.max.apply(null, vals) || 1;
+  // 照數字排名次（同分時先講的在前），名次決定這一列放在哪一格
+  var order = rows.map(function (r, i) { return i; }).sort(function (a, b) { return vals[b] - vals[a] || a - b; });
+  var rank = []; order.forEach(function (ri, k) { rank[ri] = k; });
+  var GAP = 124, Y0 = Math.round(200 + (730 - (n - 1) * GAP - 104) / 2);   // 整組在內容區垂直置中
+  var slots = root.querySelector('.xk-slots');
+  for (var k = 0; k < n; k++) {
+    var s = document.createElement('div'); s.className = 'xk-slot'; s.style.top = (Y0 + k * GAP) + 'px';
+    s.innerHTML = '<span class="mk-no' + (k ? ' mk-line' : '') + '">' + (k + 1) + '</span><div class="xk-trk"></div>';
+    slots.appendChild(s);
+  }
+  // 名次徽章與空軌道在開頭錯拍出現
+  [].slice.call(slots.children).forEach(function (s, k) { MK.wipe(s, T.T0 + 0.3 + k * 0.12, { dir: 'right', dur: 0.4 }); });
+  MK.chars('.xk-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  var hasTop = T.TOP !== undefined;
+  rows.forEach(function (r, i) {
+    r.style.top = (Y0 + rank[i] * GAP) + 'px';
+    if (rank[i] === 0) r.classList.add('xk-1');
+    var f = r.querySelector('.xk-fill'); f.style.width = Math.max(8, 620 * vals[i] / max) + 'px';
+    // 講到這一項：那一列由左擦開、長條 0.6 秒長到比例、數字數上去
+    MK.wipe(r, at[i], { dir: 'right', dur: 0.4 });
+    MK.grow(f, at[i] + 0.1, { dur: 0.6 });
+    MK.count(r.querySelector('.xk-num'), at[i] + 0.1, { from: 0, to: vals[i], dur: 0.6 });
+    if (hasTop && rank[i] > 0) MK.dim(r, T.TOP, { to: 0.5 });
+  });
+  if (hasTop) {
+    var first = rows[order[0]];
+    MK.dim([].slice.call(slots.children).slice(1), T.TOP, { to: 0.5 });
+    MK.beat(first.querySelector('.xk-num'), T.TOP + 0.1, { scale: 1.15 });
+    MK.mark(first.querySelector('.xk-name'), T.TOP + 0.1);
+  }
+});
+</script>
+</div>

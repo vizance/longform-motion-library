@@ -1,0 +1,86 @@
+<!--
+{
+ "id": "x-stack",
+ "name": "架構堆疊",
+ "group": "scene",
+ "family": "架構",
+ "layout": "board",
+ "when": "由下往上的組成，3–4 層、從最底層講起，每層配一句說明（例：寫作系統從閱讀輸入、卡片盒筆記、寫草稿到發布）",
+ "avoid": "從上往下講、各層只是並列改用 t-13-title-list 或 t-04a-list；有先後的步驟改用 x-process；每層不需要說明、越上面越接近目標改用 x-stack-podium；超過 4 層不適合這支",
+ "limits": ["3–4 層（第 1 句講到的放最底層）", "標題 ≤ 10 字", "層名 ≤ 6 字", "說明 ≤ 12 字", "第 1 層離開頭 ≥ 1.8 秒", "每層相隔 ≥ 2.5 秒", "「合起來」那句後 ≥ 2.6 秒"],
+ "binds": [
+  {"key": "T1", "say": "最底層是每天的閱讀輸入", "t": 1.8},
+  {"key": "T2", "say": "讀到的東西寫成卡片盒筆記", "t": 4.3},
+  {"key": "T3", "say": "再從卡片長出文章草稿", "t": 6.8},
+  {"key": "T4", "say": "最上面才是發布到電子報和社群", "t": 9.3},
+  {"key": "ALL", "say": "合起來，就是我的寫作系統", "t": 11.8}
+ ],
+ "duration": 14.4,
+ "slots": {
+  "標題": "我的寫作系統",
+  "層1": "閱讀輸入", "說明1": "每天讀 30 分鐘",
+  "層2": "卡片盒筆記", "說明2": "一張卡片一個想法",
+  "層3": "文章草稿", "說明3": "從卡片長出文章",
+  "層4": "發布", "說明4": "電子報與社群"
+ },
+ "slot_limits": {"標題": 10, "層1": 6, "說明1": 12, "層2": 6, "說明2": 12, "層3": 6, "說明3": 12, "層4": 6, "說明4": 12},
+ "needs": "只要 3 層時跟 AI 說「只要 3 層」，套用時會自動拿掉第 4 層；沒有「合起來」那句時，最上層講完 2 秒自動收；各層圖示可以請 AI 換",
+ "rows": {"min": 3, "max": 4, "binds": ["T1", "T2", "T3", "T4"]},
+ "source": "custom/x-stack",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="x-stack">
+<style>
+.mk-item[data-item="x-stack"] .xk-lab{left:80px;top:108px}
+.mk-item[data-item="x-stack"] .xk-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="x-stack"] .xk-ground{position:absolute;left:120px;top:640px;width:1020px;height:6px;background:var(--gradt);transform-origin:left center}
+.mk-item[data-item="x-stack"] .xk-layer{position:absolute;left:160px;width:940px;height:124px}
+.mk-item[data-item="x-stack"] .xk-in{position:absolute;inset:0;background:var(--row);box-shadow:inset 0 0 0 2px var(--rule);display:flex;align-items:center;gap:30px;padding:0 34px}
+.mk-item[data-item="x-stack"] .xk-layer.xk-on .xk-in{background:var(--gt);box-shadow:inset 0 0 0 4px var(--g)}
+.mk-item[data-item="x-stack"] .xk-ic{color:var(--m);font-size:64px;flex:none}
+.mk-item[data-item="x-stack"] .xk-nm{font-size:46px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-stack"] .xk-ds{margin-left:auto;font-size:32px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.mk-item[data-item="x-stack"] .xk-l1{top:500px}
+.mk-item[data-item="x-stack"] .xk-l2{top:360px}
+.mk-item[data-item="x-stack"] .xk-l3{top:220px}
+.mk-item[data-item="x-stack"] .xk-l4{top:80px}
+</style>
+  <div class="label xk-lab" data-off="0.2" data-anim="up"><span class="k">STACK</span><span class="xk-title" data-slot="標題">我的寫作系統</span></div>
+  <div class="card xk-card" data-off="0" data-anim="up" data-d="0.5">
+    <div class="xk-ground"></div>
+    <div class="xk-layer xk-l1" data-bind="T1" data-off="0" data-anim="fade" data-d="0.3" data-row="1"><div class="xk-in"><svg class="i xk-ic" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span class="xk-nm" data-slot="層1">閱讀輸入</span><span class="xk-ds" data-slot="說明1">每天讀 30 分鐘</span></div></div>
+    <div class="xk-layer xk-l2" data-bind="T2" data-off="0" data-anim="fade" data-d="0.3" data-row="2"><div class="xk-in"><svg class="i xk-ic" viewBox="0 0 24 24"><rect x="3" y="5" width="15" height="11"/><path d="M6 19h15V8M6.5 9h8M6.5 12.5h5"/></svg><span class="xk-nm" data-slot="層2">卡片盒筆記</span><span class="xk-ds" data-slot="說明2">一張卡片一個想法</span></div></div>
+    <div class="xk-layer xk-l3" data-bind="T3" data-off="0" data-anim="fade" data-d="0.3" data-row="3"><div class="xk-in"><svg class="i xk-ic" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="xk-nm" data-slot="層3">文章草稿</span><span class="xk-ds" data-slot="說明3">從卡片長出文章</span></div></div>
+    <div class="xk-layer xk-l4" data-bind="T4" data-off="0" data-anim="fade" data-d="0.3" data-row="4"><div class="xk-in"><svg class="i xk-ic" viewBox="0 0 24 24"><path d="M21.5 2.5 10.5 13.5M21.5 2.5 14.5 21.5l-4-8-8-4z"/></svg><span class="xk-nm" data-slot="層4">發布</span><span class="xk-ds" data-slot="說明4">電子報與社群</span></div></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  function lvl(t, st) { var v = st[0][1]; for (var i = 1; i < st.length; i++) v += (st[i][1] - v) * MK.ease.inOut2(MK.prog(t, st[i][0], 0.35)); return v; }
+  var ls = [].slice.call(root.querySelectorAll('.xk-layer'));
+  var keys = ['T1', 'T2', 'T3', 'T4'].slice(0, ls.length);
+  var last = T[keys[keys.length - 1]];
+  var ALL = T.ALL !== undefined ? T.ALL : last + 2.0;
+  // 只有 3 層時整疊往下移一層，貼著地基線
+  if (ls.length < 4) ls.forEach(function (l, i) { l.style.top = (500 - i * 140) + 'px'; });
+  MK.chars('.xk-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  MK.grow('.xk-ground', T.T0 + 1.0, { dur: 0.7, ease: 'inOut2' });   // 地基線描出來
+  ls.forEach(function (l, i) {
+    var a = T[keys[i]], inn = l.querySelector('.xk-in');
+    // 那一層從上方落下（40px，不過衝），名稱、說明逐字上浮，圖示描線；0.6 秒後聚焦，下面的層退焦到 0.6
+    MK.frame(function (t) { inn.style.transform = 'translateY(' + (-40 * (1 - MK.ease.out3(MK.prog(t, a, 0.45)))).toFixed(2) + 'px)'; });
+    MK.chars(l.querySelector('.xk-nm'), a + 0.12, { mode: 'rise', stagger: 0.035 });
+    MK.chars(l.querySelector('.xk-ds'), a + 0.24, { mode: 'rise', stagger: 0.045 });
+    MK.draw(l.querySelector('.xk-ic'), a + 0.15, { dur: 0.6 });
+    var st = [[0, 1]];
+    for (var j = i + 1; j < keys.length; j++) st.push([T[keys[j]] + 0.6, 0.6]);
+    st.push([ALL, 1]);
+    var nx = i + 1 < keys.length ? T[keys[i + 1]] + 0.6 : ALL;
+    MK.frame(function (t) {
+      l.classList.toggle('xk-on', t >= a + 0.6 && t < nx);
+      l.style.filter = 'opacity(' + lvl(t, st).toFixed(3) + ')';
+    });
+  });
+});
+</script>
+</div>

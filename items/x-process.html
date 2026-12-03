@@ -1,0 +1,118 @@
+<!--
+{
+ "id": "x-process",
+ "name": "流程逐步亮起",
+ "group": "scene",
+ "family": "流程",
+ "layout": "board",
+ "when": "講一條有先後的過程，3–4 站、每站一句話（先讀書，接著做筆記，再寫初稿，最後發布）",
+ "avoid": "站名很短、想排成一直線改用 t-04c-flow；訊號或資料一路經過幾個工具改用 x-process-trace；做完又回到第一步改用 x-process-loop；超過 4 站改用 t-04a-list",
+ "limits": ["3–4 站", "標題 ≤ 10 字", "站名 ≤ 4 字", "第一站離開頭 ≥ 2.8 秒", "每站相隔 ≥ 2.8 秒", "最後一站後 ≥ 5 秒"],
+ "binds": [
+  {"key": "T1", "say": "先讀一本好書", "t": 2.8},
+  {"key": "T2", "say": "接著把重點做成筆記", "t": 5.6},
+  {"key": "T3", "say": "再從筆記寫出初稿", "t": 8.4},
+  {"key": "T4", "say": "最後修完就發布", "t": 11.2}
+ ],
+ "duration": 16.4,
+ "slots": {
+  "標題": "一篇文章怎麼來",
+  "站1": "讀書",
+  "站2": "做筆記",
+  "站3": "寫初稿",
+  "站4": "發布"
+ },
+ "slot_limits": {"標題": 10, "站1": 4, "站2": 4, "站3": 4, "站4": 4},
+ "needs": "每一站的小圖示是示範用（書、筆記、草稿、送出），換主題時請 AI 換成相符的圖示；只要 3 站時跟 AI 說「只要 3 站」，套用時會自動拿掉第 4 站和最後一段連接線",
+ "rows": {"min": 3, "max": 4, "binds": ["T1", "T2", "T3", "T4"]},
+ "source": "custom/x-process",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="x-process">
+<style>
+.mk-item[data-item="x-process"] .xp-lab{left:80px;top:108px}
+.mk-item[data-item="x-process"] .xp-wire{left:80px;top:200px;width:1260px;height:730px}
+.mk-item[data-item="x-process"] .xp-st{position:absolute;width:230px;height:250px}
+.mk-item[data-item="x-process"] .xp-in{position:absolute;inset:0;background:var(--card);box-shadow:inset 0 0 0 2px var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.mk-item[data-item="x-process"] .xp-fill{position:absolute;inset:0;background:var(--grad);opacity:0}
+.mk-item[data-item="x-process"] .xp-walk{position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--g);opacity:0}
+.mk-item[data-item="x-process"] .xp-rip{position:absolute;inset:0;box-shadow:0 0 0 3px var(--g);opacity:0}
+.mk-item[data-item="x-process"] .xp-ic{position:relative;font-size:72px;color:var(--m)}
+.mk-item[data-item="x-process"] .xp-no{position:relative;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:28px;letter-spacing:4px;line-height:1;color:var(--ink2)}
+.mk-item[data-item="x-process"] .xp-name{position:relative;font-size:52px;font-weight:900;line-height:1.15;white-space:nowrap;color:var(--ink)}
+.mk-item[data-item="x-process"] .xp-comet{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px rgba(139,182,252,.35),0 0 26px 8px var(--g);opacity:0}
+</style>
+  <div class="label xp-lab" data-off="0" data-anim="up" data-d="0.5"><span class="k">PROCESS</span><span class="xp-title" data-slot="標題">一篇文章怎麼來</span></div>
+  <svg class="mk-wire xp-wire" viewBox="80 200 1260 730">
+    <path class="mk-link mk-dash mk-n xp-pre" data-off="1.2" data-anim="fade" data-d="0.5" d="M330 725 C 390 725, 377 425, 437 425 M667 425 C 727 425, 713 725, 773 725"/>
+    <path class="mk-link mk-dash mk-n xp-pre" data-off="1.2" data-anim="fade" data-d="0.5" data-row="4" d="M1003 725 C 1063 725, 1050 425, 1110 425"/>
+    <path class="mk-link xp-seg" d="M330 725 C 390 725, 377 425, 427 425"/>
+    <path class="mk-link xp-seg" d="M667 425 C 727 425, 713 725, 763 725"/>
+    <path class="mk-link xp-seg" d="M1003 725 C 1063 725, 1050 425, 1100 425"/>
+    <polygon class="mk-head xp-hd" points="437,425 421,416 421,434"/>
+    <polygon class="mk-head xp-hd" points="773,725 757,716 757,734"/>
+    <polygon class="mk-head xp-hd" points="1110,425 1094,416 1094,434"/>
+  </svg>
+  <div class="xp-st" style="left:100px;top:600px" data-off="0.7" data-anim="pop" data-d="0.5" data-row="1"><div class="xp-in"><div class="xp-fill"></div><div class="xp-walk"></div><div class="xp-rip"></div>
+    <svg class="i xp-ic" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+    <span class="xp-no">STEP 01</span><span class="xp-name" data-slot="站1">讀書</span></div></div>
+  <div class="xp-st" style="left:437px;top:300px" data-off="0.82" data-anim="pop" data-d="0.5" data-row="2"><div class="xp-in"><div class="xp-fill"></div><div class="xp-walk"></div><div class="xp-rip"></div>
+    <svg class="i xp-ic" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+    <span class="xp-no">STEP 02</span><span class="xp-name" data-slot="站2">做筆記</span></div></div>
+  <div class="xp-st" style="left:773px;top:600px" data-off="0.94" data-anim="pop" data-d="0.5" data-row="3"><div class="xp-in"><div class="xp-fill"></div><div class="xp-walk"></div><div class="xp-rip"></div>
+    <svg class="i xp-ic" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+    <span class="xp-no">STEP 03</span><span class="xp-name" data-slot="站3">寫初稿</span></div></div>
+  <div class="xp-st" style="left:1110px;top:300px" data-off="1.06" data-anim="pop" data-d="0.5" data-row="4"><div class="xp-in"><div class="xp-fill"></div><div class="xp-walk"></div><div class="xp-rip"></div>
+    <svg class="i xp-ic" viewBox="0 0 24 24"><path d="M21.5 2.5 10.5 13.5M21.5 2.5 14.5 21.5l-4-8-8-4z"/></svg>
+    <span class="xp-no">STEP 04</span><span class="xp-name" data-slot="站4">發布</span></div></div>
+  <div class="xp-comet"></div><div class="xp-comet"></div><div class="xp-comet"></div>
+<script>
+MK.scene(function (T, root) {
+  var st = [].slice.call(root.querySelectorAll('.xp-st'));
+  var segs = [].slice.call(root.querySelectorAll('.xp-seg'));
+  var heads = [].slice.call(root.querySelectorAll('.xp-hd'));
+  var comets = [].slice.call(root.querySelectorAll('.xp-comet'));
+  var keys = ['T1', 'T2', 'T3', 'T4'];
+  var at = st.map(function (s, i) { return T[keys[i]]; });
+  var last = at[st.length - 1], bal = Math.min(last + 2.6, T.END - 1.6);   // 講完 2.6 秒回均衡
+  MK.chars('.xp-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  st.forEach(function (s, i) {
+    // 開場：站錯拍彈出後，圖示描線；1.7 秒起退成預覽態，講到這一站才亮回
+    MK.draw(s.querySelector('.xp-ic'), T.T0 + 0.85 + i * 0.12, { dur: 0.7 });
+    MK.dim(s, T.T0 + 1.7, { to: 0.45, back: at[i] - 0.1 });
+    if (i === st.length - 1) s.querySelector('.xp-in').style.transformOrigin = 'right center';   // 最右一站往左放大，不超出安全區
+  });
+  // 連接線：亮起前 0.85 秒帶著發光頭描過來（0.75 秒），箭頭最後補上
+  segs.forEach(function (p, j) {
+    if (j + 1 >= st.length) { p.style.display = 'none'; heads[j].style.display = 'none'; comets[j].style.display = 'none'; return; }
+    var t = at[j + 1];
+    MK.draw(p, t - 0.85, { dur: 0.75, ease: 'inOut2' });
+    MK.along(comets[j], p, t - 0.85, { dur: 0.75, ease: 'inOut2' });
+  });
+  MK.frame(function (t) {
+    // 彗星頭只在走線的那 0.75 秒看得到
+    comets.forEach(function (c, j) {
+      var a = j + 1 < st.length ? at[j + 1] - 0.85 : -99, on = t >= a && t <= a + 0.8 ? Math.min(1, (t - a) / 0.1, (a + 0.8 - t) / 0.12) : 0;
+      c.style.opacity = on.toFixed(3);
+    });
+    heads.forEach(function (h, j) { h.style.opacity = j + 1 < st.length && t >= at[j + 1] - 0.12 ? '1' : '0'; });
+    st.forEach(function (s, i) {
+      var a = at[i], b = i + 1 < st.length ? at[i + 1] : bal;
+      var on1 = MK.ease.out3(MK.prog(t, a, 0.3)) * (1 - MK.ease.inOut2(MK.prog(t, b, 0.35)));   // 目前這站：藍底
+      var walked = MK.ease.inOut2(MK.prog(t, b, 0.35));                                        // 走過：只換框色
+      var inn = s.querySelector('.xp-in');
+      inn.querySelector('.xp-fill').style.opacity = on1.toFixed(3);
+      inn.querySelector('.xp-walk').style.opacity = walked.toFixed(3);
+      var white = on1 > 0.5;
+      inn.querySelector('.xp-ic').style.color = white ? '#fff' : '';
+      inn.querySelector('.xp-no').style.color = white ? '#fff' : '';
+      inn.style.transform = 'scale(' + (1 + 0.05 * on1).toFixed(4) + ')';
+      var r = MK.prog(t, a, 0.6), rip = inn.querySelector('.xp-rip');
+      rip.style.opacity = (t >= a && r < 1 ? 0.8 * (1 - r) : 0).toFixed(3);
+      rip.style.transform = 'scale(' + (1 + 0.22 * MK.ease.out3(r)).toFixed(4) + ')';
+    });
+  });
+});
+</script>
+</div>

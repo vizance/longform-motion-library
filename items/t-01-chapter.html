@@ -1,0 +1,90 @@
+<!--
+{
+ "id": "t-01-chapter",
+ "name": "章節轉場",
+ "group": "template",
+ "family": "版面",
+ "layout": "full",
+ "when": "每一章開頭（含結語章），整個畫面交代這是第幾章、章名是什麼，右邊同時列出全片目錄、標出現在這一章",
+ "avoid": "章裡面換小節、不想打斷講解時改用 t-02-chapter-tag；想讓觀眾看到整集像一條路線往前走改用 t-01-chapter-map；影片不到 3 分鐘不用章節轉場",
+ "limits": ["固定約 2.5 秒，放在講者的停頓裡", "章名 ≤ 9 字", "副標 ≤ 12 字", "英文小標 ≤ 18 個字母", "目錄 3–6 章，每章 ≤ 9 字"],
+ "binds": [
+  {"key": "T1", "say": "接下來第二章，我們來談一張卡片要寫什麼", "t": 0.45}
+ ],
+ "duration": 2.5,
+ "slots": {
+  "章號": "02",
+  "英文小標": "ONE CARD ONE IDEA",
+  "章名": "一張卡只寫一件事",
+  "副標": "先寫下來，再慢慢連結",
+  "目錄1": "為什麼讀完就忘",
+  "目錄2": "一張卡只寫一件事",
+  "目錄3": "讓卡片互相連結",
+  "目錄4": "從卡片長出文章"
+ },
+ "slot_limits": {"章號": 2, "英文小標": 18, "章名": 9, "副標": 12, "目錄1": 9, "目錄2": 9, "目錄3": 9, "目錄4": 9},
+ "needs": "正式影片的章節卡由專案的章節清單自動產生，這支是樣式參考與特殊需求用（例如要加副標，或單獨做一張章節卡）。目錄要 3、5、6 章時請 AI 增減目錄列；章號填幾，目錄就自動標出第幾章、前面的章打勾",
+ "source": "scenes/01-chapter",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "章名落定那一刻一聲章節音效"
+}
+-->
+<div class="mk-item" data-item="t-01-chapter">
+<style>
+.mk-item[data-item="t-01-chapter"] .cc-l{position:absolute;left:150px;top:40px;height:1000px;width:900px;display:flex;flex-direction:column;justify-content:center}
+.mk-item[data-item="t-01-chapter"] .cc-cn{font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:300px;line-height:.8;letter-spacing:-4px;padding-top:30px;background:linear-gradient(160deg,#77AAFC 10%,#C4D9FF 90%);-webkit-background-clip:text;background-clip:text;color:transparent;align-self:flex-start}
+.mk-item[data-item="t-01-chapter"] .cc-k{font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:40px;letter-spacing:8px;line-height:1.1;color:var(--m);margin-top:22px;white-space:nowrap}
+.mk-item[data-item="t-01-chapter"] .cc-mask{position:relative;overflow:hidden;margin-top:6px;padding-bottom:6px}
+.mk-item[data-item="t-01-chapter"] .cc-t{display:block;font-weight:900;font-size:88px;letter-spacing:3px;line-height:1.18;white-space:nowrap;color:var(--ink)}
+.mk-item[data-item="t-01-chapter"] .cc-rl{width:160px;height:6px;background:var(--gradt);margin-top:26px;transform-origin:left center}
+.mk-item[data-item="t-01-chapter"] .cc-sub{margin-top:24px;font-size:40px;font-weight:700;line-height:1.3;color:var(--ink2);white-space:nowrap}
+.mk-item[data-item="t-01-chapter"] .cc-r{position:absolute;left:1120px;width:660px}
+.mk-item[data-item="t-01-chapter"] .cc-ch{display:flex;justify-content:space-between;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:28px;letter-spacing:5px;color:var(--ink2);padding-bottom:14px;border-bottom:1px solid rgba(244,245,247,.35)}
+.mk-item[data-item="t-01-chapter"] .cc-ch b{color:var(--m);font-weight:700}
+.mk-item[data-item="t-01-chapter"] .cc-ci{position:relative;height:80px;display:flex;align-items:center;gap:22px;padding:0 20px;font-size:30px;font-weight:700;border-bottom:1px solid rgba(244,245,247,.12);white-space:nowrap;color:#B9BECA}
+.mk-item[data-item="t-01-chapter"] .cc-ci>span,.mk-item[data-item="t-01-chapter"] .cc-ci>svg{position:relative;z-index:1}
+.mk-item[data-item="t-01-chapter"] .cc-ci .cc-n{font-family:"DIN Condensed",sans-serif;font-size:36px;width:44px}
+.mk-item[data-item="t-01-chapter"] .cc-ci.cc-past{color:#8D93A3}
+.mk-item[data-item="t-01-chapter"] .cc-ci.cc-cur{color:#fff}
+.mk-item[data-item="t-01-chapter"] .cc-ci .cc-tick{margin-left:auto;font-size:26px}
+.mk-item[data-item="t-01-chapter"] .cc-bar{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--grad);transform-origin:left center;z-index:0}
+</style>
+  <div class="cc-l">
+    <div class="cc-head" data-off="0.1" data-anim="up" data-d="0.4"><div class="cc-cn" data-slot="章號">02</div></div>
+    <div class="cc-k" data-off="0.2" data-anim="up" data-d="0.4" data-slot="英文小標">ONE CARD ONE IDEA</div>
+    <div class="cc-mask"><span class="cc-t" data-slot="章名">一張卡只寫一件事</span></div>
+    <div class="cc-rl" data-bind="T1" data-off="0.3" data-anim="drawc" data-d="0.5"></div>
+    <div class="cc-sub" data-bind="T1" data-off="0.15" data-anim="up" data-d="0.45" data-slot="副標">先寫下來，再慢慢連結</div>
+  </div>
+  <div class="cc-r" data-off="0.15" data-anim="left" data-d="0.45">
+    <div class="cc-ch"><span>CONTENTS</span><span><b class="cc-now">02</b> / <span class="cc-all">04</span></span></div>
+    <div class="cc-ci"><span class="cc-n">01</span><span data-slot="目錄1">為什麼讀完就忘</span></div>
+    <div class="cc-ci"><span class="cc-n">02</span><span data-slot="目錄2">一張卡只寫一件事</span></div>
+    <div class="cc-ci"><span class="cc-n">03</span><span data-slot="目錄3">讓卡片互相連結</span></div>
+    <div class="cc-ci"><span class="cc-n">04</span><span data-slot="目錄4">從卡片長出文章</span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var rows = [].slice.call(root.querySelectorAll('.cc-ci')), N = rows.length;
+  var cur = Math.max(1, Math.min(N, parseInt(root.querySelector('.cc-cn').textContent, 10) || 1));
+  // 目錄：依章號標出前面（打勾）、這一章（藍色塊）、後面；整欄垂直置中
+  root.querySelector('.cc-now').textContent = pad(cur);
+  root.querySelector('.cc-all').textContent = pad(N);
+  rows.forEach(function (r, i) {
+    r.querySelector('.cc-n').textContent = pad(i + 1);
+    if (i + 1 < cur) { r.classList.add('cc-past'); r.insertAdjacentHTML('beforeend', '<svg class="i cc-tick"><use href="#tick"/></svg>'); }
+    if (i + 1 === cur) { r.classList.add('cc-cur'); r.insertAdjacentHTML('afterbegin', '<div class="cc-bar"></div>'); }
+  });
+  root.querySelector('.cc-r').style.top = Math.round((1080 - (N * 80 + 56)) / 2) + 'px';
+  // 這一章的藍色塊由左畫過去（跟章名同一拍）
+  MK.grow(root.querySelector('.cc-bar'), T.T1 + 0.05, { dur: 0.45 });
+  // 章名從板子下緣浮出（遮罩往上推）
+  var t = root.querySelector('.cc-t');
+  MK.frame(function (tt) {
+    var k = MK.ease.out3(MK.prog(tt, T.T1, 0.6));
+    t.style.transform = 'translateY(' + ((1 - k) * 110).toFixed(2) + '%)';
+  });
+});
+</script>
+</div>

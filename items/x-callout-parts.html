@@ -1,0 +1,107 @@
+<!--
+{
+ "id": "x-callout-parts",
+ "name": "零件圖",
+ "group": "scene",
+ "family": "清單",
+ "layout": "board",
+ "when": "拆解一個看得見的東西由哪幾個部位組成，像畫藍圖一樣一個部位一個編號（例：一張卡片盒筆記的標題、內文、連結、來源）",
+ "avoid": "講的是特色、毛病、原因改用 x-callout；講 App 的功能改用 x-callout-phone；部位超過 4 個改用 t-04d-table",
+ "limits": ["2–4 個部位", "標題 ≤ 10 字", "主體名稱 ≤ 6 字", "部位名 ≤ 4 字", "第 1 個離開頭 ≥ 2.6 秒", "每個相隔 ≥ 2.5 秒", "總結那句後 ≥ 2.6 秒"],
+ "binds": [
+  {"key": "T1", "say": "最上面是標題，寫成一句完整的主張", "t": 2.6},
+  {"key": "T2", "say": "中間的內文，用自己的話解釋", "t": 5.1},
+  {"key": "T3", "say": "下面列出它連到哪幾張卡片", "t": 7.6},
+  {"key": "T4", "say": "最後一定要寫下來源", "t": 10.1},
+  {"key": "ALL", "say": "這四個部位齊了，才是一張好卡片", "t": 12.6}
+ ],
+ "duration": 15.2,
+ "slots": {"標題": "一張卡片的四個部位", "主體名": "卡片盒筆記", "部位1": "標題", "部位2": "內文", "部位3": "連結", "部位4": "來源"},
+ "slot_limits": {"標題": 10, "主體名": 6, "部位1": 4, "部位2": 4, "部位3": 4, "部位4": 4},
+ "needs": "主體畫的是一張筆記卡片；要拆別的東西（器材、網頁版面）時，請 AI 重畫左邊的線條圖並調整四個編號的位置。只要 2 或 3 個部位時，請 AI 刪掉多的編號和零件表那一列",
+ "source": "custom/x-callout-parts",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="x-callout-parts">
+<style>
+.mk-item[data-item="x-callout-parts"] .xq-lab{left:80px;top:108px}
+.mk-item[data-item="x-callout-parts"] .xq-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="x-callout-parts"] .xq-grid{position:absolute;left:40px;top:40px;width:700px;height:620px;opacity:0;background-image:linear-gradient(rgba(139,182,252,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(139,182,252,.10) 2px,transparent 2px);background-size:40px 40px}
+.mk-item[data-item="x-callout-parts"] .xq-draw{position:absolute;left:0;top:0;width:1260px;height:700px;overflow:visible}
+.mk-item[data-item="x-callout-parts"] .xq-draw .xq-o{fill:none;stroke:var(--g);stroke-width:4}
+.mk-item[data-item="x-callout-parts"] .xq-draw .xq-t{fill:none;stroke:var(--g);stroke-width:10}
+.mk-item[data-item="x-callout-parts"] .xq-draw .xq-b{fill:none;stroke:var(--sk);stroke-width:6}
+.mk-item[data-item="x-callout-parts"] .xq-draw .xq-lead{fill:none;stroke:var(--ink);stroke-width:3}
+.mk-item[data-item="x-callout-parts"] .xq-draw .xq-dot{fill:var(--ink);stroke:none}
+.mk-item[data-item="x-callout-parts"] .xq-no{position:absolute;margin:-28px 0 0 -28px}
+.mk-item[data-item="x-callout-parts"] .xq-tbl{position:absolute;left:820px;top:90px;width:380px;padding:28px 30px 20px;transform-origin:50% 0}
+.mk-item[data-item="x-callout-parts"] .xq-tape{position:absolute;top:-16px;width:110px;height:34px;background:rgba(139,182,252,.55)}
+.mk-item[data-item="x-callout-parts"] .xq-th{font-size:34px;font-weight:900;padding-bottom:14px;border-bottom:3px solid #1A1D24;white-space:nowrap}
+.mk-item[data-item="x-callout-parts"] .xq-row{position:relative;height:96px;display:flex;align-items:center;gap:24px;border-bottom:2px dashed #6E7589;font-size:44px;font-weight:900;color:#1A1D24;white-space:nowrap}
+.mk-item[data-item="x-callout-parts"] .xq-row:last-child{border-bottom:none}
+.mk-item[data-item="x-callout-parts"] .xq-hl{position:absolute;left:-14px;right:-14px;top:8px;bottom:8px;background:#8BB6FC;opacity:0}
+.mk-item[data-item="x-callout-parts"] .xq-row .mk-no{position:relative}
+.mk-item[data-item="x-callout-parts"] .xq-row span{position:relative}
+</style>
+  <div class="label xq-lab" data-off="0.2" data-anim="up"><span class="k">PARTS</span><span class="xq-title" data-slot="標題">一張卡片的四個部位</span></div>
+  <div class="card xq-card" data-off="0" data-anim="up" data-d="0.5" data-overlap="ok">
+    <i class="xq-grid"></i>
+    <svg class="xq-draw" viewBox="0 0 1260 700">
+      <g class="xq-obj">
+        <path class="xq-o" d="M110 80 H630 V620 H110 Z"/>
+        <path class="xq-t" d="M160 150 H520"/>
+        <path class="xq-o" d="M110 200 H630"/>
+        <path class="xq-b" d="M160 250 H580 M160 295 H560 M160 340 H590 M160 385 H470"/>
+        <path class="xq-o" d="M160 450 H300 V500 H160 Z M330 450 H470 V500 H330 Z"/>
+        <path class="xq-o" d="M110 550 H630"/>
+        <path class="xq-b" d="M160 590 H400"/>
+      </g>
+      <g class="xq-p1"><path class="xq-lead" d="M520 150 L700 150"/><circle class="xq-dot" cx="520" cy="150" r="8"/></g>
+      <g class="xq-p2"><path class="xq-lead" d="M590 320 L700 320"/><circle class="xq-dot" cx="590" cy="320" r="8"/></g>
+      <g class="xq-p3"><path class="xq-lead" d="M470 475 L700 475"/><circle class="xq-dot" cx="470" cy="475" r="8"/></g>
+      <g class="xq-p4"><path class="xq-lead" d="M400 590 L700 590"/><circle class="xq-dot" cx="400" cy="590" r="8"/></g>
+    </svg>
+    <i class="mk-no xq-no" style="left:730px;top:150px" data-bind="T1" data-off="0.4" data-anim="pop" data-d="0.3">1</i>
+    <i class="mk-no xq-no" style="left:730px;top:320px" data-bind="T2" data-off="0.4" data-anim="pop" data-d="0.3">2</i>
+    <i class="mk-no xq-no" style="left:730px;top:475px" data-bind="T3" data-off="0.4" data-anim="pop" data-d="0.3">3</i>
+    <i class="mk-no xq-no" style="left:730px;top:590px" data-bind="T4" data-off="0.4" data-anim="pop" data-d="0.3">4</i>
+    <div class="mk-paper xq-tbl" data-off="1.3" data-anim="pop" data-d="0.4">
+      <i class="xq-tape" style="left:30px;transform:rotate(-4deg)"></i><i class="xq-tape" style="right:30px;transform:rotate(5deg)"></i>
+      <div class="xq-th mk-ink" data-slot="主體名">卡片盒筆記</div>
+      <div class="xq-row" data-bind="T1" data-off="0.4" data-anim="up" data-d="0.35"><i class="xq-hl"></i><i class="mk-no mk-sm">1</i><span data-slot="部位1">標題</span></div>
+      <div class="xq-row" data-bind="T2" data-off="0.4" data-anim="up" data-d="0.35"><i class="xq-hl"></i><i class="mk-no mk-sm">2</i><span data-slot="部位2">內文</span></div>
+      <div class="xq-row" data-bind="T3" data-off="0.4" data-anim="up" data-d="0.35"><i class="xq-hl"></i><i class="mk-no mk-sm">3</i><span data-slot="部位3">連結</span></div>
+      <div class="xq-row" data-bind="T4" data-off="0.4" data-anim="up" data-d="0.35"><i class="xq-hl"></i><i class="mk-no mk-sm">4</i><span data-slot="部位4">來源</span></div>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  function lvl(t, st) { var v = st[0][1]; for (var i = 1; i < st.length; i++) v += (st[i][1] - v) * MK.ease.inOut2(MK.prog(t, st[i][0], 0.35)); return v; }
+  var rows = [].slice.call(root.querySelectorAll('.xq-row'));
+  var keys = ['T1', 'T2', 'T3', 'T4'].slice(0, rows.length);
+  var ALL = T.ALL !== undefined ? T.ALL : T[keys[keys.length - 1]] + 2.0;
+  MK.chars('.xq-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  // 方格淡入、主體像畫藍圖一樣描出來（1.0 秒）；0.3 秒後零件表用紙膠帶貼上
+  MK.frame(function (t) { root.querySelector('.xq-grid').style.opacity = MK.prog(t, T.T0 + 1.0, 0.5).toFixed(3); });
+  MK.draw('.xq-obj', T.T0 + 1.0, { dur: 0.5, stagger: 0.08 });
+  MK.chars('.xq-th', T.T0 + 1.5, { mode: 'rise', stagger: 0.035 });
+  rows.forEach(function (r, i) {
+    var a = T[keys[i]], g = root.querySelector('.xq-p' + (i + 1));
+    var nx = i + 1 < keys.length ? T[keys[i + 1]] + 0.6 : ALL;
+    // 講到那個部位：圓點 → 引線 → 0.4 秒後編號圓彈出、零件表那一列出現 → 0.6 秒後那一列聚焦、其他壓暗
+    MK.draw(g.querySelector('.xq-dot'), a, { dur: 0.15 });
+    MK.draw(g.querySelector('.xq-lead'), a + 0.1, { dur: 0.35 });
+    var hl = r.querySelector('.xq-hl');
+    MK.frame(function (t) {
+      hl.style.opacity = Math.min(MK.prog(t, a + 0.6, 0.3), 1 - MK.prog(t, nx, 0.3)).toFixed(3);
+      var st = [[0, 1]];
+      for (var j = 0; j < keys.length; j++) if (j !== i && T[keys[j]] + 0.6 > a) st.push([T[keys[j]] + 0.6, 0.45]);
+      st.push([ALL, 1]);
+      r.style.filter = 'opacity(' + lvl(t, st).toFixed(3) + ')';
+      g.style.opacity = lvl(t, st).toFixed(3);
+    });
+  });
+});
+</script>
+</div>

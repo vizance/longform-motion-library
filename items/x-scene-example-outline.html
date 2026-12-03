@@ -1,0 +1,134 @@
+<!--
+{
+ "id": "x-scene-example-outline",
+ "name": "示意：本集大綱",
+ "group": "scene",
+ "family": "流程",
+ "layout": "board",
+ "when": "參考範例：本集大綱的每一個部分都有一個畫得出來的東西（例：這集分成四個部分，先講怎麼選書，再來寫卡片，接著把寫作排進行事曆，最後發布出去）。要做自己的版本時從這支改",
+ "avoid": "大綱只有字、畫不出東西改用 x-timeline 或 t-04a-list；超過 4 個部分改用 t-01-chapter-map；一連串動作、東西會換狀態改用 x-scene-example-rec",
+ "limits": ["4 站＋最後一拍結果", "標題 ≤ 10 字", "站名 ≤ 7 字", "每一拍相隔 ≥ 2.5 秒", "第一拍離開頭 ≥ 2 秒", "最後一拍後 ≥ 4.6 秒"],
+ "binds": [
+  {"key": "T1", "say": "這集分成四個部分，先講怎麼選書", "t": 2.0},
+  {"key": "T2", "say": "再來是寫卡片", "t": 4.5},
+  {"key": "T3", "say": "接著把寫作排進行事曆", "t": 7.0},
+  {"key": "T4", "say": "最後發布出去", "t": 9.5},
+  {"key": "T5", "say": "然後一次比一次好", "t": 12.0}
+ ],
+ "duration": 16.6,
+ "slots": {"標題": "本集大綱", "站名1": "怎麼選書", "站名2": "寫卡片", "站名3": "排進行事曆", "站名4": "發布出去"},
+ "slot_limits": {"標題": 10, "站名1": 7, "站名2": 7, "站名3": 7, "站名4": 7},
+ "needs": "不用準備圖片，插圖都是程式畫的線條（書、筆記卡片、行事曆、手機）。藍點代表「現在講到哪一站」，會沿著底下的路線滑過去；最後一拍手機螢幕換成打勾",
+ "source": "custom/x-scene-example-outline",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "最後一拍手機打勾時一聲 ding"
+}
+-->
+<div class="mk-item" data-item="x-scene-example-outline">
+<style>
+.mk-item[data-item="x-scene-example-outline"] .so-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="x-scene-example-outline"] .so-bar{position:absolute;left:0;right:0;top:0;height:104px;background:var(--grad);color:#fff;display:flex;align-items:center;gap:18px;padding:0 44px;font-size:48px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-scene-example-outline"] .so-bar .i{font-size:44px}
+.mk-item[data-item="x-scene-example-outline"] .so-it{position:absolute;top:396px;width:240px;display:flex;flex-direction:column;align-items:center;gap:34px}
+.mk-item[data-item="x-scene-example-outline"] .so-il{width:220px;height:220px;overflow:visible}
+.mk-item[data-item="x-scene-example-outline"] .so-il *{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:square;stroke-linejoin:miter}
+.mk-item[data-item="x-scene-example-outline"] .so-il .ac{stroke:var(--g)}
+.mk-item[data-item="x-scene-example-outline"] .so-lbl{font-size:34px;font-weight:700;color:var(--ink);white-space:nowrap;line-height:1.2}
+.mk-item[data-item="x-scene-example-outline"] .so-1{left:130px}
+.mk-item[data-item="x-scene-example-outline"] .so-2{left:440px}
+.mk-item[data-item="x-scene-example-outline"] .so-3{left:750px}
+.mk-item[data-item="x-scene-example-outline"] .so-4{left:1060px}
+.mk-item[data-item="x-scene-example-outline"] .so-no{position:absolute;top:340px;font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:36px;letter-spacing:3px;color:var(--g);transform:translateX(-50%)}
+.mk-item[data-item="x-scene-example-outline"] .so-route{position:absolute;left:80px;top:200px;width:1260px;height:700px;overflow:visible}
+.mk-item[data-item="x-scene-example-outline"] .so-track{fill:none;stroke:var(--sk);stroke-width:6}
+.mk-item[data-item="x-scene-example-outline"] .so-done{fill:none;stroke:var(--mark);stroke-width:12}
+.mk-item[data-item="x-scene-example-outline"] .so-st{fill:var(--card);stroke:var(--sk);stroke-width:5}
+.mk-item[data-item="x-scene-example-outline"] .so-here{position:absolute;left:232px;top:754px;width:36px;height:36px;border-radius:50%;background:var(--g);box-shadow:0 0 0 10px rgba(139,182,252,.25)}
+</style>
+  <div class="card so-card" data-off="0" data-anim="up" data-d="0.5">
+    <div class="so-bar"><svg class="i"><use href="#list"/></svg><span class="so-title" data-slot="標題">本集大綱</span></div>
+  </div>
+  <svg class="so-route" viewBox="80 200 1260 700">
+    <path class="so-track" d="M210 772 H1210"/>
+    <path class="so-done" d="M250 772 H1180"/>
+    <circle class="so-st" cx="250" cy="772" r="14"/><circle class="so-st" cx="560" cy="772" r="14"/><circle class="so-st" cx="870" cy="772" r="14"/><circle class="so-st" cx="1180" cy="772" r="14"/>
+  </svg>
+  <span class="so-no" style="left:250px" data-bind="T1" data-off="0" data-anim="fade" data-d="0.3">01</span>
+  <span class="so-no" style="left:560px" data-bind="T2" data-off="0" data-anim="fade" data-d="0.3">02</span>
+  <span class="so-no" style="left:870px" data-bind="T3" data-off="0" data-anim="fade" data-d="0.3">03</span>
+  <span class="so-no" style="left:1180px" data-bind="T4" data-off="0" data-anim="fade" data-d="0.3">04</span>
+  <!-- 1 書 -->
+  <div class="so-it so-1">
+    <svg class="so-il" viewBox="0 0 200 200"><path class="dr" d="M100 60 C80 48 50 46 24 52 V160 C50 154 80 156 100 168"/><path class="dr" d="M100 60 C120 48 150 46 176 52 V160 C150 154 120 156 100 168"/><path class="dr" d="M100 60 V168"/><path class="dr ac" d="M42 82 H82 M42 102 H82 M42 122 H72 M118 82 H158 M118 102 H158 M118 122 H148"/></svg>
+    <span class="so-lbl" data-slot="站名1">怎麼選書</span>
+  </div>
+  <!-- 2 筆記卡片 -->
+  <div class="so-it so-2">
+    <svg class="so-il" viewBox="0 0 200 200"><rect class="dr" x="40" y="62" width="140" height="100"/><path class="dr" d="M20 46 H160 V62 M20 46 V146 H40"/><path class="dr" d="M40 88 H180"/><path class="dr ac" d="M56 76 H104"/><path class="dr" d="M56 110 H162 M56 128 H150 M56 146 H118"/></svg>
+    <span class="so-lbl" data-slot="站名2">寫卡片</span>
+  </div>
+  <!-- 3 行事曆 -->
+  <div class="so-it so-3">
+    <svg class="so-il" viewBox="0 0 200 200"><rect class="dr" x="28" y="46" width="144" height="124"/><path class="dr" d="M28 80 H172"/><path class="dr" d="M66 30 V60 M134 30 V60"/><path class="dr" d="M48 104 H62 M82 104 H96 M116 104 H130 M150 104 H164 M48 144 H62 M82 144 H96 M150 144 H164"/><rect class="dr ac" x="110" y="128" width="26" height="30"/></svg>
+    <span class="so-lbl" data-slot="站名3">排進行事曆</span>
+  </div>
+  <!-- 4 手機（螢幕：一則貼文 → 打勾） -->
+  <div class="so-it so-4">
+    <svg class="so-il" viewBox="0 0 200 200"><rect class="dr" x="58" y="18" width="84" height="164" rx="12"/><path class="dr" d="M88 34 H112"/>
+      <g class="st-a"><path class="dr ac" d="M74 58 H112"/><path class="dr" d="M74 76 H126 M74 92 H126 M74 108 H110"/><rect class="dr" x="74" y="122" width="52" height="34"/></g>
+      <g class="st-b"><circle class="ac" cx="100" cy="100" r="30"/><path class="ac so-tick" d="M86 100 L96 110 L116 88"/></g></svg>
+    <span class="so-lbl" data-slot="站名4">發布出去</span>
+  </div>
+  <div class="so-here" data-overlap="ok"></div>
+<script>
+MK.scene(function (T, root) {
+  var q = function (s) { return root.querySelector(s); };
+  function drawIt(it, t) {
+    [].slice.call(it.querySelectorAll('.dr')).forEach(function (s, i, a) { MK.draw(s, t + i * (0.5 / a.length), { dur: 0.3 }); });
+    MK.chars(it.querySelector('.so-lbl'), t + 0.3, { mode: 'rise', stagger: 0.035 });
+  }
+  function focus(els, beats, back) {
+    els.forEach(function (el, i) {
+      MK.frame(function (t) {
+        var j = -1; for (var b = 0; b < beats.length; b++) if (t >= beats[b][0]) j = b;
+        var tg = function (b) { return b < 0 || beats[b][1] === i ? 1 : 0.42; };
+        var v = j < 0 ? 1 : MK.lerp(tg(j - 1), tg(j), MK.ease.inOut2(MK.prog(t, beats[j][0], 0.35)));
+        v = MK.lerp(v, 1, MK.ease.inOut2(MK.prog(t, back, 0.5)));
+        el.style.filter = v >= 0.999 ? '' : 'opacity(' + v.toFixed(4) + ')';
+      });
+    });
+  }
+  var it = [q('.so-1'), q('.so-2'), q('.so-3'), q('.so-4')], keys = ['T1', 'T2', 'T3', 'T4'];
+  var X = [250, 560, 870, 1180], sts = [].slice.call(root.querySelectorAll('.so-st'));
+  // 開場：主卡上浮 → ＋0.5 標題逐字上浮 → ＋1.2 路線畫出來、四個站點錯拍出現
+  MK.chars('.so-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  MK.draw('.so-track', T.T0 + 1.2, { dur: 0.8 });
+  sts.forEach(function (s, i) { MK.wipe(s, T.T0 + 1.4 + i * 0.15, { dir: 'right', dur: 0.15 }); });
+  // 每一站：講到那一部分 → 插圖畫出來；藍點提早 0.4 秒沿路線滑到那一站（1 秒），走過的路變藍、站點填藍
+  keys.forEach(function (k, i) { drawIt(it[i], T[k]); });
+  var here = q('.so-here'), done = q('.so-done'), L = X[3] - X[0];
+  done.setAttribute('pathLength', '1');
+  function posAt(t) {
+    var x = X[0];
+    for (var i = 1; i < 4; i++) x = MK.lerp(x, X[i], MK.ease.inOut3(MK.prog(t, T[keys[i]] - 0.4, 1.0)));
+    return x;
+  }
+  MK.frame(function (t) {
+    var x = posAt(t), k = (x - X[0]) / L;
+    here.style.opacity = MK.clamp((t - (T.T1 - 0.2)) / 0.3).toFixed(4);
+    here.style.transform = 'translateX(' + (x - X[0]).toFixed(2) + 'px)';
+    done.style.visibility = k > 0.001 ? 'visible' : 'hidden';
+    done.style.strokeDasharray = k.toFixed(5) + ' 2';
+    sts.forEach(function (s, i) { var on = x >= X[i] - 1 && t >= T.T1 - 0.2; s.style.fill = on ? '#1B64D9' : ''; s.style.stroke = on ? '#8BB6FC' : ''; });
+  });
+  // T5 結果：手機螢幕從貼文換成打勾（淡出舊的、淡入新的）→ 描勾 → 手機重拍
+  var sa = q('.so-4 .st-a'), sb = q('.so-4 .st-b');
+  MK.frame(function (t) { var k = MK.ease.inOut2(MK.prog(t, T.T5, 0.4)); sa.style.opacity = (1 - k).toFixed(4); sb.style.opacity = k.toFixed(4); });
+  MK.draw(q('.so-tick'), T.T5 + 0.3, { dur: 0.35 });
+  MK.beat(q('.so-4 .so-il'), T.T5 + 0.65, { scale: 1.08 });
+  // 一拍一個焦點：講到哪一站，其他站退焦；最後一拍講完 2 秒全部亮回來
+  var back = Math.min(T.T5 + 2.0, T.END - 1.6);
+  focus(it, [[T.T1, 0], [T.T2, 1], [T.T3, 2], [T.T4, 3]], back);
+});
+</script>
+</div>

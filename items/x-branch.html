@@ -1,0 +1,107 @@
+<!--
+{
+ "id": "x-branch",
+ "name": "一分多分支",
+ "group": "scene",
+ "family": "架構",
+ "layout": "board",
+ "when": "一個起點分成 2–3 條路，講到哪條亮哪條（例：同一篇長文，可以寄電子報、拆社群短文、做課程教材）",
+ "avoid": "分支有先後順序改用 x-process；同一樣東西傳給好幾個人改用 x-architecture-send；分支超過 3 條改用 t-04a-list",
+ "limits": ["2–3 條分支", "標題 ≤ 10 字", "起點 ≤ 4 字", "分支 ≤ 5 字", "第 1 條離開頭 ≥ 3.5 秒", "每條相隔 ≥ 2.8 秒", "最後一條後 ≥ 5 秒"],
+ "binds": [
+  {"key": "B1", "say": "同一篇長文，可以先寄成電子報", "t": 3.5},
+  {"key": "B2", "say": "也能拆成好幾則社群短文", "t": 6.3},
+  {"key": "B3", "say": "最後還能變成課程教材", "t": 9.1}
+ ],
+ "duration": 14.4,
+ "slots": {"標題": "一篇長文三種用途", "起點": "一篇長文", "分支1": "寄電子報", "分支2": "拆社群短文", "分支3": "做課程教材"},
+ "slot_limits": {"標題": 10, "起點": 4, "分支1": 5, "分支2": 5, "分支3": 5},
+ "needs": "只有 2 條分支時，請 AI 刪掉第 3 條（方塊和那條線）；分支的圖示可以請 AI 換",
+ "source": "custom/x-branch",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="x-branch">
+<style>
+.mk-item[data-item="x-branch"] .xb-lab{left:80px;top:108px}
+.mk-item[data-item="x-branch"] .xb-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="x-branch"] .xb-wire{left:0;top:0;width:1260px;height:700px}
+.mk-item[data-item="x-branch"] .xb-guide{fill:none;stroke:var(--sk);stroke-width:3;stroke-dasharray:10 10}
+.mk-item[data-item="x-branch"] .xb-line{fill:none;stroke:var(--g);stroke-width:6}
+.mk-item[data-item="x-branch"] .xb-arr{fill:none;stroke:var(--g);stroke-width:6}
+.mk-item[data-item="x-branch"] .xb-root{position:absolute;left:80px;top:230px;width:260px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.mk-item[data-item="x-branch"] .xb-rt{width:240px;height:240px;background:var(--gt);box-shadow:inset 0 0 0 3px var(--g);display:flex;align-items:center;justify-content:center;color:var(--m)}
+.mk-item[data-item="x-branch"] .xb-rt svg.i{font-size:120px}
+.mk-item[data-item="x-branch"] .xb-rn{font-size:44px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-branch"] .xb-br{position:absolute;left:800px;width:400px;height:150px;background:var(--row);display:flex;align-items:center;gap:26px;padding:0 30px;box-shadow:inset 0 0 0 2px var(--rule)}
+.mk-item[data-item="x-branch"] .xb-br.xb-on{background:var(--gt);box-shadow:inset 0 0 0 4px var(--g)}
+.mk-item[data-item="x-branch"] .xb-ic{position:relative;width:88px;height:88px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--m)}
+.mk-item[data-item="x-branch"] .xb-ic svg.i{font-size:72px}
+.mk-item[data-item="x-branch"] .xb-ring{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 4px var(--g);opacity:0}
+.mk-item[data-item="x-branch"] .xb-bn{font-size:44px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-branch"] .xb-b1{top:40px}
+.mk-item[data-item="x-branch"] .xb-b2{top:275px}
+.mk-item[data-item="x-branch"] .xb-b3{top:510px}
+.mk-item[data-item="x-branch"] .xb-head{position:absolute;left:338px;top:338px;width:24px;height:24px;border-radius:50%;background:#C4D9FF;box-shadow:0 0 18px 6px rgba(139,182,252,.75);opacity:0}
+</style>
+  <div class="label xb-lab" data-off="0.2" data-anim="up"><span class="k">BRANCH</span><span class="xb-title" data-slot="標題">一篇長文三種用途</span></div>
+  <div class="card xb-card" data-off="0" data-anim="up" data-d="0.5" data-overlap="ok">
+    <svg class="mk-wire xb-wire" viewBox="0 0 1260 700">
+      <path class="xb-guide" d="M350 350 C560 350 580 115 790 115"/>
+      <path class="xb-guide" d="M350 350 L790 350"/>
+      <path class="xb-guide" d="M350 350 C560 350 580 585 790 585"/>
+      <path class="xb-line" d="M350 350 C560 350 580 115 790 115"/>
+      <path class="xb-line" d="M350 350 L790 350"/>
+      <path class="xb-line" d="M350 350 C560 350 580 585 790 585"/>
+      <path class="xb-arr" d="M770 99 L790 115 L770 131"/>
+      <path class="xb-arr" d="M770 334 L790 350 L770 366"/>
+      <path class="xb-arr" d="M770 569 L790 585 L770 601"/>
+    </svg>
+    <div class="xb-root" data-off="0.7" data-anim="pop" data-d="0.4"><div class="xb-rt"><svg class="i xb-ric" viewBox="0 0 24 24"><path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14 2.5V7.5h5M9 12h7M9 16h7"/></svg></div><span class="xb-rn" data-slot="起點">一篇長文</span></div>
+    <div class="xb-br xb-b1" data-off="0.82" data-anim="pop" data-d="0.4"><div class="xb-ic"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="1.5"/><path d="m21.5 7.5-9.5 6-9.5-6"/></svg><i class="xb-ring"></i></div><span class="xb-bn" data-slot="分支1">寄電子報</span></div>
+    <div class="xb-br xb-b2" data-off="0.94" data-anim="pop" data-d="0.4"><div class="xb-ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><i class="xb-ring"></i></div><span class="xb-bn" data-slot="分支2">拆社群短文</span></div>
+    <div class="xb-br xb-b3" data-off="1.06" data-anim="pop" data-d="0.4"><div class="xb-ic"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8M12 17v4M10 8l5 2.5-5 2.5z"/></svg><i class="xb-ring"></i></div><span class="xb-bn" data-slot="分支3">做課程教材</span></div>
+    <i class="xb-head"></i>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  function lvl(t, st) { var v = st[0][1]; for (var i = 1; i < st.length; i++) v += (st[i][1] - v) * MK.ease.inOut2(MK.prog(t, st[i][0], 0.35)); return v; }
+  var brs = [].slice.call(root.querySelectorAll('.xb-br'));
+  var lines = root.querySelectorAll('.xb-line'), arrs = root.querySelectorAll('.xb-arr'), guides = root.querySelectorAll('.xb-guide');
+  var keys = ['B1', 'B2', 'B3'].slice(0, brs.length);
+  var BAL = T[keys[keys.length - 1]] + 2.6, head = root.querySelector('.xb-head');
+  MK.chars('.xb-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  MK.draw('.xb-ric', T.T0 + 0.85, { dur: 0.6 });
+  brs.forEach(function (b, i) { MK.draw(b.querySelector('.xb-ic svg'), T.T0 + 0.97 + i * 0.12, { dur: 0.6 }); });
+  // 虛線（還沒走的路）淡入
+  MK.frame(function (t) { for (var i = 0; i < guides.length; i++) guides[i].style.opacity = MK.prog(t, T.T0 + 1.2, 0.5).toFixed(3); });
+  // 講到哪一條：連接線提早 0.85 秒帶著發光頭描過去（0.75 秒），箭頭到站前 0.12 秒補上；那一條亮起、其他降到 0.4
+  brs.forEach(function (b, i) {
+    var a = T[keys[i]], nx = i + 1 < keys.length ? T[keys[i + 1]] : BAL;
+    MK.draw(lines[i], a - 0.85, { dur: 0.75 });
+    MK.draw(arrs[i], a - 0.12, { dur: 0.2 });
+    MK.along(head, lines[i], a - 0.85, { dur: 0.75, ease: 'inOut2' });
+    var rg = b.querySelector('.xb-ring');
+    MK.frame(function (t) {
+      var p = MK.prog(t, a, 0.7);
+      rg.style.opacity = (t < a || p >= 1) ? '0' : (0.9 * (1 - p)).toFixed(3);
+      rg.style.transform = 'scale(' + (1 + 0.4 * MK.ease.out3(p)).toFixed(4) + ')';
+      b.classList.toggle('xb-on', t >= a && t < nx);
+    });
+  });
+  MK.frame(function (t) {
+    // 發光頭：每一段描線時出現，描完淡掉
+    var o = 0;
+    keys.forEach(function (k) { var a = T[k] - 0.85; if (t >= a && t < a + 1.0) o = Math.min(MK.prog(t, a, 0.1), 1 - MK.prog(t, a + 0.75, 0.2)); });
+    head.style.opacity = o.toFixed(3);
+    // 亮度：開場預覽 0.6；講到那條 1、其他 0.4；講完 2.6 秒回均衡
+    brs.forEach(function (b, i) {
+      var st = [[0, 1], [T.T0 + 1.7, 0.6]];
+      keys.forEach(function (k, j) { st.push([T[k], j === i ? 1 : 0.4]); });
+      st.push([BAL, 1]);
+      b.style.filter = 'opacity(' + lvl(t, st).toFixed(3) + ')';
+    });
+  });
+});
+</script>
+</div>

@@ -1,0 +1,105 @@
+<!--
+{
+ "id": "x-architecture-send",
+ "name": "紙飛機傳出去",
+ "group": "scene",
+ "family": "架構",
+ "layout": "board",
+ "when": "把同一樣東西傳給好幾個人，一個一個講到、一個一個收到（例：講義傳給學員、助教和剪輯師）",
+ "avoid": "資料有沒有經過中間那一站改用 x-architecture；一個起點分成好幾條路、比較哪條好改用 x-branch；有先後的步驟改用 x-process；收件人超過 3 個不適合這支",
+ "limits": ["2–3 個收件人", "標題 ≤ 10 字", "寄出的東西 ≤ 4 字", "收件人 ≤ 4 字", "結論 ≤ 6 字", "第 1 位離開頭 ≥ 2.8 秒", "每位相隔 ≥ 3.2 秒", "「都收到」那句後 ≥ 2.8 秒"],
+ "binds": [
+  {"key": "S1", "say": "講義做好之後，先傳給學員", "t": 2.8},
+  {"key": "S2", "say": "再傳一份給助教", "t": 6.0},
+  {"key": "S3", "say": "剪輯師也要一份", "t": 9.2},
+  {"key": "ALL", "say": "三個人都收到，就能開始準備上課", "t": 12.4}
+ ],
+ "duration": 15.2,
+ "slots": {"標題": "講義傳出去", "寄出": "課程講義", "收件人1": "學員", "收件人2": "助教", "收件人3": "剪輯師", "結論": "都收到了"},
+ "slot_limits": {"標題": 10, "寄出": 4, "收件人1": 4, "收件人2": 4, "收件人3": 4, "結論": 6},
+ "needs": "只有 2 個收件人時，請 AI 刪掉第 3 列和第 3 架紙飛機；沒有「都收到」那句時，請 AI 刪掉結論膠囊",
+ "source": "custom/x-architecture-send",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "「都收到」結論膠囊彈出時一聲 success"
+}
+-->
+<div class="mk-item" data-item="x-architecture-send">
+<style>
+.mk-item[data-item="x-architecture-send"] .xs-lab{left:80px;top:108px}
+.mk-item[data-item="x-architecture-send"] .xs-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="x-architecture-send"] .xs-trail{position:absolute;left:340px;top:0;width:390px;height:700px;overflow:visible}
+.mk-item[data-item="x-architecture-send"] .xs-trail path{fill:none;stroke:var(--g);stroke-width:4;stroke-dasharray:10 12;opacity:.8}
+.mk-item[data-item="x-architecture-send"] .xs-me{position:absolute;left:110px;top:170px;width:240px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.mk-item[data-item="x-architecture-send"] .xs-tile{position:relative;width:220px;height:220px;background:var(--gt);display:flex;align-items:center;justify-content:center;color:var(--m);box-shadow:inset 0 0 0 3px var(--g)}
+.mk-item[data-item="x-architecture-send"] .xs-tile svg.i{font-size:110px}
+.mk-item[data-item="x-architecture-send"] .xs-ring{position:absolute;left:0;top:0;width:220px;height:220px;box-shadow:inset 0 0 0 4px var(--g);opacity:0}
+.mk-item[data-item="x-architecture-send"] .xs-name{font-size:40px;font-weight:900;white-space:nowrap;line-height:1.2}
+.mk-item[data-item="x-architecture-send"] .xs-row{position:absolute;left:720px;width:480px;height:140px;background:var(--row);display:flex;align-items:center;gap:26px;padding:0 30px;box-shadow:inset 0 0 0 2px var(--rule)}
+.mk-item[data-item="x-architecture-send"] .xs-row.xs-on{background:var(--gt);box-shadow:inset 0 0 0 4px var(--g)}
+.mk-item[data-item="x-architecture-send"] .xs-row .xs-av{color:var(--ink2);font-size:64px}
+.mk-item[data-item="x-architecture-send"] .xs-row .xs-who{font-size:44px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-architecture-send"] .xs-ok{position:relative;margin-left:auto;width:72px;height:72px;flex:none}
+.mk-item[data-item="x-architecture-send"] .xs-ok .xs-empty{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 3px var(--sk)}
+.mk-item[data-item="x-architecture-send"] .xs-ok svg.i{position:absolute;left:0;top:0;font-size:72px;color:var(--g);stroke-width:2}
+.mk-item[data-item="x-architecture-send"] .xs-r1{top:60px}
+.mk-item[data-item="x-architecture-send"] .xs-r2{top:280px}
+.mk-item[data-item="x-architecture-send"] .xs-r3{top:500px}
+.mk-item[data-item="x-architecture-send"] .xs-plane{position:absolute;left:330px;top:250px;width:60px;height:60px;color:var(--ink);opacity:0}
+.mk-item[data-item="x-architecture-send"] .xs-plane svg.i{font-size:60px;transform:rotate(45deg)}
+.mk-item[data-item="x-architecture-send"] .xs-capw{position:absolute;left:60px;width:340px;top:560px;display:flex;justify-content:center}
+.mk-item[data-item="x-architecture-send"] .xs-cap{position:relative;height:76px;padding:0 32px;border-radius:38px;font-size:38px;gap:12px}
+.mk-item[data-item="x-architecture-send"] .xs-cap svg.i{font-size:40px}
+</style>
+  <div class="label xs-lab" data-off="0.2" data-anim="up"><span class="k">SEND</span><span class="xs-title" data-slot="標題">講義傳出去</span></div>
+  <div class="card xs-card" data-off="0" data-anim="up" data-d="0.5" data-overlap="ok">
+    <svg class="xs-trail xs-t1" viewBox="340 0 390 700"><path class="xs-path" d="M350 280 Q520 110 720 130"/></svg>
+    <svg class="xs-trail xs-t2" viewBox="340 0 390 700"><path class="xs-path" d="M350 280 Q540 250 720 350"/></svg>
+    <svg class="xs-trail xs-t3" viewBox="340 0 390 700"><path class="xs-path" d="M350 280 Q500 470 720 570"/></svg>
+    <div class="xs-me" data-off="0.7" data-anim="pop" data-d="0.4"><div class="xs-tile"><svg class="i xs-meic" viewBox="0 0 24 24"><path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14 2.5V7.5h5M9 12h7M9 16h5"/></svg><i class="xs-ring"></i></div><span class="xs-name" data-slot="寄出">課程講義</span></div>
+    <div class="xs-row xs-r1" data-off="1.0" data-anim="pop" data-d="0.4"><svg class="i xs-av"><use href="#user"/></svg><span class="xs-who" data-slot="收件人1">學員</span><div class="xs-ok"><i class="xs-empty"></i><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="m7.5 12.5 3 3 6-7"/></svg></div></div>
+    <div class="xs-row xs-r2" data-off="1.12" data-anim="pop" data-d="0.4"><svg class="i xs-av"><use href="#user"/></svg><span class="xs-who" data-slot="收件人2">助教</span><div class="xs-ok"><i class="xs-empty"></i><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="m7.5 12.5 3 3 6-7"/></svg></div></div>
+    <div class="xs-row xs-r3" data-off="1.24" data-anim="pop" data-d="0.4"><svg class="i xs-av"><use href="#user"/></svg><span class="xs-who" data-slot="收件人3">剪輯師</span><div class="xs-ok"><i class="xs-empty"></i><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="m7.5 12.5 3 3 6-7"/></svg></div></div>
+    <div class="xs-plane"><svg class="i" viewBox="0 0 24 24"><path d="M21.5 2.5 10.5 13.5M21.5 2.5 14.5 21.5l-4-8-8-4z"/></svg></div>
+    <div class="xs-plane"><svg class="i" viewBox="0 0 24 24"><path d="M21.5 2.5 10.5 13.5M21.5 2.5 14.5 21.5l-4-8-8-4z"/></svg></div>
+    <div class="xs-plane"><svg class="i" viewBox="0 0 24 24"><path d="M21.5 2.5 10.5 13.5M21.5 2.5 14.5 21.5l-4-8-8-4z"/></svg></div>
+    <div class="xs-capw" data-bind="ALL" data-off="0" data-anim="pop" data-d="0.4"><div class="mk-cap mk-g xs-cap"><svg class="i xs-capic" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg><span class="xs-concl" data-slot="結論">都收到了</span></div></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  function lvl(t, st) { var v = st[0][1]; for (var i = 1; i < st.length; i++) v += (st[i][1] - v) * MK.ease.inOut2(MK.prog(t, st[i][0], 0.35)); return v; }
+  var ringEl = root.querySelector('.xs-ring');
+  var rows = [].slice.call(root.querySelectorAll('.xs-row'));
+  var planes = [].slice.call(root.querySelectorAll('.xs-plane'));
+  var keys = ['S1', 'S2', 'S3'].slice(0, rows.length);
+  var ALL = T.ALL !== undefined ? T.ALL : T[keys[keys.length - 1]] + 2.6;
+  MK.chars('.xs-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  MK.draw('.xs-meic', T.T0 + 0.85, { dur: 0.6 });
+  // 講到一位收件人：寄件端漣漪、紙飛機沿弧線飛 1.0 秒、留下虛線尾跡；到站那一列聚焦、勾勾描出來
+  rows.forEach(function (r, i) {
+    var a = T[keys[i]], pl = planes[i];
+    var path = root.querySelector('.xs-t' + (i + 1) + ' path');
+    MK.along(pl, path, a, { dur: 1.0, rotate: true, ease: 'inOut2' });
+    MK.wipe(root.querySelector('.xs-t' + (i + 1)), a, { dir: 'right', dur: 1.0, ease: 'inOut2' });
+    MK.frame(function (t) { pl.style.opacity = t < a ? '0' : Math.min(MK.prog(t, a, 0.12), 1 - MK.prog(t, a + 0.9, 0.15)).toFixed(3); });
+    var ok = r.querySelector('.xs-ok svg');
+    MK.draw(ok, a + 1.0, { dur: 0.5, stagger: 0.1 });
+    MK.beat(r.querySelector('.xs-ok'), a + 1.0, { scale: 1.2 });
+    var nxt = i + 1 < keys.length ? T[keys[i + 1]] + 1.0 : ALL;
+    MK.frame(function (t) {
+      r.classList.toggle('xs-on', t >= a + 1.0 && t < nxt);
+      r.style.filter = 'opacity(' + lvl(t, [[0, 1], [T.T0 + 1.7, 0.6], [a + 1.0, 1], [nxt, 0.75], [ALL, 1]]).toFixed(3) + ')';
+    });
+  });
+  MK.frame(function (t) {   // 每次寄出時，寄件端圖示漣漪
+    var p = 1, on = false;
+    keys.forEach(function (k) { if (t >= T[k]) { p = MK.prog(t, T[k], 0.7); on = true; } });
+    ringEl.style.opacity = (!on || p >= 1) ? '0' : (0.9 * (1 - p)).toFixed(3);
+    ringEl.style.transform = 'scale(' + (1 + 0.3 * MK.ease.out3(p)).toFixed(4) + ')';
+    root.querySelectorAll('.xs-trail').forEach(function (s) { s.style.opacity = lvl(t, [[0, 1], [ALL, 0.35]]).toFixed(3); });
+  });
+  // ALL：全部亮回、結論膠囊彈出
+  MK.draw('.xs-capic', ALL + 0.15, { dur: 0.4 });
+  MK.chars('.xs-concl', ALL + 0.12, { mode: 'drop', stagger: 0.035 });
+});
+</script>
+</div>

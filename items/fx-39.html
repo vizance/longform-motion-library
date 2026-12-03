@@ -1,0 +1,63 @@
+<!--
+{
+ "id": "fx-39",
+ "name": "雙色反轉",
+ "group": "fx",
+ "family": "STYLE",
+ "layout": "full",
+ "when": "一體兩面、對立觀點的標題：一行大字被一條斜線分成兩邊，左邊深底藍字、右邊藍底白字；講到時斜線左右來回掃，掃過的字顏色跟著互換（例：輸入與輸出、讀與寫）",
+ "avoid": "要逐項比較兩邊的差別改用 t-04b-compare；前後換成另一句話改用 fx-32；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["文字 ≤ 6 字", "建議 3–4 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "閱讀其實是輸入與輸出的循環", "t": 0.5}
+ ],
+ "duration": 3.6,
+ "slots": {"文字": "輸入與輸出"},
+ "slot_limits": {"文字": 6},
+ "source": "fx/effects/fx-39-split-color-word",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "不配音效，或斜線掃動時一聲輕的 swish"
+}
+-->
+<div class="mk-item" data-item="fx-39">
+<style>
+.mk-item[data-item="fx-39"] .f39-a{left:960px;top:540px}
+.mk-item[data-item="fx-39"] .f39-box{position:relative;display:inline-grid;white-space:nowrap;font-size:280px;font-weight:900;line-height:1}
+.mk-item[data-item="fx-39"] .f39-bg{position:absolute;left:-70px;right:-70px;top:-60px;bottom:-60px;background:var(--mark)}
+.mk-item[data-item="fx-39"] .f39-l{grid-area:1/1;position:relative;color:var(--g)}
+.mk-item[data-item="fx-39"] .f39-r{grid-area:1/1;position:relative;color:#fff}
+.mk-item[data-item="fx-39"] .f39-cut{position:absolute;left:0;top:50%;width:6px;margin-left:-3px;background:var(--ink)}
+</style>
+  <div class="mk-anchor f39-a"><div class="f39-box" style="transform:translate(-50%,-50%)" data-overlap="ok">
+    <div class="f39-bg"></div>
+    <span class="f39-l" data-slot="文字">輸入與輸出</span>
+    <span class="f39-r" data-slot="文字">輸入與輸出</span>
+    <div class="f39-cut"></div>
+  </div></div>
+<script>
+MK.scene(function (T, root) {
+  // 同一行字疊兩份：斜線左邊露出「深底藍字」那份，右邊露出「藍底白字」那份（藍底也只在斜線右邊）。
+  // 斜線一開始停在中間；講到時開始左右來回掃（3 秒一個來回），被掃過的字顏色就反過來
+  var box = root.querySelector('.f39-box'), L = root.querySelector('.f39-l'), R = root.querySelector('.f39-r');
+  var bg = root.querySelector('.f39-bg'), cut = root.querySelector('.f39-cut');
+  if (L.offsetWidth > 1450) box.style.fontSize = Math.floor(280 * 1450 / L.offsetWidth) + 'px';
+  var H = box.offsetHeight, Wd = box.offsetWidth, SLOPE = 0.3, PAD = 60, EXT = 70;
+  var len = Math.hypot(H + 2 * PAD, SLOPE * (H + 2 * PAD));
+  cut.style.height = len + 'px';
+  cut.style.marginTop = (-len / 2) + 'px';
+  cut.style.transform = 'rotate(' + (Math.atan(SLOPE) * 180 / Math.PI).toFixed(3) + 'deg)';
+  MK.frame(function (t) {
+    var u = Math.max(0, t - T.T1 + 0.1);
+    var cp = 50 + 50 * Math.sin(u / 3 * Math.PI * 2);   // 分界線在字寬的百分比位置
+    var cx = Wd * cp / 100;
+    var ya = SLOPE * (PAD + H / 2), yb = -SLOPE * (PAD + H / 2);   // 上端往右、下端往左（斜線像「/」）
+    function X(off) { return (cx + off).toFixed(2) + 'px'; }
+    L.style.clipPath = 'polygon(-300px ' + (-PAD) + 'px,' + X(ya + 1) + ' ' + (-PAD) + 'px,' + X(yb + 1) + ' ' + (H + PAD) + 'px,-300px ' + (H + PAD) + 'px)';
+    R.style.clipPath = 'polygon(' + X(ya) + ' ' + (-PAD) + 'px,' + (Wd + 300) + 'px ' + (-PAD) + 'px,' + (Wd + 300) + 'px ' + (H + PAD) + 'px,' + X(yb) + ' ' + (H + PAD) + 'px)';
+    // 藍底的座標以藍底自己的左上角為準（往外多 EXT、PAD）
+    bg.style.clipPath = 'polygon(' + (cx + EXT + ya).toFixed(2) + 'px 0px,100% 0px,100% 100%,' + (cx + EXT + yb).toFixed(2) + 'px 100%)';
+    cut.style.left = cx.toFixed(2) + 'px';
+  });
+});
+</script>
+</div>

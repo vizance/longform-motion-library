@@ -1,0 +1,101 @@
+<!--
+{
+ "id": "fx-13",
+ "name": "緞帶文字",
+ "group": "fx",
+ "family": "FLOW",
+ "layout": "full",
+ "when": "輕鬆、有音樂感的段落標題：主題字沿著一條起伏的波浪線一直流過畫面，波浪本身也慢慢起伏（例：邊讀邊寫）",
+ "avoid": "要衝擊感或嚴肅的結論改用 fx-03 或 fx-04；要觀眾一眼讀完一句話改用 t-15-quote-full；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["主題字 ≤ 8 字", "整段 3–4 秒（每 4 秒循環一輪，可以更長）", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "我的讀書方法很簡單，就是邊讀邊寫", "t": 0.3}
+ ],
+ "duration": 4.0,
+ "slots": {"主題字": "邊讀邊寫"},
+ "slot_limits": {"主題字": 8},
+ "source": "fx/effects/fx-13-text-ribbon",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="fx-13">
+<style>
+.mk-item[data-item="fx-13"] .f13-src{display:none}
+.mk-item[data-item="fx-13"] .f13-svg{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.mk-item[data-item="fx-13"] .f13-line{fill:none;stroke:var(--mark);stroke-width:4}
+.mk-item[data-item="fx-13"] .f13-line2{fill:none;stroke:var(--rule);stroke-width:2}
+.mk-item[data-item="fx-13"] .f13-c{position:absolute;left:0;top:0;font-weight:900;line-height:1;white-space:nowrap;color:var(--g);transform-origin:0 0}
+.mk-item[data-item="fx-13"] .f13-c.f13-dot{color:var(--ink)}
+.mk-item[data-item="fx-13"] .f13-line3{fill:none;stroke:var(--rule);stroke-width:3}
+.mk-item[data-item="fx-13"] .f13-c.f13-bk,.mk-item[data-item="fx-13"] .f13-c.f13-bk.f13-dot{color:var(--sk);opacity:.55}
+</style>
+  <span class="f13-src" data-slot="主題字">邊讀邊寫</span>
+  <div class="f13-flow" data-mk-flow>
+    <div class="f13-back" data-mk-dim="上方第二條反向的淡色緞帶只是襯底，刻意壓暗，主緞帶才是要讀的字">
+      <svg class="f13-svg" viewBox="0 0 1920 1080"><path class="f13-line3" d=""/></svg>
+    </div>
+    <div class="f13-front">
+      <svg class="f13-svg" viewBox="0 0 1920 1080"><path class="f13-line2" d=""/><path class="f13-line" d=""/></svg>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 兩條正弦波橫過畫面：主緞帶（下方、大字、亮藍）往左流，上方一條小一點的淡色緞帶反向往右流，讓畫面不空。
+  // 字一個字一個字站在波上，字身跟著波的斜率轉；波的相位與文字位移每 4 秒剛好走完整數圈，示範重播時頭尾一樣。
+  var txt = root.querySelector('.f13-src').textContent.replace(/\s+/g, '') + '・';
+  var glyphs = Array.from(txt);
+  function ribbon(layer, lines, o) {
+    var P = 4, FS = o.fs, GAP = 0.25 * FS, LAM = o.lam, X0 = -320, X1 = 2240, NS = 220, CY = o.cy;
+    var adv = glyphs.map(function (g) {
+      var s = document.createElement('span'); s.className = 'f13-c ' + o.cls; s.style.fontSize = FS + 'px'; s.textContent = g; layer.appendChild(s);
+      var w = s.offsetWidth; layer.removeChild(s); return w + GAP;
+    });
+    var U = adv.reduce(function (a, b) { return a + b; }, 0);
+    var SPEED = Math.max(1, Math.round(o.v * P / U)) * U;      // 每 4 秒走整數個單元
+    var reps = Math.ceil((3400 + SPEED) / U) + 1;
+    var cs = [];
+    for (var r = 0; r < reps; r++) {
+      var acc = 0;
+      glyphs.forEach(function (g, i) {
+        var s = document.createElement('span'); s.className = 'f13-c ' + o.cls + (g === '・' ? ' f13-dot' : ''); s.style.fontSize = FS + 'px'; s.textContent = g;
+        layer.appendChild(s);
+        cs.push({ el: s, s0: r * U + acc + adv[i] / 2, w: adv[i] - GAP, h: s.offsetHeight });
+        acc += adv[i];
+      });
+    }
+    var xs = new Float64Array(NS + 1), ys = new Float64Array(NS + 1), L = new Float64Array(NS + 1);
+    MK.frame(function (t) {
+      var ph = (t - T.T0) / P;
+      var amp = o.amp + 15 * Math.sin(2 * Math.PI * ph);
+      var phase = o.dir * -2 * Math.PI * ph + o.ph0;
+      var d = '', d2 = '';
+      for (var i = 0; i <= NS; i++) {
+        var x = X0 + (X1 - X0) * i / NS, y = CY + amp * Math.sin(2 * Math.PI * x / LAM + phase);
+        xs[i] = x; ys[i] = y;
+        L[i] = i ? L[i - 1] + Math.hypot(x - xs[i - 1], y - ys[i - 1]) : 0;
+        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+        d2 += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + (y + 40).toFixed(1);
+      }
+      lines[0].setAttribute('d', d); if (lines[1]) lines[1].setAttribute('d', d2);
+      var f = ph - Math.floor(ph);
+      var off = o.dir > 0 ? -(f * SPEED) : -((1 - f) * SPEED);
+      var j = 0;
+      cs.forEach(function (c) {
+        var s = c.s0 + off;
+        if (s < 0 || s > L[NS]) { c.el.style.visibility = 'hidden'; return; }
+        while (j > 0 && L[j] > s) j--;
+        while (j < NS - 1 && L[j + 1] < s) j++;
+        var k = (s - L[j]) / Math.max(1e-6, L[j + 1] - L[j]);
+        var x = xs[j] + (xs[j + 1] - xs[j]) * k, y = ys[j] + (ys[j + 1] - ys[j]) * k;
+        var ang = Math.atan2(ys[j + 1] - ys[j], xs[j + 1] - xs[j]) * 180 / Math.PI;
+        c.el.style.visibility = 'visible';
+        c.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + ang.toFixed(2) + 'deg) translate(' + (-c.w / 2).toFixed(1) + 'px,' + (-c.h * 0.92).toFixed(1) + 'px)';
+      });
+    });
+  }
+  var back = root.querySelector('.f13-back'), front = root.querySelector('.f13-front');
+  ribbon(back, [root.querySelector('.f13-line3')], { fs: 84, lam: 1500, cy: 300, amp: 90, v: 260, dir: -1, ph0: Math.PI, cls: 'f13-bk' });
+  ribbon(front, [root.querySelector('.f13-line'), root.querySelector('.f13-line2')], { fs: 150, lam: 1300, cy: 680, amp: 150, v: 380, dir: 1, ph0: 0, cls: '' });
+});
+</script>
+</div>

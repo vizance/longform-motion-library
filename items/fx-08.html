@@ -1,0 +1,64 @@
+<!--
+{
+ "id": "fx-08",
+ "name": "彈性擠壓",
+ "group": "fx",
+ "family": "IMPACT",
+ "layout": "full",
+ "when": "介紹中英對照的術語、或同一個東西換個說法時：中文像橡皮一樣被橫向擠扁，最扁時換成英文彈回來，講完再擠一次彈回中文（例：卡片盒筆記 ↔ Zettelkasten）",
+ "avoid": "要解釋術語的定義與用法改用 t-06-concept；兩個不同的東西要比較改用 fx-07 或 x-versus；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["中文 ≤ 6 字、英文 ≤ 14 個字母", "換英文與換回中文相隔 ≥ 1.2 秒", "整段約 4 秒", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "卡片盒筆記，原文叫 Zettelkasten", "t": 0.4},
+  {"key": "T2", "say": "就是一盒一盒的卡片", "t": 1.8}
+ ],
+ "duration": 4.2,
+ "slots": {"中文": "卡片盒筆記", "英文": "Zettelkasten"},
+ "slot_limits": {"中文": 6, "英文": 14},
+ "source": "fx/effects/fx-08-text-squeeze",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="fx-08">
+<style>
+.mk-item[data-item="fx-08"] .f8-box{position:absolute;left:120px;top:190px;width:1680px;height:700px}
+.mk-item[data-item="fx-08"] .f8-w{position:absolute;left:0;top:0;width:1680px;height:700px;display:flex;align-items:center;justify-content:center}
+.mk-item[data-item="fx-08"] .f8-t{display:inline-block;white-space:nowrap;line-height:1}
+.mk-item[data-item="fx-08"] .f8-zh .f8-t{font-weight:900;font-size:240px;letter-spacing:.03em;color:var(--g)}
+.mk-item[data-item="fx-08"] .f8-en .f8-t{font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;font-size:300px;letter-spacing:.02em;color:var(--ink);padding-top:.28em}
+</style>
+  <div class="f8-box" data-overlap="ok">
+    <div class="f8-w f8-zh"><span class="f8-t" data-slot="中文">卡片盒筆記</span></div>
+    <div class="f8-w f8-en"><span class="f8-t" data-slot="英文">Zettelkasten</span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // T1：中文加速被橫向擠扁（寬剩 0.08 倍、高拉到 1.15 倍），最扁那一刻換成英文，像橡皮一樣彈回原寬（會晃兩下）。
+  // T2：英文同樣被擠扁，換回中文彈回來，停到結尾。
+  var zh = root.querySelector('.f8-zh'), en = root.querySelector('.f8-en');
+  [].slice.call(root.querySelectorAll('.f8-t')).forEach(function (s) {
+    var fs = parseFloat(getComputedStyle(s).fontSize);
+    if (s.offsetWidth > 1340) s.style.fontSize = Math.floor(fs * 1340 / s.offsetWidth) + 'px';
+  });
+  var SQ = 0.22, EL = 0.75;
+  function elastic(x) { x = MK.clamp(x); if (x === 0 || x === 1) return x; var p = 0.45; return 1 + Math.pow(2, -10 * x) * Math.sin((x - p / 4) * 2 * Math.PI / p); }
+  function shape(t, at, el) {
+    // 回傳 {sx, sy}：at 之前原樣，at 起擠扁，at+SQ 起換字並彈回（由呼叫端決定顯示哪一個）
+    var a = MK.ease.in2(MK.prog(t, at, SQ));
+    return { sx: MK.lerp(1, 0.08, a), sy: MK.lerp(1, 1.15, a) };
+  }
+  function back(t, at) {
+    var k = elastic(MK.prog(t, at, EL));
+    return { sx: MK.lerp(0.08, 1, k), sy: MK.lerp(1.15, 1, k) };
+  }
+  function set(el, s, on) { el.style.opacity = on ? 1 : 0; el.style.transform = 'scale(' + s.sx.toFixed(4) + ',' + s.sy.toFixed(4) + ')'; }
+  MK.frame(function (t) {
+    var sw1 = T.T1 + SQ, sw2 = T.T2 + SQ;
+    if (t < sw1) { set(zh, shape(t, T.T1), true); set(en, { sx: 0.08, sy: 1.15 }, false); }
+    else if (t < T.T2) { set(zh, { sx: 0.08, sy: 1.15 }, false); set(en, back(t, sw1), true); }
+    else if (t < sw2) { set(zh, { sx: 0.08, sy: 1.15 }, false); var b = back(t, sw1), s2 = shape(t, T.T2); set(en, { sx: b.sx * s2.sx, sy: s2.sy }, true); }
+    else { set(en, { sx: 0.08, sy: 1.15 }, false); set(zh, back(t, sw2), true); }
+  });
+});
+</script>
+</div>

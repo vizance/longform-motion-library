@@ -1,0 +1,111 @@
+<!--
+{
+ "id": "x-checklist-ai",
+ "name": "AI 逐條完成",
+ "group": "scene",
+ "family": "清單",
+ "layout": "board",
+ "when": "交給 AI 或工具跑的一串工作，2–4 項、每項跑完有一個結果（例：AI 讀完日記、找出重複想法、建議新卡片、連到舊卡片）",
+ "avoid": "人自己要做的準備改用 x-checklist；有先後的流程、重點在順序改用 x-process；超過 4 項改用 t-04a-list",
+ "limits": ["2–4 項", "標題 ≤ 10 字", "每項 ≤ 10 字（動詞放前面）", "結果 ≤ 6 字", "第 1 項離開頭 ≥ 2.4 秒", "每項相隔 ≥ 2.5 秒", "「全部完成」那句後 ≥ 2.6 秒"],
+ "binds": [
+  {"key": "T1", "say": "AI 先讀完我這週的日記", "t": 2.4},
+  {"key": "T2", "say": "找出裡面重複出現的想法", "t": 4.9},
+  {"key": "T3", "say": "建議可以寫成哪幾張新卡片", "t": 7.4},
+  {"key": "T4", "say": "再幫我連到舊的卡片", "t": 9.9},
+  {"key": "ALL", "say": "整理完，我只要花十分鐘確認", "t": 12.4}
+ ],
+ "duration": 15.0,
+ "slots": {
+  "標題": "AI 幫我整理筆記",
+  "項目1": "讀完本週日記", "結果1": "7 篇",
+  "項目2": "找出重複想法", "結果2": "5 組",
+  "項目3": "建議新卡片", "結果3": "9 張",
+  "項目4": "連到舊卡片", "結果4": "23 條"
+ },
+ "slot_limits": {"標題": 10, "項目1": 10, "結果1": 6, "項目2": 10, "結果2": 6, "項目3": 10, "結果3": 6, "項目4": 10, "結果4": 6},
+ "needs": "只要 2 或 3 項時，跟 AI 說「只要幾項」，套用時會自動拿掉多的列，進度的總數會自動跟著變；沒有「全部完成」那句時，最後一項講完 2.5 秒自動收",
+ "rows": {"min": 2, "max": 4, "binds": ["T1", "T2", "T3", "T4"]},
+ "source": "custom/x-checklist-ai",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "「全部完成」進度條換完成色時一聲 success"
+}
+-->
+<div class="mk-item" data-item="x-checklist-ai">
+<style>
+.mk-item[data-item="x-checklist-ai"] .xi-lab{left:80px;top:108px}
+.mk-item[data-item="x-checklist-ai"] .xi-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="x-checklist-ai"] .xi-list{position:absolute;left:60px;right:60px;top:50px;display:flex;flex-direction:column;gap:22px}
+.mk-item[data-item="x-checklist-ai"] .xi-row{position:relative;height:104px;display:flex;align-items:center;gap:36px;padding:0 30px;border-bottom:2px solid var(--rule)}
+.mk-item[data-item="x-checklist-ai"] .xi-bg{position:absolute;inset:0;background:var(--gt);opacity:0}
+.mk-item[data-item="x-checklist-ai"] .xi-st{position:relative;width:64px;height:64px;flex:none}
+.mk-item[data-item="x-checklist-ai"] .xi-st svg{position:absolute;left:0;top:0;width:64px;height:64px;fill:none}
+.mk-item[data-item="x-checklist-ai"] .xi-wait circle{stroke:var(--sk);stroke-width:3}
+.mk-item[data-item="x-checklist-ai"] .xi-spin circle{stroke:var(--g);stroke-width:4;stroke-dasharray:50 200}
+.mk-item[data-item="x-checklist-ai"] .xi-done{color:var(--g);stroke:currentColor;stroke-width:2}
+.mk-item[data-item="x-checklist-ai"] .xi-tx{position:relative;font-size:48px;font-weight:700;white-space:nowrap}
+.mk-item[data-item="x-checklist-ai"] .xi-res{position:relative;margin-left:auto;font-family:"DIN Condensed","Avenir Next Condensed","Noto Sans TC",sans-serif;font-size:56px;font-weight:700;color:var(--g);white-space:nowrap;padding-top:6px}
+.mk-item[data-item="x-checklist-ai"] .xi-prog{position:absolute;left:60px;width:900px;top:596px;height:26px;background:var(--row)}
+.mk-item[data-item="x-checklist-ai"] .xi-fill{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--mark);transform-origin:left center;transform:scaleX(0)}
+.mk-item[data-item="x-checklist-ai"] .xi-fill2{background:var(--gradt);opacity:0}
+.mk-item[data-item="x-checklist-ai"] .xi-cnt{position:absolute;left:1000px;top:566px;width:200px;display:flex;align-items:baseline;justify-content:flex-end;gap:10px;font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;font-size:72px;line-height:1;color:var(--ink2)}
+.mk-item[data-item="x-checklist-ai"] .xi-cnt .xi-n{color:var(--ink)}
+.mk-item[data-item="x-checklist-ai"] .xi-cnt.xi-ok .xi-n{color:var(--g)}
+</style>
+  <div class="label xi-lab" data-off="0.2" data-anim="up"><span class="k">AI TASKS</span><span class="xi-title" data-slot="標題">AI 幫我整理筆記</span></div>
+  <div class="card xi-card" data-off="0" data-anim="up" data-d="0.5">
+    <div class="xi-list">
+      <div class="xi-row" data-off="1.0" data-anim="up" data-d="0.45" data-row="1"><i class="xi-bg"></i><div class="xi-st"><svg class="xi-wait" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/></svg><svg class="xi-spin" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/></svg><svg class="xi-done" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><path d="m19 33 9 9 17-19"/></svg></div><span class="xi-tx" data-slot="項目1">讀完本週日記</span><span class="xi-res" data-slot="結果1">7 篇</span></div>
+      <div class="xi-row" data-off="1.15" data-anim="up" data-d="0.45" data-row="2"><i class="xi-bg"></i><div class="xi-st"><svg class="xi-wait" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/></svg><svg class="xi-spin" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/></svg><svg class="xi-done" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><path d="m19 33 9 9 17-19"/></svg></div><span class="xi-tx" data-slot="項目2">找出重複想法</span><span class="xi-res" data-slot="結果2">5 組</span></div>
+      <div class="xi-row" data-off="1.3" data-anim="up" data-d="0.45" data-row="3"><i class="xi-bg"></i><div class="xi-st"><svg class="xi-wait" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/></svg><svg class="xi-spin" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/></svg><svg class="xi-done" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><path d="m19 33 9 9 17-19"/></svg></div><span class="xi-tx" data-slot="項目3">建議新卡片</span><span class="xi-res" data-slot="結果3">9 張</span></div>
+      <div class="xi-row" data-off="1.45" data-anim="up" data-d="0.45" data-row="4"><i class="xi-bg"></i><div class="xi-st"><svg class="xi-wait" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/></svg><svg class="xi-spin" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/></svg><svg class="xi-done" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><path d="m19 33 9 9 17-19"/></svg></div><span class="xi-tx" data-slot="項目4">連到舊卡片</span><span class="xi-res" data-slot="結果4">23 條</span></div>
+    </div>
+    <div class="xi-prog" data-off="1.6" data-anim="fade" data-d="0.4"><i class="xi-fill"></i><i class="xi-fill xi-fill2"></i></div>
+    <div class="xi-cnt" data-off="1.7" data-anim="fade" data-d="0.4"><span class="xi-n">0</span><span>/</span><span class="xi-tot">4</span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  function lvl(t, st) { var v = st[0][1]; for (var i = 1; i < st.length; i++) v += (st[i][1] - v) * MK.ease.inOut2(MK.prog(t, st[i][0], 0.35)); return v; }
+  var rows = [].slice.call(root.querySelectorAll('.xi-row')), N = rows.length;
+  var keys = ['T1', 'T2', 'T3', 'T4'].slice(0, N);
+  var ALL = T.ALL !== undefined ? T.ALL : T[keys[N - 1]] + 2.5;
+  root.querySelector('.xi-tot').textContent = N;
+  // 少於 4 項時卡片跟著變矮、在內容區垂直置中，進度條貼著最後一項下面（不留一大塊空白）
+  if (N < 4) {
+    var lh = N * 104 + (N - 1) * 22, pt = 50 + lh + 64, ch = pt + 104, card = root.querySelector('.xi-card');
+    card.style.height = ch + 'px'; card.style.top = Math.round(200 + (730 - ch) / 2) + 'px';
+    root.querySelector('.xi-prog').style.top = pt + 'px'; root.querySelector('.xi-cnt').style.top = (pt - 30) + 'px';
+  }
+  var nEl = root.querySelector('.xi-n'), cnt = root.querySelector('.xi-cnt'), fills = root.querySelectorAll('.xi-fill');
+  MK.chars('.xi-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  rows.forEach(function (r, i) {
+    var a = T[keys[i]];
+    var s0 = i === 0 ? T.T0 + 1.6 : T[keys[i - 1]];          // 這一列開始轉圈的時間（上一列完成時）
+    var nx = i + 1 < N ? T[keys[i + 1]] : ALL;
+    var spin = r.querySelector('.xi-spin'), wait = r.querySelector('.xi-wait'), bg = r.querySelector('.xi-bg');
+    // 講到那一項：圈圈停下、換成打勾，結果逐字跳出
+    MK.draw(r.querySelector('.xi-done'), a, { dur: 0.45, stagger: 0.12 });
+    MK.chars(r.querySelector('.xi-res'), a + 0.15, { mode: 'rise', stagger: 0.045 });
+    MK.frame(function (t) {
+      // 轉圈是「等待中」的狀態，角度只由 t 決定
+      var on = t >= s0 && t < a + 0.15;
+      spin.style.opacity = on ? Math.min(MK.prog(t, s0, 0.2), 1 - MK.prog(t, a, 0.15)).toFixed(3) : '0';
+      spin.style.transform = 'rotate(' + ((t - s0) * 400).toFixed(1) + 'deg)';
+      wait.style.opacity = t < a ? '1' : (1 - MK.prog(t, a, 0.15)).toFixed(3);
+      bg.style.opacity = Math.min(MK.prog(t, s0, 0.3), 1 - MK.prog(t, a, 0.3)).toFixed(3);
+      r.style.filter = 'opacity(' + lvl(t, [[0, 1], [a + 0.3, 0.7], [ALL, 1]]).toFixed(3) + ')';
+    });
+  });
+  MK.frame(function (t) {
+    var n = 0, st = [[0, 0]];
+    keys.forEach(function (k, i) { if (t >= T[k] + 0.3) n = i + 1; st.push([T[k] + 0.3, (i + 1) / N]); });
+    nEl.textContent = n;
+    fills[0].style.transform = 'scaleX(' + lvl(t, st).toFixed(4) + ')';
+    fills[1].style.transform = 'scaleX(1)';
+    fills[1].style.opacity = MK.prog(t, ALL, 0.6).toFixed(3);
+    cnt.classList.toggle('xi-ok', t >= ALL);
+  });
+  MK.beat('.xi-cnt', ALL, { scale: 1.12 });
+});
+</script>
+</div>

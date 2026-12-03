@@ -1,0 +1,68 @@
+<!--
+{
+ "id": "fx-15",
+ "name": "直書三層",
+ "group": "fx",
+ "family": "FLOW",
+ "layout": "full",
+ "when": "有層次感、帶點東方味的段落標題：主題字直書排成前、中、後三層往上流動，前景大字快、中景藍字中速、背景灰字慢，看起來有景深（例：深度工作）",
+ "avoid": "要相鄰欄一上一下對流的感覺改用 fx-10；語氣輕快或要衝擊感時改用 fx-06 或 fx-04；要看清楚一句完整的話改用 t-15-quote-full；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["主題字 ≤ 6 字", "整段 3–4 秒（每 4 秒循環一輪，可以更長）", "一段講解最多一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "這一章要談的是深度工作", "t": 0.3}
+ ],
+ "duration": 4.0,
+ "slots": {"主題字": "深度工作"},
+ "slot_limits": {"主題字": 6},
+ "source": "fx/effects/fx-15-parallax-columns",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="fx-15">
+<style>
+.mk-item[data-item="fx-15"] .f15-src{display:none}
+.mk-item[data-item="fx-15"] .f15-col{position:absolute;top:0;line-height:1}
+.mk-item[data-item="fx-15"] .f15-u{display:block;writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;text-align:center}
+.mk-item[data-item="fx-15"] .f15-back{color:var(--n);font-weight:700}
+.mk-item[data-item="fx-15"] .f15-mid{color:var(--mark);font-weight:900}
+.mk-item[data-item="fx-15"] .f15-front{color:var(--ink);font-weight:900}
+</style>
+  <span class="f15-src" data-slot="主題字">深度工作</span>
+  <div class="f15-flow" data-mk-flow><div class="f15-far" data-mk-dim="景深的後面兩層（暗灰、深藍）刻意壓暗做出遠近，前景白字才是要讀的字"></div><div class="f15-near"></div></div>
+<script>
+MK.scene(function (T, root) {
+  // 三層直書欄同時往上流：背景（暗灰、9 欄、慢）→ 中景（深藍、5 欄、中速）→ 前景（白、3 欄、快、最大），速度差做出景深。
+  // 每 4 秒每欄剛好走整數個「主題字・」，示範重播時頭尾一樣。
+  var txt = root.querySelector('.f15-src').textContent.replace(/\s+/g, '') + '・';
+  var n0 = Array.from(txt).length;
+  var flow = root.querySelector('.f15-flow');
+  var P = 4, H = 1080;
+  var k = Math.min(1, 1700 / (300 * n0));
+  var LAYERS = [
+    { cls: 'f15-back', fs: 100, n: 9, v: 100 },
+    { cls: 'f15-mid', fs: 170, n: 5, v: 220 },
+    { cls: 'f15-front', fs: 300, n: 3, v: 440 }
+  ];
+  var cols = [];
+  LAYERS.forEach(function (L, li) {
+    var fs = Math.max(48, Math.round(L.fs * k)), U = fs * n0;
+    var per = Math.max(1, Math.round(L.v * P / U)) * U;
+    var cnt = Math.ceil((H + per) / U) + 2;
+    for (var c = 0; c < L.n; c++) {
+      var col = document.createElement('div');
+      col.className = 'f15-col ' + L.cls;
+      col.style.cssText = 'width:' + fs + 'px;font-size:' + fs + 'px;left:' + Math.round((c + 0.5) * 1920 / L.n - fs / 2 + (li === 1 ? 96 : 0)) + 'px';
+      for (var j = 0; j < cnt; j++) {
+        var u = document.createElement('span'); u.className = 'f15-u'; u.style.height = U + 'px'; u.style.width = fs + 'px'; u.textContent = txt; col.appendChild(u);
+      }
+      (li < 2 ? root.querySelector('.f15-far') : root.querySelector('.f15-near')).appendChild(col);
+      cols.push({ el: col, per: per, ph: -(((c * 0.29) + li * 0.17) % 1) * U });
+    }
+  });
+  MK.frame(function (t) {
+    var u = (t - T.T0) / P, f = u - Math.floor(u);
+    cols.forEach(function (c) { c.el.style.transform = 'translateY(' + (c.ph - f * c.per).toFixed(2) + 'px)'; });
+  });
+});
+</script>
+</div>

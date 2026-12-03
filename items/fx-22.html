@@ -1,0 +1,73 @@
+<!--
+{
+ "id": "fx-22",
+ "name": "軌道環繞",
+ "group": "fx",
+ "family": "DEPTH",
+ "layout": "full",
+ "when": "介紹一個方法、一門課或一個系統的名字：名字放在中間的藍色圓上，同樣的字沿著斜斜的橢圓軌道繞著它轉，轉到前面變大、轉到後面變小被圓擋住（例：卡片盒筆記、知識複利）",
+ "avoid": "名字超過 5 字改用 fx-24；要強調一句結論、口號改用 fx-03；要列三四個詞輪流出現改用 fx-23；一段講解最多用一兩張字卡動態，其餘改用解說板",
+ "limits": ["名字 ≤ 5 字", "建議 3–5 秒", "一段講解最多用一兩張字卡動態"],
+ "binds": [
+  {"key": "T1", "say": "這套方法叫做卡片盒筆記", "t": 0.5}
+ ],
+ "duration": 4.2,
+ "slots": {"名字": "卡片盒筆記"},
+ "slot_limits": {"名字": 5},
+ "source": "fx/effects/fx-22-text-orbit",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "中間圓彈出時一聲輕的 pop"
+}
+-->
+<div class="mk-item" data-item="fx-22">
+<style>
+.mk-item[data-item="fx-22"] .f22-svg{position:absolute;left:240px;top:320px;width:1440px;height:440px;overflow:visible}
+.mk-item[data-item="fx-22"] .f22-ell{fill:none;stroke:var(--g);stroke-width:3;stroke-dasharray:18 14;opacity:.5}
+.mk-item[data-item="fx-22"] .f22-orb{position:absolute;left:0;top:0;width:0;height:0}
+.mk-item[data-item="fx-22"] .f22-core{position:absolute;left:770px;top:350px;width:380px;height:380px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.mk-item[data-item="fx-22"] .f22-core-t{color:#fff;font-weight:900;font-size:64px;line-height:1;white-space:nowrap}
+.mk-item[data-item="fx-22"] .f22-it{position:absolute;left:960px;top:540px;font-size:120px;font-weight:900;line-height:1;color:var(--ink);white-space:nowrap}
+</style>
+  <svg class="f22-svg" viewBox="240 320 1440 440"><ellipse class="f22-ell" cx="960" cy="540" rx="690" ry="170" transform="rotate(-8 960 540)"/></svg>
+  <div class="f22-orb" data-overlap="ok">
+    <div class="f22-core" data-bind="T1" data-off="-0.1" data-anim="pop" data-d="0.45"><span class="f22-core-t" data-slot="名字">卡片盒筆記</span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 中間藍色圓放名字；名字拆成單字（重複到至少 8 個）沿著微傾的虛線橢圓繞一圈 4 秒：
+  // 轉到前面放大、全亮、壓在圓上；轉到後面縮小、變淡、躲到圓後面。虛線本身也跟著流動
+  var orb = root.querySelector('.f22-orb');
+  var ell = root.querySelector('.f22-ell');
+  var core = root.querySelector('.f22-core-t');
+  var txt = core.textContent.replace(/\s+/g, '');
+  if (core.offsetWidth > 320) core.style.fontSize = Math.floor(64 * 320 / core.offsetWidth) + 'px';
+  var base = Array.from(txt);
+  var chars = [];
+  while (chars.length < 8) chars = chars.concat(base);
+  var N = chars.length, RX = 690, RY = 170, TILT = -8 * Math.PI / 180, P = 4;
+  var items = chars.map(function (ch) {
+    var e = document.createElement('div');
+    e.className = 'f22-it';
+    e.textContent = ch;
+    orb.appendChild(e);
+    return e;
+  });
+  MK.frame(function (t) {
+    var f = (t - T.T0) / P;
+    ell.style.strokeDashoffset = (-32 * 18 * f).toFixed(2);
+    items.forEach(function (e, i) {
+      var a = (f + i / N) * Math.PI * 2;
+      var ex = RX * Math.cos(a), ey = RY * Math.sin(a);
+      var x = ex * Math.cos(TILT) - ey * Math.sin(TILT);
+      var y = ex * Math.sin(TILT) + ey * Math.cos(TILT);
+      var d = Math.sin(a);                 // +1 最前、-1 最後
+      var s = 0.95 + 0.4 * d;
+      e.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) translate(-50%,-50%) scale(' + s.toFixed(3) + ')';
+      e.style.opacity = (0.3 + 0.7 * (d + 1) / 2).toFixed(3);
+      e.style.color = d > 0 ? 'var(--ink)' : 'var(--g)';
+      e.style.zIndex = d > 0 ? 3 : 1;
+    });
+  });
+});
+</script>
+</div>

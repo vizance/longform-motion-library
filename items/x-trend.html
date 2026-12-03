@@ -1,0 +1,125 @@
+<!--
+{
+ "id": "x-trend",
+ "name": "長條趨勢",
+ "group": "scene",
+ "family": "數字",
+ "layout": "board",
+ "when": "同一個量在 3–6 個時間點的變化，最後點出現在的值（電子報 1 月只有 120 人，開始寫週報後，12 月到 9000 人）",
+ "avoid": "只有一兩個數字改用 x-numbers；不是同一個量在比改用 x-versus 或 t-04d-table；數字小、一格一格數得出來改用 x-trend-blocks；在比誰最多改用 x-rank；超過 6 個時間點改用 t-04d-table",
+ "limits": ["3–6 根長條", "標題 ≤ 10 字", "時間標籤 ≤ 4 字（例 12 月）", "數字 ≤ 999999", "單位 ≤ 3 字", "轉折標註 ≤ 6 字（可不寫）", "結論 ≤ 8 字（可不寫）", "第一個值離開頭 ≥ 1.5 秒", "第一個值到轉折 ≥ 3.1 秒、轉折到最後的值 ≥ 3.6 秒（沒有轉折時第一個值到最後的值 ≥ 4.3 秒）", "最後一拍後 ≥ 4.6 秒"],
+ "binds": [
+  {"key": "T1", "say": "電子報一月只有 120 個人訂閱", "t": 1.5},
+  {"key": "TN", "say": "九月我開始寫每週週報", "t": 4.6},
+  {"key": "T2", "say": "到了十二月已經有 9000 人", "t": 8.2},
+  {"key": "T3", "say": "一年翻了 75 倍", "t": 10.7}
+ ],
+ "duration": 15.3,
+ "slots": {
+  "標題": "電子報訂閱人數",
+  "單位": "人",
+  "時間1": "1 月", "數值1": "120",
+  "時間2": "3 月", "數值2": "400",
+  "時間3": "6 月", "數值3": "1500",
+  "時間4": "9 月", "數值4": "4200",
+  "時間5": "12 月", "數值5": "9000",
+  "轉折": "開始寫週報",
+  "結論": "一年翻 75 倍"
+ },
+ "slot_limits": {"標題": 10, "單位": 3, "時間1": 4, "數值1": 6, "時間2": 4, "數值2": 6, "時間3": 4, "數值3": 6, "時間4": 4, "數值4": 6, "時間5": 4, "數值5": 6, "轉折": 6, "結論": 8},
+ "needs": "長條幾根就寫幾組時間和數值（3–6 組），多的請 AI 刪掉或照樣多加；轉折標註從第幾根開始，請 AI 改那一根的「轉折從這裡開始」；不需要轉折或結論時，請 AI 刪掉那一段",
+ "source": "custom/x-trend",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "最後的值落定一聲 impact；結論膠囊一聲 impact（可不用）"
+}
+-->
+<div class="mk-item" data-item="x-trend">
+<style>
+.mk-item[data-item="x-trend"] .xtr-lab{left:80px;top:108px}
+.mk-item[data-item="x-trend"] .xtr-wire{left:80px;top:200px;width:1260px;height:730px}
+.mk-item[data-item="x-trend"] .xtr-base{stroke:var(--ink2);stroke-width:3;fill:none}
+.mk-item[data-item="x-trend"] .xtr-line{stroke:var(--g);stroke-width:5;fill:none}
+.mk-item[data-item="x-trend"] .xtr-note{left:0;top:300px;height:520px;background:var(--gt);border-left:4px dashed var(--g)}
+.mk-item[data-item="x-trend"] .xtr-nt{position:absolute;left:24px;top:22px;font-size:30px;font-weight:700;white-space:nowrap;color:var(--m)}
+.mk-item[data-item="x-trend"] .xtr-bars{position:absolute;left:0;top:0;width:0;height:0}
+.mk-item[data-item="x-trend"] .xtr-bar{position:absolute;top:340px;width:110px;height:480px}
+.mk-item[data-item="x-trend"] .xtr-fill{position:absolute;left:0;right:0;bottom:0;background:var(--sk);transform-origin:center bottom}
+.mk-item[data-item="x-trend"] .xtr-fill i{position:absolute;inset:0;background:var(--grad);opacity:0}
+.mk-item[data-item="x-trend"] .xtr-tl{position:absolute;top:836px;width:160px;margin-left:-25px;text-align:center;font-size:30px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.mk-item[data-item="x-trend"] .xtr-end{position:absolute;width:0;height:0}
+.mk-item[data-item="x-trend"] .xtr-end b{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px rgba(139,182,252,.35),0 0 20px 6px var(--g)}
+.mk-item[data-item="x-trend"] .xtr-tip{left:1060px;top:250px;width:270px;height:150px;background:var(--card);box-shadow:inset 0 0 0 2px var(--g);display:flex;flex-direction:column;justify-content:center;padding:0 28px}
+.mk-item[data-item="x-trend"] .xtr-tk{font-family:"DIN Condensed",sans-serif;font-weight:700;font-size:26px;letter-spacing:5px;color:var(--m);line-height:1}
+.mk-item[data-item="x-trend"] .xtr-tv{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.mk-item[data-item="x-trend"] .xtr-num{display:inline-block;font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;font-size:88px;line-height:1;padding-top:8px;transform-origin:30% 70%}
+.mk-item[data-item="x-trend"] .xtr-unit{display:inline-block;font-size:36px;font-weight:700}
+.mk-item[data-item="x-trend"] .xtr-pill{left:1060px;top:430px;font-size:32px;height:64px;padding:0 28px}
+</style>
+  <div class="label xtr-lab" data-off="0" data-anim="up" data-d="0.5"><span class="k">TREND</span><span class="xtr-title" data-slot="標題">電子報訂閱人數</span></div>
+  <div class="mk-abs xtr-note" data-overlap="ok"><span class="xtr-nt" data-slot="轉折">開始寫週報</span></div>
+  <div class="xtr-bars">
+    <div class="mk-abs xtr-bar"><div class="xtr-fill"><i></i></div><span class="xtr-v" data-slot="數值1">120</span></div>
+    <div class="mk-abs xtr-bar"><div class="xtr-fill"><i></i></div><span class="xtr-v" data-slot="數值2">400</span></div>
+    <div class="mk-abs xtr-bar"><div class="xtr-fill"><i></i></div><span class="xtr-v" data-slot="數值3">1500</span></div>
+    <div class="mk-abs xtr-bar" data-note="轉折從這裡開始"><div class="xtr-fill"><i></i></div><span class="xtr-v" data-slot="數值4">4200</span></div>
+    <div class="mk-abs xtr-bar"><div class="xtr-fill"><i></i></div><span class="xtr-v" data-slot="數值5">9000</span></div>
+  </div>
+  <div class="xtr-tls">
+    <span class="xtr-tl" data-slot="時間1">1 月</span><span class="xtr-tl" data-slot="時間2">3 月</span><span class="xtr-tl" data-slot="時間3">6 月</span><span class="xtr-tl" data-slot="時間4">9 月</span><span class="xtr-tl" data-slot="時間5">12 月</span>
+  </div>
+  <svg class="mk-wire xtr-wire" viewBox="80 200 1260 730">
+    <path class="xtr-base" d="M120 820 H1010"/>
+    <path class="xtr-line"/>
+  </svg>
+  <div class="xtr-end"><b></b></div>
+  <div class="mk-abs xtr-tip" data-bind="T2" data-off="-1.2" data-anim="pop" data-d="0.4"><span class="xtr-tk">NOW</span><span class="xtr-tv"><span class="xtr-num">0</span><span class="xtr-unit" data-slot="單位">人</span></span></div>
+  <span class="mk-cap mk-g xtr-pill" data-bind="T3" data-off="0" data-anim="pop" data-d="0.4"><span class="xtr-pt" data-slot="結論">一年翻 75 倍</span></span>
+<script>
+MK.scene(function (T, root) {
+  var bars = [].slice.call(root.querySelectorAll('.xtr-bar')), tls = [].slice.call(root.querySelectorAll('.xtr-tl'));
+  var n = bars.length, vals = bars.map(function (b) { return parseFloat(b.querySelector('.xtr-v').textContent) || 0; });
+  var max = Math.max.apply(null, vals) || 1;
+  var X0 = 130, W = 870, slot = W / n, bw = Math.min(120, slot * 0.6), H = 480, BASE = 820;
+  var cx = bars.map(function (b, i) { return X0 + slot * (i + 0.5); });
+  bars.forEach(function (b, i) {
+    b.style.left = (cx[i] - bw / 2) + 'px'; b.style.width = bw + 'px';
+    b.querySelector('.xtr-v').style.display = 'none';
+    b.querySelector('.xtr-fill').style.height = Math.max(4, H * vals[i] / max) + 'px';
+    if (tls[i]) { tls[i].style.left = (cx[i] - 80) + 'px'; tls[i].style.marginLeft = '0'; }
+  });
+  // 趨勢線穿過每根長條頂端
+  var tops = cx.map(function (x, i) { return [x, BASE - Math.max(4, H * vals[i] / max)]; });
+  root.querySelector('.xtr-line').setAttribute('d', 'M' + tops.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L'));
+  var end = root.querySelector('.xtr-end'); end.style.left = tops[n - 1][0] + 'px'; end.style.top = tops[n - 1][1] + 'px';
+  // 轉折區段：從標了「轉折從這裡開始」的那根到最右邊
+  var ni = bars.findIndex(function (b) { return b.hasAttribute('data-note'); }), note = root.querySelector('.xtr-note');
+  if (ni < 0 || T.TN === undefined) note.style.display = 'none';
+  else { note.style.left = (cx[ni] - slot / 2) + 'px'; note.style.width = (X0 + W - (cx[ni] - slot / 2)) + 'px'; }
+  var hasT3 = T.T3 !== undefined && root.querySelector('.xtr-pill');
+  var bal = Math.min((hasT3 ? T.T3 : T.T2) + 2.0, T.END - 1.6);
+  MK.chars('.xtr-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  // 第一個值：基線描出、時間標籤落下，長條每 0.3 秒長一根
+  MK.draw('.xtr-base', T.T1, { dur: 0.5 });
+  tls.forEach(function (l, i) { MK.chars(l, T.T1 + 0.1 + i * 0.12, { mode: 'drop' }); });
+  bars.forEach(function (b, i) { MK.grow(b.querySelector('.xtr-fill'), T.T1 + 0.2 + i * 0.3, { axis: 'y', dur: 0.5 }); });
+  if (ni >= 0 && T.TN !== undefined) {
+    MK.wipe(note, T.TN, { dir: 'right', dur: 0.5 });
+    MK.chars('.xtr-nt', T.TN + 0.4, { mode: 'rise', stagger: 0.04 });
+  }
+  // 最後的值：提示框提早 1.2 秒彈出開始數，趨勢線同時描過去，端點到點前 0.2 秒彈出
+  MK.count('.xtr-num', T.T2 - 1.2, { from: 0, to: vals[n - 1], dur: 1.2, comma: true });
+  MK.chars('.xtr-unit', T.T2 - 1.05, { mode: 'drop' });
+  MK.draw('.xtr-line', T.T2 - 1.2, { dur: 1.0 });
+  MK.beat('.xtr-num', T.T2, { scale: 1.12 });
+  MK.mark('.xtr-unit', T.T2 + 0.1);
+  if (hasT3) { MK.chars('.xtr-pt', T.T3 + 0.12, { mode: 'drop', stagger: 0.04 }); MK.dim('.xtr-tip', T.T3, { to: 0.6, back: bal }); }
+  var lastI = bars[n - 1].querySelector('.xtr-fill i'), endB = end.querySelector('b');
+  MK.frame(function (t) {
+    lastI.style.opacity = MK.prog(t, T.T2, 0.3).toFixed(3);                 // 最後一根換主色
+    var p = MK.prog(t, T.T2 - 0.2, 0.3), r = t >= T.T2 && t < T.T2 + 0.6 ? MK.prog(t, T.T2, 0.6) : 0;
+    endB.style.opacity = (t >= T.T2 - 0.2 ? Math.min(1, p * 2) : 0).toFixed(3);
+    endB.style.transform = 'scale(' + (0.4 + 0.6 * MK.ease.back(p) + 0.5 * Math.sin(Math.PI * r)).toFixed(4) + ')';
+  });
+});
+</script>
+</div>

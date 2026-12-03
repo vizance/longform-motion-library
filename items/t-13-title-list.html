@@ -1,0 +1,90 @@
+<!--
+{
+ "id": "t-13-title-list",
+ "name": "標題條列",
+ "group": "template",
+ "family": "條列",
+ "layout": "th",
+ "when": "朱騏對鏡頭講 2–4 個並列的條目：標題固定在卡片上方，條目跟著講解一條換一條，同時只看一條（字卡在人頭畫面左下）",
+ "avoid": "要同時看到全部條目改用 t-04a-list 或 t-03-side-panel；條目有先後順序改用 t-08-steps；只是點名幾個短詞改用 t-12-keywords",
+ "limits": ["標題 ≤ 10 字", "2–4 條，每條 ≤ 16 字（最多兩行）", "條目寫成「詞：說明」時，冒號前面會變藍色", "每條相隔 ≥ 2.4 秒、至少停 1.5 秒"],
+ "binds": [
+  {"key": "I1", "say": "第一關是讀得懂，一張卡只寫一件事", "t": 0.4},
+  {"key": "I2", "say": "第二關是找得到，標題要寫成一句結論", "t": 2.8},
+  {"key": "I3", "say": "第三關是用得上，每張卡都連到一篇要寫的文章", "t": 5.2},
+  {"key": "I4", "say": "最後一關是寫得出，攢夠十張就寫成一篇", "t": 7.6}
+ ],
+ "duration": 10.2,
+ "slots": {
+  "標題": "好筆記的四道關",
+  "條目1": "讀得懂：一張卡只寫一件事",
+  "條目2": "找得到：標題寫成一句結論",
+  "條目3": "用得上：連到一篇要寫的文",
+  "條目4": "寫得出：攢夠十張就寫一篇"
+ },
+ "slot_limits": {"標題": 10, "條目1": 16, "條目2": 16, "條目3": 16, "條目4": 16},
+ "needs": "只要 2 或 3 條時，請 AI 刪掉多的條目（標題列右邊的計數會自動跟著變）；四個圖示是眼睛、放大鏡、靶心、筆",
+ "source": "scenes/13-title-list",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）"
+}
+-->
+<div class="mk-item" data-item="t-13-title-list">
+<style>
+.mk-item[data-item="t-13-title-list"] .l13-wrap{position:absolute;left:80px;bottom:180px;width:580px}
+.mk-item[data-item="t-13-title-list"] .l13-card{position:relative;width:580px;height:268px;background:rgba(22,25,31,.95);box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
+.mk-item[data-item="t-13-title-list"] .l13-bar{position:absolute;left:0;right:0;top:0;height:84px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+.mk-item[data-item="t-13-title-list"] .l13-ti{font-size:42px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="t-13-title-list"] .l13-no{font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;font-size:36px;letter-spacing:2px;padding-top:6px;white-space:nowrap}
+.mk-item[data-item="t-13-title-list"] .l13-it{position:absolute;left:32px;right:32px;top:84px;bottom:0;display:flex;align-items:center;gap:24px}
+.mk-item[data-item="t-13-title-list"] .l13-bd{width:72px;height:72px;flex:none;color:var(--g);box-shadow:inset 0 0 0 3px var(--g);display:flex;align-items:center;justify-content:center;font-size:40px}
+.mk-item[data-item="t-13-title-list"] .l13-tx{font-size:40px;font-weight:700;line-height:1.38;color:var(--ink)}
+.mk-item[data-item="t-13-title-list"] .l13-tx .l13-hd{color:var(--g);font-weight:900}
+.mk-item[data-item="t-13-title-list"] .l13-tx .l13-seg{display:inline-block;max-width:100%}
+</style>
+  <div class="l13-wrap">
+    <div class="l13-card" data-off="0" data-anim="left" data-d="0.55">
+      <div class="l13-bar"><span class="l13-ti" data-slot="標題">好筆記的四道關</span><span class="l13-no">1 / 4</span></div>
+      <div class="l13-it"><div class="l13-bd"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="l13-tx" data-slot="條目1">讀得懂：一張卡只寫一件事</div></div>
+      <div class="l13-it"><div class="l13-bd"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></svg></div><div class="l13-tx" data-slot="條目2">找得到：標題寫成一句結論</div></div>
+      <div class="l13-it"><div class="l13-bd"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></div><div class="l13-tx" data-slot="條目3">用得上：連到一篇要寫的文</div></div>
+      <div class="l13-it"><div class="l13-bd"><svg class="i" viewBox="0 0 24 24"><path d="M15.5 4l4.5 4.5L8.5 20H4v-4.5z"/><path d="M13 6.5l4.5 4.5"/></svg></div><div class="l13-tx" data-slot="條目4">寫得出：攢夠十張就寫一篇</div></div>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var its = [].slice.call(root.querySelectorAll('.l13-it')), n = its.length;
+  var keys = ['I1', 'I2', 'I3', 'I4'], no = root.querySelector('.l13-no');
+  // 條目寫成「詞：說明」時，冒號前面（含冒號）變藍色粗體，說明另起一段（只在這裡斷行）
+  its.forEach(function (it) {
+    var tx = it.querySelector('.l13-tx'), s = tx.textContent, k = s.indexOf('：');
+    if (k > 0 && k < s.length - 1) {
+      tx.textContent = '';
+      var a = document.createElement('span'); a.className = 'l13-seg l13-hd'; a.textContent = s.slice(0, k + 1);
+      var b = document.createElement('span'); b.className = 'l13-seg'; b.textContent = s.slice(k + 1);
+      tx.appendChild(a); tx.appendChild(b);
+    }
+  });
+  // 外殼：卡片由左往右擦開 → 標題逐字從板子下緣浮上來
+  MK.wipe('.l13-card', T.T0, { dir: 'right', dur: 0.55 });
+  MK.chars('.l13-ti', T.T0 + 0.2, { mode: 'rise', stagger: 0.03 });
+  // 換條：舊的往左 40px 退掉、新的從右邊 40px 進來（舊的 0.3 秒退掉，新的晚 0.15 秒進來，兩條不疊字），圖示接著描出來
+  its.forEach(function (it, i) {
+    var tin = T[keys[i]], tout = i < n - 1 ? T[keys[i + 1]] : 1e9;
+    MK.draw(it.querySelector('svg'), tin + 0.15, { dur: 0.7, stagger: 0.12 });
+    MK.frame(function (t) {
+      var d0 = i ? 0.15 : 0, a = MK.ease.out3(MK.prog(t, tin + d0, 0.45)), b = MK.ease.in2(MK.prog(t, tout, 0.3));
+      var oa = MK.ease.out2(MK.prog(t, tin + d0, 0.3)), ob = MK.prog(t, tout, 0.22);
+      it.style.opacity = (t < tin ? 0 : oa * (1 - ob)).toFixed(4);
+      it.style.transform = 'translateX(' + ((1 - a) * 40 - b * 40).toFixed(2) + 'px)';
+    });
+  });
+  // 標題列右邊的計數：講到第幾條就顯示第幾條
+  MK.frame(function (t) {
+    var c = 1; for (var i = 1; i < n; i++) if (t >= T[keys[i]]) c = i + 1;
+    no.textContent = c + ' / ' + n;
+  });
+  // 段尾：整張卡向左擦掉
+  MK.wipe('.l13-wrap', T.T0 - 1, { dir: 'right', dur: 0.01, out: T.END - 0.65, outDur: 0.3 });
+});
+</script>
+</div>

@@ -1,0 +1,97 @@
+<!--
+{
+ "id": "x-checklist",
+ "name": "打勾完成清單",
+ "group": "scene",
+ "family": "清單",
+ "layout": "board",
+ "when": "一組要確認、要完成的事，2–4 項，講到一項勾一項，進度跟著走（例：開課前要確認名單、寄講義、測設備、準備開場）",
+ "avoid": "回顧講過的重點改用 t-11-summary；有先後的流程改用 x-process；講警告、踩坑改用 x-warnings；交給 AI 或工具跑、每項有結果改用 x-checklist-ai；超過 4 項改用 t-04a-list",
+ "limits": ["2–4 項", "標題 ≤ 10 字", "每項 ≤ 14 字（動詞放前面）", "第 1 項離開頭 ≥ 2.2 秒", "每項相隔 ≥ 2.5 秒", "「全部好了」那句後 ≥ 2.6 秒"],
+ "binds": [
+  {"key": "T1", "say": "開課前先確認報名名單", "t": 2.2},
+  {"key": "T2", "say": "接著寄出課前講義", "t": 4.7},
+  {"key": "T3", "say": "前一天一定要測試直播設備", "t": 7.2},
+  {"key": "T4", "say": "最後準備一個開場故事", "t": 9.7},
+  {"key": "ALL", "say": "這四件事都好了，就可以安心上課", "t": 12.2}
+ ],
+ "duration": 14.8,
+ "slots": {"標題": "開課前的準備", "項目1": "確認報名名單", "項目2": "寄出課前講義", "項目3": "測試直播設備", "項目4": "準備開場故事"},
+ "slot_limits": {"標題": 10, "項目1": 14, "項目2": 14, "項目3": 14, "項目4": 14},
+ "needs": "只要 2 或 3 項時，跟 AI 說「只要幾項」，套用時會自動拿掉多的列，進度的總數會自動跟著變；沒有「全部好了」那句時，最後一項講完 2.5 秒自動收",
+ "rows": {"min": 2, "max": 4, "binds": ["T1", "T2", "T3", "T4"]},
+ "source": "custom/x-checklist",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "「全部好了」進度條換完成色時一聲 success"
+}
+-->
+<div class="mk-item" data-item="x-checklist">
+<style>
+.mk-item[data-item="x-checklist"] .xl-lab{left:80px;top:108px}
+.mk-item[data-item="x-checklist"] .xl-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="x-checklist"] .xl-list{position:absolute;left:60px;right:60px;top:50px;display:flex;flex-direction:column;gap:22px}
+.mk-item[data-item="x-checklist"] .xl-row{position:relative;height:104px;display:flex;align-items:center;gap:36px;padding:0 30px;border-bottom:2px solid var(--rule)}
+.mk-item[data-item="x-checklist"] .xl-bg{position:absolute;inset:0;background:var(--gt);opacity:0}
+.mk-item[data-item="x-checklist"] .xl-box{position:relative;font-size:64px;color:var(--g);flex:none;stroke-width:2}
+.mk-item[data-item="x-checklist"] .xl-box .xl-sq{stroke:var(--sk)}
+.mk-item[data-item="x-checklist"] .xl-tx{position:relative;font-size:48px;font-weight:700;white-space:nowrap}
+.mk-item[data-item="x-checklist"] .xl-prog{position:absolute;left:60px;width:900px;top:596px;height:26px;background:var(--row)}
+.mk-item[data-item="x-checklist"] .xl-fill{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--mark);transform-origin:left center;transform:scaleX(0)}
+.mk-item[data-item="x-checklist"] .xl-fill2{background:var(--gradt);opacity:0}
+.mk-item[data-item="x-checklist"] .xl-cnt{position:absolute;left:1000px;top:566px;width:200px;display:flex;align-items:baseline;justify-content:flex-end;gap:10px;font-family:"DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:700;font-size:72px;line-height:1;color:var(--ink2)}
+.mk-item[data-item="x-checklist"] .xl-cnt .xl-n{color:var(--ink)}
+.mk-item[data-item="x-checklist"] .xl-cnt.xl-done .xl-n{color:var(--g)}
+</style>
+  <div class="label xl-lab" data-off="0.2" data-anim="up"><span class="k">CHECKLIST</span><span class="xl-title" data-slot="標題">開課前的準備</span></div>
+  <div class="card xl-card" data-off="0" data-anim="up" data-d="0.5">
+    <div class="xl-list">
+      <div class="xl-row" data-row="1"><i class="xl-bg"></i><svg class="i xl-box" viewBox="0 0 24 24"><path class="xl-sq" d="M3 3h18v18H3z"/><path class="xl-ck" d="m6.5 12.5 3.5 3.5 7.5-8.5"/></svg><span class="xl-tx" data-slot="項目1">確認報名名單</span></div>
+      <div class="xl-row" data-row="2"><i class="xl-bg"></i><svg class="i xl-box" viewBox="0 0 24 24"><path class="xl-sq" d="M3 3h18v18H3z"/><path class="xl-ck" d="m6.5 12.5 3.5 3.5 7.5-8.5"/></svg><span class="xl-tx" data-slot="項目2">寄出課前講義</span></div>
+      <div class="xl-row" data-row="3"><i class="xl-bg"></i><svg class="i xl-box" viewBox="0 0 24 24"><path class="xl-sq" d="M3 3h18v18H3z"/><path class="xl-ck" d="m6.5 12.5 3.5 3.5 7.5-8.5"/></svg><span class="xl-tx" data-slot="項目3">測試直播設備</span></div>
+      <div class="xl-row" data-row="4"><i class="xl-bg"></i><svg class="i xl-box" viewBox="0 0 24 24"><path class="xl-sq" d="M3 3h18v18H3z"/><path class="xl-ck" d="m6.5 12.5 3.5 3.5 7.5-8.5"/></svg><span class="xl-tx" data-slot="項目4">準備開場故事</span></div>
+    </div>
+    <div class="xl-prog" data-off="1.0" data-anim="fade" data-d="0.4"><i class="xl-fill"></i><i class="xl-fill xl-fill2"></i></div>
+    <div class="xl-cnt" data-off="1.1" data-anim="fade" data-d="0.4"><span class="xl-n">0</span><span>/</span><span class="xl-tot">4</span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  function lvl(t, st) { var v = st[0][1]; for (var i = 1; i < st.length; i++) v += (st[i][1] - v) * MK.ease.inOut2(MK.prog(t, st[i][0], 0.35)); return v; }
+  var rows = [].slice.call(root.querySelectorAll('.xl-row')), N = rows.length;
+  var keys = ['T1', 'T2', 'T3', 'T4'].slice(0, N);
+  var ALL = T.ALL !== undefined ? T.ALL : T[keys[N - 1]] + 2.5;
+  root.querySelector('.xl-tot').textContent = N;
+  // 少於 4 項時卡片跟著變矮、在內容區垂直置中，進度條貼著最後一項下面（不留一大塊空白）
+  if (N < 4) {
+    var lh = N * 104 + (N - 1) * 22, pt = 50 + lh + 64, ch = pt + 104, card = root.querySelector('.xl-card');
+    card.style.height = ch + 'px'; card.style.top = Math.round(200 + (730 - ch) / 2) + 'px';
+    root.querySelector('.xl-prog').style.top = pt + 'px'; root.querySelector('.xl-cnt').style.top = (pt - 30) + 'px';
+  }
+  var nEl = root.querySelector('.xl-n'), cnt = root.querySelector('.xl-cnt');
+  var fills = root.querySelectorAll('.xl-fill');
+  MK.chars('.xl-title', T.T0 + 0.5, { mode: 'rise', stagger: 0.03 });
+  // 空框：卡片一出來（0.45 秒起）每 0.12 秒描一個，開場就看得到整張清單的骨架
+  rows.forEach(function (r, i) {
+    var a = T[keys[i]], nx = i + 1 < N ? T[keys[i + 1]] : ALL;
+    MK.draw(r.querySelector(".xl-sq"), T.T0 + 0.45 + i * 0.12, { dur: 0.45 });
+    // 講到那一項：淡色底、字逐字上浮；0.3 秒後打勾
+    MK.chars(r.querySelector('.xl-tx'), a, { mode: 'rise', stagger: 0.035 });
+    MK.draw(r.querySelector('.xl-ck'), a + 0.3, { dur: 0.4 });
+    var bg = r.querySelector('.xl-bg');
+    MK.frame(function (t) { bg.style.opacity = Math.min(MK.prog(t, a, 0.3), 1 - MK.prog(t, nx, 0.3)).toFixed(3); });
+  });
+  MK.frame(function (t) {
+    // 打勾後 0.3 秒，計數與進度前進一格
+    var n = 0, st = [[0, 0]];
+    keys.forEach(function (k, i) { if (t >= T[k] + 0.3) n = i + 1; st.push([T[k] + 0.3, (i + 1) / N]); });
+    nEl.textContent = n;
+    var k = lvl(t, st);
+    fills[0].style.transform = 'scaleX(' + k.toFixed(4) + ')';
+    // 全部好了：進度條換成完成色、計數變藍
+    fills[1].style.transform = 'scaleX(1)';
+    fills[1].style.opacity = MK.prog(t, ALL, 0.6).toFixed(3);
+    cnt.classList.toggle('xl-done', t >= ALL);
+  });
+  MK.beat('.xl-cnt', ALL, { scale: 1.12 });
+});
+</script>
+</div>

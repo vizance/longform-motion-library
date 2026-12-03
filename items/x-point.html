@@ -1,0 +1,50 @@
+<!--
+{
+ "id": "x-point",
+ "name": "全畫面的一句重點",
+ "group": "scene",
+ "family": "其他",
+ "layout": "board",
+ "when": "前後都是解說板動畫，中間插一兩句重點、提醒、轉折或小結（例：所以記得，先寫完再修），朱騏留在小窗，不用為了一句話切回人頭畫面",
+ "avoid": "朱騏滿版露臉的時候改用 t-07-key-point；有 2 個以上並列的重點改用 x-checklist 或 t-04a-list；整支片最想讓人記住的那個詞改用 x-wordcut",
+ "limits": ["整段 ≥ 4 秒", "小標 ≤ 6 字（選填）", "重點句 ≤ 9 字（用字幕原詞）", "補一句 ≤ 14 字（選填）", "重點那句離開頭 ≥ 1.2 秒", "講完後 ≥ 3 秒"],
+ "binds": [
+  {"key": "T1", "say": "所以記得，先寫完，再回頭修", "t": 1.2}
+ ],
+ "duration": 4.6,
+ "slots": {"小標": "重點", "重點句": "先寫完再修", "補一句": "完成的草稿，才有東西可以改"},
+ "slot_limits": {"小標": 6, "重點句": 9, "補一句": 14},
+ "needs": "中間的大圖示是燈泡；講提醒可以請 AI 換成鈴鐺，講轉場可以換成箭頭。沒有補一句時，請 AI 刪掉最下面那行",
+ "source": "custom/x-point",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "重點句出現時一聲 ding"
+}
+-->
+<div class="mk-item" data-item="x-point">
+<style>
+.mk-item[data-item="x-point"] .xt-card{left:80px;top:200px;width:1260px;height:700px}
+.mk-item[data-item="x-point"] .xt-body{position:absolute;left:60px;right:60px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center}
+.mk-item[data-item="x-point"] .xt-ic{position:relative;width:170px;height:170px;border-radius:50%;background:var(--gt);box-shadow:inset 0 0 0 4px var(--g);display:flex;align-items:center;justify-content:center;color:var(--m)}
+.mk-item[data-item="x-point"] .xt-ic svg.i{font-size:96px}
+.mk-item[data-item="x-point"] .xt-tag{position:relative;height:56px;padding:0 26px;font-size:30px}
+.mk-item[data-item="x-point"] .xt-key{font-size:104px;font-weight:900;line-height:1.15;letter-spacing:4px;white-space:nowrap;color:var(--ink)}
+.mk-item[data-item="x-point"] .xt-sub{font-size:40px;font-weight:700;color:var(--ink2);white-space:nowrap}
+</style>
+  <div class="card xt-card" data-off="0" data-anim="up" data-d="0.5">
+    <div class="xt-body">
+      <div class="xt-ic" data-off="0.45" data-anim="pop" data-d="0.4"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+      <span class="mk-cap mk-g xt-tag" data-off="0.6" data-anim="fade" data-d="0.4" data-slot="小標">重點</span>
+      <div class="xt-key" data-slot="重點句">先寫完再修</div>
+      <div class="xt-sub" data-bind="T1" data-off="0.5" data-anim="up" data-d="0.45" data-slot="補一句">完成的草稿，才有東西可以改</div>
+    </div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  // 開場：主卡長出 → 大圖示彈出、描線 → 小標淡入；講到那句重點：重點句逐字上浮、圖示重拍，0.5 秒後補一句淡入
+  MK.draw('.xt-ic svg', T.T0 + 0.6, { dur: 0.6 });
+  MK.chars('.xt-key', T.T1, { mode: 'rise', stagger: 0.035, dur: 0.5 });
+  MK.beat('.xt-ic', T.T1, { scale: 1.12 });
+  MK.mark('.xt-key', T.T1 + 0.6, { dur: 0.45 });
+});
+</script>
+</div>

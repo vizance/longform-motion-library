@@ -1,0 +1,107 @@
+<!--
+{
+ "id": "x-terminal-code",
+ "name": "程式碼打字",
+ "group": "scene",
+ "family": "介面",
+ "layout": "board",
+ "when": "講一小段程式（6 行以內）在做什麼：程式碼打出來，講到哪件事那幾行亮起來，最後執行印出結果（「先把今天的筆記讀進來，看到開頭寫重點的就存成卡片，最後執行」）",
+ "avoid": "要演指令跑完的過程改用 x-terminal；要講程式改前改後改用 x-code-diff；超過 6 行或要觀眾逐字看懂，請改用螢幕錄影；給 AI 的提示詞改用 x-prompt",
+ "limits": ["1–6 行", "每行 ≤ 34 個字母（中文最好 ≤ 17 字）", "亮起的段落 1–2 段", "結果 ≤ 16 字", "開始介紹到第一段亮起 ≥ 4.2 秒", "兩段亮起、執行之間各相隔 ≥ 2.5 秒", "執行後 ≥ 2.8 秒"],
+ "binds": [
+  {"key": "TYPE", "say": "這段程式只做一件事", "t": 1.6},
+  {"key": "H1", "say": "先把今天的筆記讀進來", "t": 6.0},
+  {"key": "H2", "say": "一行一行看，開頭寫重點的就存成一張卡片", "t": 8.5},
+  {"key": "RUN", "say": "按下執行，八張卡片就存好了", "t": 11.0}
+ ],
+ "duration": 13.8,
+ "slots": {
+  "檔名": "make-cards.py",
+  "第1行": "# 把今天筆記裡的重點存成卡片",
+  "第2行": "notes = read(\"今日筆記.md\")",
+  "第3行": "for line in notes:",
+  "第4行": "    if line.startswith(\"重點\"):",
+  "第5行": "        save_card(line)",
+  "第6行": "print(\"完成\")",
+  "結果": "存好 8 張卡片"
+ },
+ "slot_limits": {"檔名": 16, "第1行": 34, "第2行": 34, "第3行": 34, "第4行": 34, "第5行": 34, "第6行": 34, "結果": 16},
+ "needs": "亮起的段落要對到正確的行：請 AI 照講解改「從第幾行、亮幾行」；少於 6 行時刪掉多的行",
+ "source": "custom/x-terminal-code",
+ "credit": "改作自 Dean Lin auto-edit-workspace（CC BY 4.0）",
+ "sfx": "結果列印出時一顆 success"
+}
+-->
+<div class="mk-item" data-item="x-terminal-code">
+<style>
+.mk-item[data-item="x-terminal-code"] .xk-lab{left:80px;top:108px}
+.mk-item[data-item="x-terminal-code"] .xk-file{margin-left:14px;font-weight:700}
+.mk-item[data-item="x-terminal-code"] .xk-win{left:80px;top:230px;width:1260px;height:640px;background:#0B0D12}
+.mk-item[data-item="x-terminal-code"] .xk-win .mk-win-bar .i{font-size:30px;color:var(--g);margin-left:12px}
+.mk-item[data-item="x-terminal-code"] .xk-mono{font-family:"SF Mono",Menlo,Monaco,Consolas,"Noto Sans Mono CJK TC",monospace}
+.mk-item[data-item="x-terminal-code"] .xk-band{position:absolute;left:0;right:0;height:64px;background:var(--gt);box-shadow:inset 8px 0 0 var(--g)}
+.mk-item[data-item="x-terminal-code"] .xk-nums{position:absolute;left:24px;top:96px;width:52px;text-align:right;font-size:32px;line-height:64px;color:var(--mute)}
+.mk-item[data-item="x-terminal-code"] .xk-code{position:absolute;left:108px;top:96px;font-size:36px;line-height:64px;color:var(--ink)}
+.mk-item[data-item="x-terminal-code"] .xk-code>div{height:64px;white-space:pre}
+.mk-item[data-item="x-terminal-code"] .xk-kw{color:var(--g);font-weight:700}
+.mk-item[data-item="x-terminal-code"] .xk-str{color:var(--ink2)}
+.mk-item[data-item="x-terminal-code"] .xk-cm{color:var(--mute)}
+.mk-item[data-item="x-terminal-code"] .xk-res{position:absolute;left:0;right:0;bottom:0;height:100px;background:var(--row);display:flex;align-items:center;gap:20px;padding:0 40px;font-size:40px;font-weight:900;white-space:nowrap}
+.mk-item[data-item="x-terminal-code"] .xk-res .i{font-size:44px;color:var(--g)}
+.mk-item[data-item="x-terminal-code"] .xk-rt{display:inline-block;transform-origin:left center}
+</style>
+  <div class="label xk-lab" data-off="0.15" data-anim="left"><span class="k">CODE</span><span>這段程式在做什麼</span></div>
+  <div class="mk-win xk-win">
+    <div class="mk-win-bar"><i></i><i></i><i></i><svg class="i"><use href="#mk-code"/></svg><b class="xk-file" data-slot="檔名">make-cards.py</b></div>
+    <div class="xk-band" data-line="2" data-n="1"></div>
+    <div class="xk-band" data-line="3" data-n="3"></div>
+    <div class="xk-nums xk-mono" data-off="1.0" data-anim="fade"></div>
+    <div class="xk-code xk-mono">
+      <div data-slot="第1行"># 把今天筆記裡的重點存成卡片</div>
+      <div data-slot="第2行">notes = read("今日筆記.md")</div>
+      <div data-slot="第3行">for line in notes:</div>
+      <div data-slot="第4行">    if line.startswith("重點"):</div>
+      <div data-slot="第5行">        save_card(line)</div>
+      <div data-slot="第6行">print("完成")</div>
+    </div>
+    <div class="xk-res"><svg class="i"><use href="#check"/></svg><span class="xk-rt" data-slot="結果">存好 8 張卡片</span></div>
+  </div>
+<script>
+MK.scene(function (T, root) {
+  var lines = [].slice.call(root.querySelectorAll('.xk-code>div'));
+  // 上色：關鍵字藍、字串淺灰、註解暗灰（換了程式碼也會自動上色）
+  var KW = /^(def|for|in|if|else|elif|return|import|from|while|and|or|not|const|let|function|of|print)$/;
+  lines.forEach(function (ln) {
+    var s = ln.textContent, h = '', m;
+    var re = /(#.*$|\/\/.*$)|("[^"]*"|'[^']*')|([A-Za-z_]\w*)|([\s\S])/g;
+    function esc(x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    while ((m = re.exec(s))) {
+      if (m[1]) h += '<span class="xk-cm">' + esc(m[1]) + '</span>';
+      else if (m[2]) h += '<span class="xk-str">' + esc(m[2]) + '</span>';
+      else if (m[3]) h += KW.test(m[3]) ? '<span class="xk-kw">' + m[3] + '</span>' : m[3];
+      else h += esc(m[4]);
+    }
+    ln.innerHTML = h;
+  });
+  var nums = root.querySelector('.xk-nums');
+  nums.innerHTML = lines.map(function (_, i) { return '<div>' + (i + 1) + '</div>'; }).join('');
+  // 標示帶對到第幾行（照 data-line、data-n 量位置）
+  var bands = [].slice.call(root.querySelectorAll('.xk-band'));
+  var code = root.querySelector('.xk-code');
+  bands.forEach(function (b) {
+    var i = Math.max(1, +b.getAttribute('data-line')) - 1, n = Math.max(1, +b.getAttribute('data-n'));
+    b.style.top = (code.offsetTop + i * 64) + 'px'; b.style.height = (n * 64) + 'px';
+  });
+  // 開場：視窗由上往下展開、檔名逐字；整段程式固定 3 秒打完
+  MK.wipe('.xk-win', T.T0 + 0.3, { dir: 'down', dur: 0.5 });
+  MK.chars('.xk-file', T.T0 + 0.6, { mode: 'rise', stagger: 0.03 });
+  MK.type(code, T.TYPE + 0.45, { dur: 3.0 });
+  // 講到哪件事，那幾行的標示帶由左往右亮起，前一條淡掉
+  if (bands[0]) MK.wipe(bands[0], T.H1, { dir: 'right', dur: 0.4, out: bands[1] ? T.H2 : undefined, outDur: 0.3 });
+  if (bands[1]) MK.wipe(bands[1], T.H2, { dir: 'right', dur: 0.4 });
+  // 執行：結果列由左往右印出、重拍
+  MK.wipe('.xk-res', T.RUN, { dir: 'right', dur: 0.45 });
+  MK.beat('.xk-rt', T.RUN + 0.4, { scale: 1.08 });
+});
+</script>
+</div>
